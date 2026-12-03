@@ -65,6 +65,10 @@ Explicit (single-App-ID) profiles retain their supplied signing entitlement with
 
 SideKick itself is the exception: a SideKick copy whose bundle ID differs from its signed application-identifier can't receive files from the document picker. Re-sign → SideKick with a certificate from another team (or an explicit profile for a different App ID) installs a separate copy under the profile's App ID (`com.sidekick.app.<team>` for wildcard profiles). Installing a downloaded SideKick IPA with an explicit-profile certificate uses the profile's App ID too.
 
+Other apps signed with an explicit profile claim that profile's App ID, so iOS sends their Live Activity and Dynamic Island taps to whichever app owns it (often SideKick). SideKick forwards any incoming link whose scheme it doesn't own, such as `spotify:`, back to iOS so the right app opens. Taps without a link, like the lock-screen Now Playing card, can't be forwarded.
+
+Each app's Details page shows its version with the build in brackets and per-app settings. Block Live Activities removes `NSSupportsLiveActivities` and `NSSupportsLiveActivitiesFrequentUpdates` when SideKick signs the app (install, update or re-sign; refresh doesn't re-sign). The original values are kept and restored when the setting is turned off.
+
 Accounts → + → Certificate opens certificate import and management. The Certificates section lists imported identities without an extra management row.
 
 After iOS accepts an ordinary native install, SideKick clears recovery/hidden-entry markers for that installed bundle ID, independently of SideKick's own signing certificate. Transfer metadata is marked active without deleting its exported files. Existing markers from an older build are repaired by a successful reinstall; flags alone are not proof that an interrupted restore completed.

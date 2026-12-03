@@ -110,49 +110,10 @@ struct AppManagementView: View {
                 }
             }
 
-            if let importedApp {
-                Section {
-                    LabeledContent("Version", value: importedApp.buildVersion.map { $0 == importedApp.version ? importedApp.version : "\(importedApp.version) (\($0))" } ?? importedApp.version)
-                    LabeledContent("Bundle ID", value: bundleIdentifier).lineLimit(1).textSelection(.enabled)
-                    if let repository = importedApp.githubRepositoryURL, let url = URL(string: repository) {
-                        LabeledContent("Source", value: url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")))
-                    }
-                    LabeledContent("Imported", value: importedApp.formattedImportDate)
-                } header: {
-                    Text("Details")
-                } footer: {
-                    if importedApp.githubImportConfiguration != nil {
-                        Text("After you install it, SideKick checks this GitHub source for updates.")
-                    }
-                }
-            }
-
-            if importedApp == nil {
             Section {
-                DisclosureGroup("Details") {
-                    LabeledContent("Bundle ID", value: bundleIdentifier)
-                        .lineLimit(2)
-                        .textSelection(.enabled)
-                    if let importedApp {
-                        LabeledContent("Imported", value: importedApp.formattedImportDate)
-                    }
-                    if let installedApp, !isQueuedTargetUnavailable {
-                        if let certificate = installedApp.importedCertificate {
-                            LabeledContent("Signed With", value: certificate.name)
-                            if let profile = certificate.profile {
-                                LabeledContent("Signing Team", value: profile.teamName.isEmpty ? profile.teamIdentifier : profile.teamName)
-                            }
-                        } else {
-                            LabeledContent("Apple Account", value: installedApp.accountEmail)
-                            LabeledContent("Team", value: installedApp.teamIdentifier)
-                        }
-                        LabeledContent("Expires", value: installedApp.expirationDate.formatted(date: .abbreviated, time: .shortened))
-                    }
-                    if let pendingUpdateIPA {
-                        LabeledContent("Downloaded update", value: pendingUpdateIPA.version)
-                    }
+                NavigationLink { detailsPage } label: {
+                    Label("Details & Settings", systemImage: "info.circle")
                 }
-            }
             }
         }
         .listStyle(.insetGrouped)
@@ -207,6 +168,69 @@ struct AppManagementView: View {
             Text("Removes the saved entry. Retained app files and backups can be managed in Settings → Storage.")
         }
         .messageAlert("Couldn’t Continue", message: $errorMessage)
+    }
+
+    // MARK: Details
+
+    /// The original bundle ID: stable across re-signs, so per-app settings follow the app.
+    private var settingsBundleIdentifier: String {
+        importedApp?.bundleIdentifier ?? installedApp?.bundleIdentifier ?? requiredQueuedIPA?.bundleIdentifier ?? ""
+    }
+
+    /// The profile's App ID when the app is signed with a single-App-ID profile made for another app.
+    private var mismatchedAppID: String? {
+        guard let installedApp, let appID = installedApp.importedCertificate?.profile?.appIdentifier,
+              !appID.contains("*"), appID != installedApp.resignedBundleIdentifier else { return nil }
+        return appID
+    }
+
+    private var detailsPage: some View {
+        List {
+            Section {
+                if let installedApp, !isQueuedTargetUnavailable {
+                    LabeledContent("Version", value: AppVersionText.format(installedApp.version, build: installedApp.buildVersion))
+                } else if let app = importedApp ?? requiredQueuedIPA {
+                    LabeledContent("Version", value: AppVersionText.format(app.version, build: app.buildVersion))
+                }
+                LabeledContent("Bundle ID", value: installedApp?.resignedBundleIdentifier ?? bundleIdentifier)
+                    .lineLimit(2)
+                    .textSelection(.enabled)
+                if let importedApp {
+                    if let repository = importedApp.githubRepositoryURL, let url = URL(string: repository) {
+                        LabeledContent("Source", value: url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")))
+                    }
+                    LabeledContent("Imported", value: importedApp.formattedImportDate)
+                }
+                if let installedApp, !isQueuedTargetUnavailable {
+                    if let certificate = installedApp.importedCertificate {
+                        LabeledContent("Signed With", value: certificate.name)
+                        if let profile = certificate.profile {
+                            LabeledContent("Signing Team", value: profile.teamName.isEmpty ? profile.teamIdentifier : profile.teamName)
+                        }
+                    } else {
+                        LabeledContent("Apple Account", value: installedApp.accountEmail)
+                        LabeledContent("Team", value: installedApp.teamIdentifier)
+                    }
+                    LabeledContent("Expires", value: installedApp.expirationDate.formatted(date: .abbreviated, time: .shortened))
+                }
+                if let pendingUpdateIPA {
+                    LabeledContent("Downloaded Update", value: AppVersionText.format(pendingUpdateIPA.version, build: pendingUpdateIPA.buildVersion))
+                }
+            } header: {
+                Text("Details")
+            } footer: {
+                if let mismatchedAppID {
+                    Text("Signed as \(mismatchedAppID), so lock screen taps may open the wrong app.")
+                } else if importedApp?.githubImportConfiguration != nil {
+                    Text("After you install it, SideKick checks this GitHub source for updates.")
+                }
+            }
+
+            AppSettingsSection(bundleIdentifier: settingsBundleIdentifier)
+        }
+        .listStyle(.insetGrouped)
+        .navigationTitle("Details")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     // MARK: Header
@@ -1523,5 +1547,45 @@ struct InstallConsoleView: View {
         stageSummary = isUpdate ? "Updating \(app.name)" : "Installing \(app.name)"
         startState = .ready
         Task { await runInstall() }
+    }
+}
+
+/// "1.2.3 (456)". The build is always shown, even when it matches the version.
+enum AppVersionText {
+    static func format(_ version: String, build: String?) -> String {
+        let build = build?.trimmingCharacters(in: .whitespaces) ?? ""
+        return "\(version) (\(build.isEmpty ? "unknown" : build))"
+    }
+}
+
+/// Per-app settings, applied whenever SideKick signs this app.
+private struct AppSettingsSection: View {
+    let bundleIdentifier: String
+    @State private var blocksLiveActivities: Bool
+
+    init(bundleIdentifier: String) {
+        self.bundleIdentifier = bundleIdentifier
+        _blocksLiveActivities = State(initialValue: SideKickAppSettings.blocksLiveActivities(bundleIdentifier))
+    }
+
+    var body: some View {
+        Section {
+            Toggle(isOn: $blocksLiveActivities) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Block Live Activities")
+                    Text("Includes the Dynamic Island")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .disabled(bundleIdentifier.isEmpty)
+            .onChange(of: blocksLiveActivities) { _, blocked in
+                SideKickAppSettings.setBlocksLiveActivities(blocked, for: bundleIdentifier)
+            }
+        } header: {
+            Text("Settings")
+        } footer: {
+            Text("Applies the next time you install, update or re-sign this app.")
+        }
     }
 }

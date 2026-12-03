@@ -47,6 +47,7 @@ class IntegrationPatchTests(unittest.TestCase):
                 "SideStore/Core/Anisette/OnDeviceAnisetteManager.swift",
                 "SideStore/Core/Operations/StandaloneOperations/SignInOperation.swift",
                 "SideStore/Core/Operations/PipelineOperations/InstallAppOperation.swift",
+                "SideStore/DeepLinks/URLHandler.swift",
             ])
             for patch in PATCHES:
                 content = (ROOT / "patches" / patch).read_text(encoding="utf-8")
@@ -114,6 +115,14 @@ class IntegrationPatchTests(unittest.TestCase):
             execute = installation[installation.index('override func execute'):installation.index('private func removeRefreshedIPA')]
             self.assertLess(execute.index('NativeInstallReplacementReview.review'), execute.index('let installedApp = try await installApp'))
             self.assertIn('finalIdentifier: resignedAppBundle.bundleIdentifier', execute)
+            result = subprocess.run([sys.executable, str(ROOT / "scripts/integrate-app-settings.py"), str(checkout)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            links = (checkout / "SideStore/DeepLinks/URLHandler.swift").read_text(encoding="utf-8")
+            self.assertLess(links.index("SideKickIncomingIPA.handle(url)"), links.index("SideKickForeignLink.handle(url)"))
+            self.assertLess(links.index("SideKickForeignLink.handle(url)"), links.index("if url.isFileURL"))
+            resign = (checkout / "SideStore/Core/Operations/PipelineOperations/ResignAppOperation.swift").read_text(encoding="utf-8")
+            self.assertLess(resign.index("SideKickAppSettings.applySigningOverrides(to: &infoDictionary"),
+                            resign.index("try InfoPlistParser(dictionary: infoDictionary).write(to: appBundle.infoPlistURL)"))
             if compiler := shutil.which("swiftc"):
                 from install_review_checks import verify_lookup
                 verify_lookup(checkout, compiler)
@@ -277,7 +286,7 @@ precondition(accepts([], isStore: false)) // unrelated apps need no store group
             self.assertNotIn("requestAuthorization", delegate[begin:end])
             self.assertIn("GitHubUpdateNotificationRouteStore.recordTap", delegate)
             self.assertIn("try SideKickDataDirectory.prepareBeforeDatabaseStart()", delegate)
-            self.assertIn("MARKETING_VERSION = 0.10.0", (checkout / "Build.xcconfig").read_text(encoding="utf-8"))
+            self.assertIn("MARKETING_VERSION = 0.11.0", (checkout / "Build.xcconfig").read_text(encoding="utf-8"))
             project = (checkout / "AltStore.xcodeproj/project.pbxproj").read_text(encoding="utf-8")
             self.assertIn("App/SideKickApp.swift,", project)
             self.assertIn("path = ../../SideKick;", project)

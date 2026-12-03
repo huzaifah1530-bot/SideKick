@@ -95,6 +95,9 @@ jobs:
       - name: Review final installation IDs before replacement
         run: python3 scripts/integrate-install-review.py Vendor/SideStore
 
+      - name: Apply per-app settings and foreign-link forwarding
+        run: python3 scripts/integrate-app-settings.py Vendor/SideStore
+
       - name: Test vendor audit regressions
         run: |
           python3 scripts/verify-sidestore-regressions.py
