@@ -114,6 +114,8 @@ private struct PermissionsSettingsView: View {
 }
 
 private struct AdvancedSettingsView: View {
+    @AppStorage("sidekick.now-playing.auto-open") private var autoOpenNowPlaying = true
+
     var body: some View {
         List {
             Section("Signing Services") {
@@ -135,6 +137,14 @@ private struct AdvancedSettingsView: View {
                 NavigationLink { GitHubAccountSettingsView() } label: {
                     Label("GitHub", systemImage: "person.crop.circle.badge.checkmark")
                 }
+            }
+
+            Section {
+                Toggle(isOn: $autoOpenNowPlaying) {
+                    Label("Auto-open the playing app", systemImage: "music.note")
+                }
+            } footer: {
+                Text("When a Now Playing tap opens SideKick, open the playing app after a short countdown you can cancel. Needs the app's per-app setting and a matching certificate.")
             }
 
             Section("Transfer") {

@@ -1626,6 +1626,7 @@ private struct AppSettingsSection: View {
     let resign: () -> Void
     @State private var blocksLiveActivities: Bool
     @State private var hidesNowPlaying: Bool
+    @State private var redirectsNowPlaying: Bool
     @State private var isPromptingResign = false
 
     init(bundleIdentifier: String, appName: String, canResign: Bool, resign: @escaping () -> Void) {
@@ -1635,6 +1636,7 @@ private struct AppSettingsSection: View {
         self.resign = resign
         _blocksLiveActivities = State(initialValue: SideKickAppSettings.blocksLiveActivities(bundleIdentifier))
         _hidesNowPlaying = State(initialValue: SideKickAppSettings.hidesNowPlaying(bundleIdentifier))
+        _redirectsNowPlaying = State(initialValue: SideKickAppSettings.redirectsNowPlaying(bundleIdentifier))
     }
 
     var body: some View {
@@ -1653,6 +1655,15 @@ private struct AppSettingsSection: View {
             .disabled(bundleIdentifier.isEmpty)
             .onChange(of: hidesNowPlaying) { _, hidden in
                 SideKickAppSettings.setHidesNowPlaying(hidden, for: bundleIdentifier)
+                if hidden { redirectsNowPlaying = false; SideKickAppSettings.setRedirectsNowPlaying(false, for: bundleIdentifier) }
+                promptIfNeeded()
+            }
+            Toggle(isOn: $redirectsNowPlaying) {
+                settingLabel("Reopen This App from SideKick", "If a Now Playing tap opens SideKick, it reopens this app instead. Needs a matching certificate.")
+            }
+            .disabled(bundleIdentifier.isEmpty || hidesNowPlaying)
+            .onChange(of: redirectsNowPlaying) { _, redirects in
+                SideKickAppSettings.setRedirectsNowPlaying(redirects, for: bundleIdentifier)
                 promptIfNeeded()
             }
         } header: {

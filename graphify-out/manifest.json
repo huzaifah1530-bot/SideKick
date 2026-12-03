@@ -1,8 +1,8 @@
 {
   "Package.swift": {
-    "mtime": 1796337577.7125192,
-    "seen": 1796338025.6459172,
-    "ast_hash": "d07fef22affa48878f05b26d56b8532e",
+    "mtime": 1796340226.6228871,
+    "seen": 1796340543.980733,
+    "ast_hash": "d5e9b47950ab97fbe425066b1389bc6d",
     "semantic_hash": ""
   },
   "SideKick/App/AppEnvironment.swift": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "SideKick/Views/Library/AppManagementView.swift": {
-    "mtime": 1796337945.3756728,
-    "seen": 1796338025.646067,
-    "ast_hash": "c0b0946fc50255adefcaa17d02d2f60c",
+    "mtime": 1796340390.6371987,
+    "seen": 1796340543.9808812,
+    "ast_hash": "61389cfb0bbef71b020ba0ae23c85226",
     "semantic_hash": ""
   },
   "SideKick/Views/Library/GitHubRepositoryImportView.swift": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "SideKick/Views/Root/ContentView.swift": {
-    "mtime": 1792325050.014954,
-    "seen": 1792325086.9606452,
-    "ast_hash": "1322d2589d3a935f02943a333d7c859c",
+    "mtime": 1796340469.607996,
+    "seen": 1796340543.9809027,
+    "ast_hash": "fbc9ca02186b05b4325903a2c8fad687",
     "semantic_hash": ""
   },
   "SideKick/Views/Root/RequiredSetupView.swift": {
@@ -348,9 +348,9 @@
     "semantic_hash": ""
   },
   "SideKick/Views/Settings/SettingsView.swift": {
-    "mtime": 1792516341.480643,
-    "seen": 1792516425.8955183,
-    "ast_hash": "6db030c81cbc29190c4896cd0079be21",
+    "mtime": 1796340487.5626009,
+    "seen": 1796340543.9809194,
+    "ast_hash": "b450ad88e4850240ee0731ef39ee9410",
     "semantic_hash": ""
   },
   "SideKick/Views/Settings/SideStoreSettingsPages.swift": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "Tests/ReleaseManifest/test_integration_patches.py": {
-    "mtime": 1796337956.6628125,
-    "seen": 1796338025.646135,
-    "ast_hash": "12a39d73996752aa0883074a5c9e386a",
+    "mtime": 1796340372.5276842,
+    "seen": 1796340543.9809482,
+    "ast_hash": "5c869fa41239d8c1b4919d2aea1529b4",
     "semantic_hash": ""
   },
   "Tests/ReleaseManifest/test_release_manifest.py": {
@@ -3492,9 +3492,9 @@
     "semantic_hash": ""
   },
   ".github/workflows/ios-build.yml": {
-    "mtime": 1796337863.059691,
-    "seen": 1796338025.6469758,
-    "ast_hash": "72bc59a99b56b4750b70237dcc46ae1d",
+    "mtime": 1796340360.839301,
+    "seen": 1796340543.9818914,
+    "ast_hash": "c357a6411d2fb09974e4bcf681e5d6f7",
     "semantic_hash": ""
   },
   "AGENTS.md": {
@@ -3666,9 +3666,9 @@
     "semantic_hash": ""
   },
   "docs/settings-functionality.md": {
-    "mtime": 1796338003.661095,
-    "seen": 1796338025.6470244,
-    "ast_hash": "d0c2f728cd305d08ffc815d934c5c4c7",
+    "mtime": 1796340521.7366283,
+    "seen": 1796340543.9819398,
+    "ast_hash": "d84d3f0b8eb8547cfa045e947262e339",
     "semantic_hash": ""
   },
   "docs/stock-livecontainer-transfer.md": {
@@ -4296,15 +4296,15 @@
     "semantic_hash": ""
   },
   "SideKick/Services/SideKickAppLinks.swift": {
-    "mtime": 1796337905.879187,
-    "seen": 1796338025.6460233,
-    "ast_hash": "5c246ef427f16a7809880f93a49f9a10",
+    "mtime": 1796340304.7102234,
+    "seen": 1796340543.98084,
+    "ast_hash": "dad009e5aadf289897e0e4ac18b9effe",
     "semantic_hash": ""
   },
   "scripts/integrate-app-settings.py": {
-    "mtime": 1796337879.8298092,
-    "seen": 1796338025.6469615,
-    "ast_hash": "07630450c12db4923320508fa492dc0a",
+    "mtime": 1796340341.1068778,
+    "seen": 1796340543.981877,
+    "ast_hash": "15d45c55414d7cf7e562c456c363a65e",
     "semantic_hash": ""
   },
   "SideKick/Views/Library/BundleIdentifierViews.swift": {
@@ -4314,15 +4314,15 @@
     "semantic_hash": ""
   },
   "SideKick/Services/MachODylibInserter.swift": {
-    "mtime": 1796337781.0923047,
-    "seen": 1796338025.6460106,
-    "ast_hash": "a939ce7c14c43d9b063bd80e6d0b7c89",
+    "mtime": 1796338674.3680103,
+    "seen": 1796340543.9808238,
+    "ast_hash": "34c4fad46f3b7bf479910d915e81800e",
     "semantic_hash": ""
   },
   "SideKick/Services/SideKickTweakInjector.swift": {
-    "mtime": 1796337805.2839532,
-    "seen": 1796338025.646037,
-    "ast_hash": "bbc0c5a6a30e95f41b5986dee18d3dd3",
+    "mtime": 1796340323.2453334,
+    "seen": 1796340543.9808538,
+    "ast_hash": "73791629ffca7b01c8d54d01201311c8",
     "semantic_hash": ""
   },
   "Tests/SideKickCoreTests/MachODylibInserterTests.swift": {
@@ -4335,6 +4335,30 @@
     "mtime": 1796337842.4332247,
     "seen": 1796338025.6461964,
     "ast_hash": "a58e324c691dec6413369d6c078fb341",
+    "semantic_hash": ""
+  },
+  "SideKick/Services/NowPlayingHandoff.swift": {
+    "mtime": 1796340222.0395365,
+    "seen": 1796340543.9808297,
+    "ast_hash": "233423c759b69de9c7b6ddba042696ce",
+    "semantic_hash": ""
+  },
+  "SideKick/Services/NowPlayingHandoffStore.swift": {
+    "mtime": 1796340246.8934593,
+    "seen": 1796340543.980831,
+    "ast_hash": "ff0459b9e5554ca1db6d2e8be98dbda2",
+    "semantic_hash": ""
+  },
+  "Tests/SideKickCoreTests/NowPlayingHandoffTests.swift": {
+    "mtime": 1796340237.5263717,
+    "seen": 1796340543.9809883,
+    "ast_hash": "62311bc21ca204798e9edb368a4cddce",
+    "semantic_hash": ""
+  },
+  "Tweaks/ReportNowPlaying/ReportNowPlaying.m": {
+    "mtime": 1796340272.451537,
+    "seen": 1796340543.9810107,
+    "ast_hash": "dcffc316530f2f11043fa58ec9f7f752",
     "semantic_hash": ""
   }
 }

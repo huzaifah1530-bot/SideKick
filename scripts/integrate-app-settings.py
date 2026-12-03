@@ -42,7 +42,8 @@ edit("SideStore/Core/Operations/OperationContexts.swift",
      "    var customInfoPlistRemovedKeysByBundleID: [String: Set<String>] = [:]\n",
      "    var customInfoPlistRemovedKeysByBundleID: [String: Set<String>] = [:]\n"
      "    var sideKickSignedSettings: [String: Bool] = [:]\n"
-     "    var sideKickSignedNowPlaying: [String: Bool] = [:]\n")
+     "    var sideKickSignedNowPlaying: [String: Bool] = [:]\n"
+     "    var sideKickSignedRedirectNowPlaying: [String: Bool] = [:]\n")
 edit("SideStore/Core/Operations/PipelineOperations/ResignAppOperation.swift",
      "        try InfoPlistParser(dictionary: infoDictionary).write(to: appBundle.infoPlistURL)\n",
      "        self.context.sideKickSignedSettings[self.context.bundleIdentifier] = SideKickAppSettings.applySigningOverrides(\n"
@@ -53,9 +54,12 @@ edit("SideStore/Core/Operations/PipelineOperations/ResignAppOperation.swift",
      "        return appBundleURL\n",
      "        self.context.sideKickSignedNowPlaying[self.context.bundleIdentifier] = SideKickTweakInjector.applyNowPlayingSetting(\n"
      "            appBundleURL: appBundleURL, appBundleIdentifier: self.context.bundleIdentifier)\n"
+     "        self.context.sideKickSignedRedirectNowPlaying[self.context.bundleIdentifier] = SideKickTweakInjector.applyNowPlayingReporter(\n"
+     "            appBundleURL: appBundleURL, appBundleIdentifier: self.context.bundleIdentifier)\n"
      "        return appBundleURL\n")
 edit("SideStore/Core/Operations/PipelineOperations/CacheResignedMetadataOperation.swift",
      "        try await super.executePreconditionCheck(parentProgress: parentProgress)\n",
      "        try await super.executePreconditionCheck(parentProgress: parentProgress)\n"
      "        SideKickAppSettings.recordSigned(self.context.sideKickSignedSettings)\n"
-     "        SideKickAppSettings.recordSignedNowPlaying(self.context.sideKickSignedNowPlaying)\n")
+     "        SideKickAppSettings.recordSignedNowPlaying(self.context.sideKickSignedNowPlaying)\n"
+     "        SideKickAppSettings.recordSignedRedirectNowPlaying(self.context.sideKickSignedRedirectNowPlaying)\n")

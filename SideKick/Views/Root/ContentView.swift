@@ -11,6 +11,8 @@ struct ContentView: View {
     @State private var completedUpdate: UpdateSuccessRecord?
     @State private var refreshFailure: RefreshFailureReport?
     @State private var handoff: LiveContainerHandoffRecord?
+    @State private var nowPlayingRedirect: NowPlayingRedirect?
+    @AppStorage("sidekick.now-playing.auto-open") private var autoOpenNowPlaying = true
     private var appearance: AppearanceSettings { AppearanceSettings.shared }
     @State private var setupStatus = SetupStatus()
     @StateObject private var unsavedSettings = UnsavedSettingsCoordinator.shared
@@ -44,6 +46,15 @@ struct ContentView: View {
                             .animation(.smooth, value: environment.githubUpdateDownloads.activeJobIDs)
                             .animation(.smooth, value: environment.importDownloads.activeJobIDs)
                     }
+                    .overlay(alignment: .top) {
+                        if let redirect = nowPlayingRedirect {
+                            NowPlayingRedirectBanner(appName: redirect.name, autoOpen: autoOpenNowPlaying,
+                                open: { openNowPlaying(redirect) }, dismiss: { nowPlayingRedirect = nil })
+                                .padding(.horizontal, Spacing.m)
+                                .transition(.move(edge: .top).combined(with: .opacity))
+                        }
+                    }
+                    .animation(.smooth, value: nowPlayingRedirect)
                     .sheet(item: $completedUpdate, onDismiss: { checkCompletedUpdate() }) { record in
                         UpdateSuccessSheet(record: record)
                             .onAppear { UpdateSuccessRecord.remove(record) }
@@ -60,6 +71,7 @@ struct ContentView: View {
                     .onAppear {
                         checkCompletedUpdate()
                         checkLiveContainerHandoff()
+                        checkNowPlayingRedirect()
                         if let report = RefreshFailureReport.consumePendingTap() { refreshFailure = report }
                     }
                     .onReceive(NotificationCenter.default.publisher(for: RefreshFailureReport.tappedNotification)) { _ in
@@ -110,6 +122,7 @@ struct ContentView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
             isForeground = true
             checkLiveContainerHandoff()
+            checkNowPlayingRedirect()
             Task { await GitHubAccountSession.refreshIfNeeded() }
             environment.resumeGitHubChecks()
             guard case .ready = environment.databaseState else { return }
@@ -168,6 +181,29 @@ struct ContentView: View {
               let record = LiveContainerHandoffRecord.pending(),
               record.sharedAt < .now.addingTimeInterval(-3) else { return }
         handoff = record
+    }
+
+    private static let handledNowPlayingKey = "sidekick.now-playing.last-handled"
+
+    /// If a Dynamic Island tap opened SideKick while an opted-in app was playing, offer to reopen
+    /// that app. The app left a note in the shared keychain via its injected reporter library.
+    private func checkNowPlayingRedirect() {
+        guard nowPlayingRedirect == nil, completedUpdate == nil, refreshFailure == nil,
+              handoff == nil, openedDownload == nil,
+              let note = NowPlayingHandoffStore.read(), note.isFresh(), let url = note.openURL,
+              note.bundleID.lowercased() != (Bundle.main.bundleIdentifier ?? "").lowercased(),
+              SideKickAppSettings.signedRedirectsNowPlaying(note.bundleID) else { return }
+        let timestamp = note.timestamp.timeIntervalSince1970
+        // Offer once per note, so returning to SideKick later doesn't keep prompting.
+        guard timestamp != UserDefaults.standard.double(forKey: Self.handledNowPlayingKey) else { return }
+        UserDefaults.standard.set(timestamp, forKey: Self.handledNowPlayingKey)
+        let name = environment.installedApps.first { $0.updateMatchingBundleIdentifiers.contains(note.bundleID.lowercased()) }?.name ?? note.bundleID
+        nowPlayingRedirect = NowPlayingRedirect(id: timestamp, name: name, url: url)
+    }
+
+    private func openNowPlaying(_ redirect: NowPlayingRedirect) {
+        nowPlayingRedirect = nil
+        UIApplication.shared.open(redirect.url)
     }
 
     private func checkCompletedUpdate() {
@@ -252,6 +288,58 @@ struct ContentView: View {
 
 private struct OpenedDownload: Identifiable {
     let id: String
+}
+
+private struct NowPlayingRedirect: Identifiable, Equatable {
+    let id: Double
+    let name: String
+    let url: URL
+}
+
+/// A top banner shown when a Now Playing tap opened SideKick instead of the playing app.
+/// With auto-open on it opens the app after a short, cancellable countdown.
+private struct NowPlayingRedirectBanner: View {
+    let appName: String
+    let autoOpen: Bool
+    let open: () -> Void
+    let dismiss: () -> Void
+    @State private var secondsLeft = 3
+
+    var body: some View {
+        HStack(spacing: Spacing.s) {
+            Image(systemName: "music.note")
+                .foregroundStyle(.tint)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Open \(appName)?")
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1)
+                Text(autoOpen ? "Opening in \(secondsLeft)…" : "It was playing in the background.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: Spacing.s)
+            SwiftUI.Button("Open", action: open)
+                .font(.subheadline.weight(.semibold))
+            SwiftUI.Button {
+                dismiss()
+            } label: {
+                Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+            }
+            .accessibilityLabel("Dismiss")
+        }
+        .padding(.horizontal, Spacing.m)
+        .padding(.vertical, Spacing.s)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .shadow(radius: 8, y: 2)
+        .task {
+            guard autoOpen else { return }
+            while secondsLeft > 0 {
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                secondsLeft -= 1
+            }
+            open()
+        }
+    }
 }
 
 extension RefreshFailureReport: Identifiable {

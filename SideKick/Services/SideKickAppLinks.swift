@@ -24,6 +24,14 @@ enum SideKickAppSettings {
         "sidekick.app-settings.signed-hide-now-playing." + bundleIdentifier.lowercased()
     }
 
+    private static func redirectNowPlayingKey(_ bundleIdentifier: String) -> String {
+        "sidekick.app-settings.redirect-now-playing." + bundleIdentifier.lowercased()
+    }
+
+    private static func signedRedirectNowPlayingKey(_ bundleIdentifier: String) -> String {
+        "sidekick.app-settings.signed-redirect-now-playing." + bundleIdentifier.lowercased()
+    }
+
     static func blocksLiveActivities(_ bundleIdentifier: String) -> Bool {
         UserDefaults.standard.bool(forKey: blockLiveActivitiesKey(bundleIdentifier))
     }
@@ -42,11 +50,22 @@ enum SideKickAppSettings {
         UserDefaults.standard.bool(forKey: signedHideNowPlayingKey(bundleIdentifier))
     }
 
+    /// Reports to the shared keychain which app is playing, so a Dynamic Island tap that opens
+    /// SideKick can reopen the right app. Injects a reporter library at signing time.
+    static func redirectsNowPlaying(_ bundleIdentifier: String) -> Bool {
+        UserDefaults.standard.bool(forKey: redirectNowPlayingKey(bundleIdentifier))
+    }
+
+    static func signedRedirectsNowPlaying(_ bundleIdentifier: String) -> Bool {
+        UserDefaults.standard.bool(forKey: signedRedirectNowPlayingKey(bundleIdentifier))
+    }
+
     /// The chosen settings differ from the installed copy until the app is signed again.
     static func needsResign(_ bundleIdentifier: String) -> Bool {
         guard !bundleIdentifier.isEmpty else { return false }
         return blocksLiveActivities(bundleIdentifier) != signedBlocksLiveActivities(bundleIdentifier)
             || hidesNowPlaying(bundleIdentifier) != signedHidesNowPlaying(bundleIdentifier)
+            || redirectsNowPlaying(bundleIdentifier) != signedRedirectsNowPlaying(bundleIdentifier)
     }
 
     static func setBlocksLiveActivities(_ blocked: Bool, for bundleIdentifier: String) {
@@ -58,6 +77,12 @@ enum SideKickAppSettings {
     static func setHidesNowPlaying(_ hidden: Bool, for bundleIdentifier: String) {
         let key = hideNowPlayingKey(bundleIdentifier)
         if hidden { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
+    }
+
+    static func setRedirectsNowPlaying(_ redirects: Bool, for bundleIdentifier: String) {
+        let key = redirectNowPlayingKey(bundleIdentifier)
+        if redirects { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
         NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 
@@ -104,6 +129,15 @@ enum SideKickAppSettings {
         for (bundleIdentifier, hidden) in settings {
             let key = signedHideNowPlayingKey(bundleIdentifier)
             if hidden { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
+        }
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
+    }
+
+    static func recordSignedRedirectNowPlaying(_ settings: [String: Bool]) {
+        guard !settings.isEmpty else { return }
+        for (bundleIdentifier, redirects) in settings {
+            let key = signedRedirectNowPlayingKey(bundleIdentifier)
+            if redirects { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
         }
         NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }

@@ -1,41 +1,54 @@
 import Foundation
 
-/// Attaches (or removes) SideKick's "Hide from Now Playing" library to an app being signed.
-/// The library is a small Mach-O that stops the app reporting what it's playing, so iOS drops it
-/// from the lock screen and Dynamic Island while audio keeps working. Needs device testing.
+/// Attaches (or removes) SideKick's injected libraries to an app being signed:
+///  - SuppressNowPlaying: stops the app reporting what it plays, hiding it from the lock screen
+///    and Dynamic Island while audio keeps working.
+///  - ReportNowPlaying: writes a shared-keychain note naming the playing app, so a Dynamic Island
+///    tap that opens SideKick can reopen the right app.
 ///
 /// Called on the staged `App.app` during signing, before SideSign signs the bundle, so the copied
-/// library and the patched executable are both covered by the signature.
+/// library and the patched executable are both covered by the signature. Needs device testing.
 enum SideKickTweakInjector {
-    static let dylibName = "SuppressNowPlaying.dylib"
-    static let loadPath = "@executable_path/Frameworks/\(dylibName)"
+    static let suppressDylib = "SuppressNowPlaying.dylib"
+    static let reportDylib = "ReportNowPlaying.dylib"
+
+    /// Returns the value applied, so the pipeline can record it only after the app installs.
+    @discardableResult
+    static func applyNowPlayingSetting(appBundleURL: URL, appBundleIdentifier: String,
+                                       sourceURL: URL? = nil, fileManager: FileManager = .default) -> Bool {
+        apply(enabled: SideKickAppSettings.hidesNowPlaying(appBundleIdentifier),
+              dylibName: suppressDylib, appBundleURL: appBundleURL, sourceURL: sourceURL, fileManager: fileManager)
+    }
+
+    @discardableResult
+    static func applyNowPlayingReporter(appBundleURL: URL, appBundleIdentifier: String,
+                                        sourceURL: URL? = nil, fileManager: FileManager = .default) -> Bool {
+        apply(enabled: SideKickAppSettings.redirectsNowPlaying(appBundleIdentifier),
+              dylibName: reportDylib, appBundleURL: appBundleURL, sourceURL: sourceURL, fileManager: fileManager)
+    }
 
     /// Packaged into SideKick.app by CI (see the Package IPA step).
-    static func defaultSourceURL() -> URL {
+    static func defaultSourceURL(for dylibName: String) -> URL {
         Bundle.main.bundleURL.appendingPathComponent("SideKickTweaks/\(dylibName)")
     }
 
-    /// Returns the value applied, so the pipeline can record it only after the app installs.
     /// Always removes any prior copy first, so toggling off never leaves a dangling load command
     /// that would crash the app at launch.
-    @discardableResult
-    static func applyNowPlayingSetting(appBundleURL: URL, appBundleIdentifier: String,
-                                       sourceURL: URL? = nil,
-                                       fileManager: FileManager = .default) -> Bool {
-        let wanted = SideKickAppSettings.hidesNowPlaying(appBundleIdentifier)
-        guard let executableURL = mainExecutableURL(in: appBundleURL, fileManager: fileManager) else { return wanted }
+    private static func apply(enabled: Bool, dylibName: String, appBundleURL: URL,
+                              sourceURL: URL?, fileManager: FileManager) -> Bool {
+        let loadPath = "@executable_path/Frameworks/\(dylibName)"
+        guard let executableURL = mainExecutableURL(in: appBundleURL, fileManager: fileManager) else { return enabled }
         let frameworks = appBundleURL.appendingPathComponent("Frameworks", isDirectory: true)
         let destination = frameworks.appendingPathComponent(dylibName)
 
-        // Start from a clean state regardless of what the staged bundle carried.
-        stripLoadCommand(at: executableURL)
+        stripLoadCommand(loadPath, at: executableURL)
         try? fileManager.removeItem(at: destination)
 
-        guard wanted else { return false }
+        guard enabled else { return false }
 
-        let source = sourceURL ?? defaultSourceURL()
+        let source = sourceURL ?? defaultSourceURL(for: dylibName)
         guard fileManager.fileExists(atPath: source.path) else {
-            print("[SideKick] Hide-from-Now-Playing library missing at \(source.path); signing without it.")
+            print("[SideKick] Injected library missing at \(source.path); signing without it.")
             return false
         }
         do {
@@ -48,14 +61,14 @@ enum SideKickTweakInjector {
             return true
         } catch {
             // Don't fail the whole install over a cosmetic setting; leave the app loadable.
-            print("[SideKick] Could not attach the Hide-from-Now-Playing library: \(error)")
+            print("[SideKick] Could not attach \(dylibName): \(error)")
             try? fileManager.removeItem(at: destination)
-            stripLoadCommand(at: executableURL)
+            stripLoadCommand(loadPath, at: executableURL)
             return false
         }
     }
 
-    private static func stripLoadCommand(at executableURL: URL) {
+    private static func stripLoadCommand(_ loadPath: String, at executableURL: URL) {
         guard let data = try? Data(contentsOf: executableURL),
               case .removed(let patched) = (try? MachODylibInserter.remove(dylibPath: loadPath, from: data)) ?? .notPresent else { return }
         try? patched.write(to: executableURL)

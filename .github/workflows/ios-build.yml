@@ -115,8 +115,15 @@ jobs:
             -install_name "@executable_path/Frameworks/SuppressNowPlaying.dylib" \
             -o "$RUNNER_TEMP/SideKickTweaks/SuppressNowPlaying.dylib" \
             Tweaks/SuppressNowPlaying/SuppressNowPlaying.m
-          # Confirm it is an arm64 iOS dylib before bundling it.
-          file "$RUNNER_TEMP/SideKickTweaks/SuppressNowPlaying.dylib" | grep -q "dynamically linked shared library arm64"
+          clang -arch arm64 -dynamiclib -fobjc-arc -miphoneos-version-min=15.0 \
+            -isysroot "$SDK" -framework Foundation -framework Security \
+            -install_name "@executable_path/Frameworks/ReportNowPlaying.dylib" \
+            -o "$RUNNER_TEMP/SideKickTweaks/ReportNowPlaying.dylib" \
+            Tweaks/ReportNowPlaying/ReportNowPlaying.m
+          # Confirm they are arm64 iOS dylibs before bundling them.
+          for lib in SuppressNowPlaying ReportNowPlaying; do
+            file "$RUNNER_TEMP/SideKickTweaks/$lib.dylib" | grep -q "dynamically linked shared library arm64"
+          done
 
       - name: Cache Swift package checkouts
         uses: actions/cache@v4
@@ -182,6 +189,7 @@ jobs:
           # Bundle the injected tweak libraries SideKick copies into apps on device.
           mkdir -p "$APP_PATH/SideKickTweaks"
           cp "$RUNNER_TEMP/SideKickTweaks/SuppressNowPlaying.dylib" "$APP_PATH/SideKickTweaks/SuppressNowPlaying.dylib"
+          cp "$RUNNER_TEMP/SideKickTweaks/ReportNowPlaying.dylib" "$APP_PATH/SideKickTweaks/ReportNowPlaying.dylib"
 
           # SideKick ships without app extensions; remove the unsupported widget.
           if [ -d "$APP_PATH/PlugIns/AltWidgetExtension.appex" ]; then
@@ -203,6 +211,7 @@ jobs:
           fi
           # Every nested Mach-O must be signed for the app's own signature to be valid.
           codesign --force --sign - "$APP_PATH/SideKickTweaks/SuppressNowPlaying.dylib"
+          codesign --force --sign - "$APP_PATH/SideKickTweaks/ReportNowPlaying.dylib"
           # Works with free Apple IDs; the local connection uses the LocalDevVPN app.
           python3 scripts/host-entitlements.py prepare SideKick/Host.entitlements "$RUNNER_TEMP/sidekick-host.entitlements"
           codesign --force --sign - --entitlements "$RUNNER_TEMP/sidekick-host.entitlements" "$APP_PATH"
