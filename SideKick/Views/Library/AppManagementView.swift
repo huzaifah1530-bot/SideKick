@@ -222,6 +222,11 @@ struct AppManagementView: View {
                 LabeledContent("Bundle ID", value: installedApp?.resignedBundleIdentifier ?? bundleIdentifier)
                     .lineLimit(2)
                     .textSelection(.enabled)
+                if let installedApp, canActOnInstalledApp, installedApp.id != Bundle.Info.activeBundleIdentifier {
+                    NavigationLink("Change Bundle ID…") {
+                        ChangeBundleIdentifierView(app: installedApp, accountStore: accountStore)
+                    }
+                }
                 if let importedApp {
                     if let repository = importedApp.githubRepositoryURL, let url = URL(string: repository) {
                         LabeledContent("Source", value: url.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")))
@@ -1348,11 +1353,21 @@ struct InstallAccountSelectionView: View {
     let onInstalled: (() async -> Void)?
     var onSourceMissing: (() async -> Void)? = nil
     var currentTeamIdentifier: String? = nil
+    @State private var bundleIDText = ""
 
     private var accounts: [SigningAccountSummary] { accountStore.accounts }
+    /// Only first installs can choose a bundle ID; updates must keep the installed one.
+    private var choosesBundleID: Bool { !isUpdate && app.queuedForInstalledAppID == nil }
+    private var customBundleIdentifier: String? { choosesBundleID ? BundleIdentifierInput.validated(bundleIDText) : nil }
+    private var bundleIDIsInvalid: Bool {
+        choosesBundleID && !bundleIDText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && customBundleIdentifier == nil
+    }
 
     var body: some View {
         List {
+            if choosesBundleID {
+                BundleIdentifierSection(text: $bundleIDText, defaultIdentifier: app.bundleIdentifier)
+            }
             Section {
                 if accounts.isEmpty {
                     Text("Add an Apple Account or choose a certificate below.").foregroundStyle(.secondary)
@@ -1364,11 +1379,13 @@ struct InstallAccountSelectionView: View {
                         } else if let currentTeamIdentifier, currentTeamIdentifier != account.teamIdentifier {
                             SeparateInstallReviewView(source: app, account: account, accountStore: accountStore, originalName: app.name)
                         } else {
-                            InstallConsoleView(app: app, account: account, accountStore: accountStore, ipaStore: ipaStore, isUpdate: isUpdate, onInstalled: onInstalled, onSourceMissing: onSourceMissing)
+                            InstallConsoleView(app: app, account: account, accountStore: accountStore, ipaStore: ipaStore, isUpdate: isUpdate, onInstalled: onInstalled, onSourceMissing: onSourceMissing,
+                                customBundleIdentifier: customBundleIdentifier)
                         }
                     } label: {
                         AccountChoiceRow(account: account, currentTeamIdentifier: currentTeamIdentifier)
                     }
+                    .disabled(bundleIDIsInvalid)
                 }
                 NavigationLink("Add or Manage Accounts") { AccountsView() }
             } header: {
@@ -1384,12 +1401,13 @@ struct InstallAccountSelectionView: View {
                         } else {
                             InstallConsoleView(app: app, account: nil, accountStore: accountStore,
                                 ipaStore: ipaStore, isUpdate: isUpdate, onInstalled: onInstalled,
-                                onSourceMissing: onSourceMissing, certificate: certificate)
+                                onSourceMissing: onSourceMissing, certificate: certificate,
+                                customBundleIdentifier: customBundleIdentifier)
                         }
                     } label: {
                         ImportedCertificateRow(record: certificate, usageCount: 0)
                     }
-                    .disabled(currentTeamIdentifier.map { $0 != certificate.profile?.teamIdentifier } ?? false)
+                    .disabled(bundleIDIsInvalid || (currentTeamIdentifier.map { $0 != certificate.profile?.teamIdentifier } ?? false))
                 }
                 NavigationLink("Import Certificate") { ImportedCertificatesView() }
             }
@@ -1432,6 +1450,8 @@ struct InstallConsoleView: View {
     let onInstalled: (() async -> Void)?
     var onSourceMissing: (() async -> Void)? = nil
     var certificate: ImportedCertificateRecord? = nil
+    /// A bundle ID chosen for a new install. `nil` keeps the default.
+    var customBundleIdentifier: String? = nil
 
     private var signerName: String { certificate?.name ?? account?.email ?? "Signing identity" }
 
@@ -1455,6 +1475,11 @@ struct InstallConsoleView: View {
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .padding(.top, Spacing.xs)
+                    if let customBundleIdentifier {
+                        Text("Bundle ID \(customBundleIdentifier)")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .frame(maxWidth: .infinity)
                 .background(Color.sideKickCanvas)
@@ -1513,10 +1538,12 @@ struct InstallConsoleView: View {
                     stageSummary = fraction < 0.75 ? "Signing \(app.name)" : "Installing \(app.name)"
                 }
             }
+            if let customBundleIdentifier { append("Bundle ID · \(customBundleIdentifier)") }
             if let certificate {
-                try await service.install(app, using: certificate, progressHandler: updateProgress)
+                try await service.install(app, using: certificate, customBundleIdentifier: customBundleIdentifier,
+                    progressHandler: updateProgress)
             } else if let account {
-                try await service.install(app, using: account, recoveryHandler: {
+                try await service.install(app, using: account, customBundleIdentifier: customBundleIdentifier, recoveryHandler: {
                     append("Retrying with the selected Apple Account")
                 }, progressHandler: updateProgress)
             } else { throw AppSigningError.accountRequired }

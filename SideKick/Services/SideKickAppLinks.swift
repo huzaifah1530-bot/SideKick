@@ -170,3 +170,33 @@ enum SideKickForeignLink {
         return Set(types.flatMap { ($0["CFBundleURLSchemes"] as? [String]) ?? [] }.map { $0.lowercased() })
     }()
 }
+
+/// A bundle ID typed by the user. Empty means "keep the default".
+enum BundleIdentifierInput {
+    /// The trimmed ID when it's a valid bundle ID (letters, digits, hyphens and dots,
+    /// at least two non-empty parts), otherwise `nil`.
+    static func validated(_ text: String) -> String? {
+        let value = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        let parts = value.split(separator: ".", omittingEmptySubsequences: false)
+        guard value.count <= 155, parts.count >= 2, parts.allSatisfy({ !$0.isEmpty }),
+              value.unicodeScalars.allSatisfy({ CharacterSet.alphanumerics.contains($0) && $0.isASCII || $0 == "." || $0 == "-" })
+        else { return nil }
+        return value
+    }
+
+    /// App IDs of imported certificates whose profile covers exactly one app. Signing an app
+    /// with that ID makes its lock screen and Live Activity taps open the app itself.
+    struct CertificateAppID: Identifiable, Hashable {
+        let name: String
+        let appID: String
+        var id: String { appID }
+    }
+
+    @MainActor static var certificateAppIDs: [CertificateAppID] {
+        var seen = Set<String>()
+        return ImportedCertificateStore.shared.certificates.compactMap { record in
+            guard let appID = record.profile?.appIdentifier, !appID.contains("*"), seen.insert(appID).inserted else { return nil }
+            return CertificateAppID(name: record.name, appID: appID)
+        }
+    }
+}

@@ -140,22 +140,25 @@ final class SideStoreOperationService {
     func install(
         _ ipa: ImportedIPA,
         using account: SigningAccountSummary,
+        customBundleIdentifier: String? = nil,
         recoveryHandler: @escaping @MainActor @Sendable () -> Void = {},
         progressHandler: @escaping @MainActor @Sendable (Double) -> Void = { _ in }
     ) async throws {
         try await SideKickDiagnostics.perform(.install, stage: .installation) {
-            try await performInstall(ipa, using: account, recoveryHandler: recoveryHandler, progressHandler: progressHandler)
+            try await performInstall(ipa, using: account, customBundleIdentifier: customBundleIdentifier,
+                recoveryHandler: recoveryHandler, progressHandler: progressHandler)
         }
     }
 
     func install(
         _ ipa: ImportedIPA,
         using certificate: ImportedCertificateRecord,
+        customBundleIdentifier: String? = nil,
         recoveryHandler: @escaping @MainActor @Sendable () -> Void = {},
         progressHandler: @escaping @MainActor @Sendable (Double) -> Void = { _ in }
     ) async throws {
         try await SideKickDiagnostics.perform(.install, stage: .installation) {
-            try await performInstall(ipa, using: nil, certificate: certificate,
+            try await performInstall(ipa, using: nil, certificate: certificate, customBundleIdentifier: customBundleIdentifier,
                 recoveryHandler: recoveryHandler, progressHandler: progressHandler)
         }
     }
@@ -175,6 +178,7 @@ final class SideStoreOperationService {
         _ ipa: ImportedIPA,
         using account: SigningAccountSummary?,
         certificate: ImportedCertificateRecord? = nil,
+        customBundleIdentifier requestedID: String? = nil,
         recoveryHandler: @escaping @MainActor @Sendable () -> Void = {},
         progressHandler: @escaping @MainActor @Sendable (Double) -> Void = { _ in }
     ) async throws {
@@ -212,11 +216,13 @@ final class SideStoreOperationService {
         // bundle ID differs from the signed application-identifier and the Files picker
         // can't hand it files. Other apps keep their own IDs. Needs device testing.
         var newCopyID: String?
-        if selfCustomID == nil, ipa.queuedForInstalledAppID == nil, SideKickTransferService.isSideKick(ipa.bundleIdentifier),
+        if selfCustomID == nil, requestedID == nil, ipa.queuedForInstalledAppID == nil, SideKickTransferService.isSideKick(ipa.bundleIdentifier),
            let appID = certificate?.profile?.appIdentifier, !appID.contains("*"), appID != ipa.bundleIdentifier {
             newCopyID = appID
         }
-        let customID = selfCustomID ?? newCopyID
+        // A bundle ID the user chose for a new install. Updates keep their installed ID.
+        let userID = ipa.queuedForInstalledAppID == nil ? requestedID.flatMap(BundleIdentifierInput.validated) : nil
+        let customID = selfCustomID ?? userID ?? newCopyID
         if let targetID = selfTargetID, let key = ipa.githubUpdateKey,
            let source = ipa.githubSourceIdentity, let identity = ipa.executableIdentity,
            useImportedCertificate || ALTApplication(fileURL: Bundle.Info.activeBundleURL)?.provisioningProfile?.teamIdentifier == account?.teamIdentifier {
