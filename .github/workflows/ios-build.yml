@@ -179,7 +179,7 @@ jobs:
             /usr/libexec/PlistBuddy -c "Print :CFBundleIcons:CFBundleAlternateIcons:$icon" "$APP_PATH/Info.plist" > /dev/null
           done
 
-# Bundle the injected tweak libraries SideKick copies into apps on device.
+          # Bundle the injected tweak libraries SideKick copies into apps on device.
           mkdir -p "$APP_PATH/SideKickTweaks"
           cp "$RUNNER_TEMP/SideKickTweaks/SuppressNowPlaying.dylib" "$APP_PATH/SideKickTweaks/SuppressNowPlaying.dylib"
 
