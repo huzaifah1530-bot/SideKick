@@ -47,10 +47,12 @@ enum MachODylibInserter {
         var data = machO
         guard data.count >= 8 else { throw InsertError.truncated }
 
-        let magle = data.readUInt32(at: 0, swapped: false)
-        if magle == fatMagic || magle == fatMagic64 {
-            return try insertIntoFat(&data, is64: magle == fatMagic64, dylibPath: dylibPath)
+        // The fat header is always big-endian on disk, so read it byte-swapped from a LE host.
+        let fatBig = data.readUInt32(at: 0, swapped: true)
+        if fatBig == fatMagic || fatBig == fatMagic64 {
+            return try insertIntoFat(&data, is64: fatBig == fatMagic64, dylibPath: dylibPath)
         }
+        let magle = data.readUInt32(at: 0, swapped: false)
         let swapped = (magle == machoMagic32.byteSwapped) || (magle == machoMagic64.byteSwapped)
         let magic = data.readUInt32(at: 0, swapped: swapped)
         guard magic == machoMagic32 || magic == machoMagic64 else { throw InsertError.notMachO }
@@ -64,9 +66,9 @@ enum MachODylibInserter {
     static func remove(dylibPath: String, from machO: Data) throws -> RemoveOutcome {
         var data = machO
         guard data.count >= 8 else { throw InsertError.truncated }
-        let magle = data.readUInt32(at: 0, swapped: false)
-        if magle == fatMagic || magle == fatMagic64 {
-            let is64 = magle == fatMagic64
+        let fatBig = data.readUInt32(at: 0, swapped: true)
+        if fatBig == fatMagic || fatBig == fatMagic64 {
+            let is64 = fatBig == fatMagic64
             let nArch = Int(data.readUInt32(at: 4, swapped: true))
             let archSize = is64 ? 32 : 20
             var anyChange = false
@@ -85,6 +87,7 @@ enum MachODylibInserter {
             }
             return anyChange ? .removed(data) : .notPresent
         }
+        let magle = data.readUInt32(at: 0, swapped: false)
         let swapped = (magle == machoMagic32.byteSwapped) || (magle == machoMagic64.byteSwapped)
         let magic = data.readUInt32(at: 0, swapped: swapped)
         guard magic == machoMagic32 || magic == machoMagic64 else { throw InsertError.notMachO }
