@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "SideKick/Views/Library/AppManagementView.swift": {
-    "mtime": 1796329490.958757,
-    "seen": 1796330082.2558095,
-    "ast_hash": "042a36eea8274d28d290f4535d0c5ddf",
+    "mtime": 1796334131.817009,
+    "seen": 1796334193.4289844,
+    "ast_hash": "892004f3e696417685f0f53704584299",
     "semantic_hash": ""
   },
   "SideKick/Views/Library/GitHubRepositoryImportView.swift": {
@@ -378,9 +378,9 @@
     "semantic_hash": ""
   },
   "Tests/ReleaseManifest/test_integration_patches.py": {
-    "mtime": 1796329455.1963656,
-    "seen": 1796330082.2558775,
-    "ast_hash": "d334b41962046631694611c915ee39d9",
+    "mtime": 1796334078.3495407,
+    "seen": 1796334193.4291513,
+    "ast_hash": "42567b1430f061df18463ea35f033845",
     "semantic_hash": ""
   },
   "Tests/ReleaseManifest/test_release_manifest.py": {
@@ -3666,9 +3666,9 @@
     "semantic_hash": ""
   },
   "docs/settings-functionality.md": {
-    "mtime": 1796330054.8340213,
-    "seen": 1796330082.2569668,
-    "ast_hash": "a8ffd98aa5feccb5e218bd863a252091",
+    "mtime": 1796334149.7631993,
+    "seen": 1796334193.4312322,
+    "ast_hash": "4af26112a09fc7a8a4afe21265a203cd",
     "semantic_hash": ""
   },
   "docs/stock-livecontainer-transfer.md": {
@@ -3744,9 +3744,9 @@
     "semantic_hash": ""
   },
   "SideKick/Views/Settings/DiagnosticsView.swift": {
-    "mtime": 1792094491.8602867,
-    "seen": 1792246536.6709495,
-    "ast_hash": "6aae4caf2a0b369d158b0f2313b56bea",
+    "mtime": 1796334136.8614857,
+    "seen": 1796334193.4290352,
+    "ast_hash": "83bbb06f6f05e5a2f78f5896cf901c73",
     "semantic_hash": ""
   },
   "Tests/ReleaseManifest/test_hosted_lifecycle.py": {
@@ -4296,15 +4296,15 @@
     "semantic_hash": ""
   },
   "SideKick/Services/SideKickAppLinks.swift": {
-    "mtime": 1796329530.1449387,
-    "seen": 1796330082.2557669,
-    "ast_hash": "393578315c3d6cd3b746f6b24514f209",
+    "mtime": 1796333756.9439557,
+    "seen": 1796334193.4288776,
+    "ast_hash": "fba5bd83a9ff6410ef8df6d25de22f68",
     "semantic_hash": ""
   },
   "scripts/integrate-app-settings.py": {
-    "mtime": 1796329440.383078,
-    "seen": 1796330082.256901,
-    "ast_hash": "bf617a9473a3df98a341426dc5500610",
+    "mtime": 1796334065.7160954,
+    "seen": 1796334193.431113,
+    "ast_hash": "3e12789cb82a3a00cda00f3fc05dc569",
     "semantic_hash": ""
   }
 }

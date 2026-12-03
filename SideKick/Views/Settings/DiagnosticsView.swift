@@ -14,6 +14,7 @@ struct DiagnosticsView: View {
                     Label("Recent events are available, but could not be saved on this device.", systemImage: "exclamationmark.triangle")
                 }
                 NavigationLink("GitHub Update Logs") { GitHubDiagnosticsView() }
+                NavigationLink("Incoming Links") { IncomingLinksView() }
             }
             if entries.isEmpty {
                 ContentUnavailableView("No Diagnostics Yet", systemImage: "list.bullet.clipboard", description: Text("Try the operation again, then return here to see its stages and error codes."))
@@ -56,4 +57,43 @@ struct DiagnosticsView: View {
         entries = snapshot.entries
         persistenceFailed = snapshot.persistenceFailed
     }
+}
+
+/// Links and activities iOS sent to SideKick, newest first. Shows whether a Live Activity tap
+/// reached SideKick and whether SideKick could forward it.
+private struct IncomingLinksView: View {
+    @State private var entries: [SideKickLinkLog.Entry] = []
+
+    var body: some View {
+        List {
+            if entries.isEmpty {
+                ContentUnavailableView("Nothing Yet", systemImage: "link",
+                    description: Text("Tap the Live Activity or Dynamic Island, then come back here."))
+            } else {
+                Section {
+                    ForEach(entries) { entry in
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(entry.summary).font(.subheadline).textSelection(.enabled)
+                            Text(entry.date, format: .dateTime.hour().minute().second())
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                Section {
+                    SwiftUI.Button("Clear", role: .destructive) { SideKickLinkLog.clear(); reload() }
+                }
+            }
+        }
+        .navigationTitle("Incoming Links")
+        .navigationBarTitleDisplayMode(.inline)
+        .refreshable { reload() }
+        .task {
+            while !Task.isCancelled {
+                reload()
+                do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            }
+        }
+    }
+
+    private func reload() { entries = SideKickLinkLog.all().reversed() }
 }

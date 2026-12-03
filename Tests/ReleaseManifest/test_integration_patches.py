@@ -120,9 +120,19 @@ class IntegrationPatchTests(unittest.TestCase):
             links = (checkout / "SideStore/DeepLinks/URLHandler.swift").read_text(encoding="utf-8")
             self.assertLess(links.index("SideKickIncomingIPA.handle(url)"), links.index("SideKickForeignLink.handle(url)"))
             self.assertLess(links.index("SideKickForeignLink.handle(url)"), links.index("if url.isFileURL"))
+            self.assertLess(links.index('SideKickLinkLog.record("Received'), links.index("SideKickShareLink.handle(url)"))
+            scene = (checkout / "AltStore/SceneDelegate.swift").read_text(encoding="utf-8")
+            self.assertIn('func scene(_ scene: UIScene, continue userActivity: NSUserActivity)', scene)
+            self.assertIn('SideKickLinkLog.recordActivities(connectionOptions.userActivities, source: "Launch")', scene)
             resign = (checkout / "SideStore/Core/Operations/PipelineOperations/ResignAppOperation.swift").read_text(encoding="utf-8")
-            self.assertLess(resign.index("SideKickAppSettings.applySigningOverrides(to: &infoDictionary"),
+            self.assertLess(resign.index("SideKickAppSettings.applySigningOverrides("),
                             resign.index("try InfoPlistParser(dictionary: infoDictionary).write(to: appBundle.infoPlistURL)"))
+            contexts = (checkout / "SideStore/Core/Operations/OperationContexts.swift").read_text(encoding="utf-8")
+            self.assertIn("var sideKickSignedSettings: [String: Bool] = [:]", contexts)
+            cache = (checkout / "SideStore/Core/Operations/PipelineOperations/CacheResignedMetadataOperation.swift").read_text(encoding="utf-8")
+            # Recorded before the self-update skip, so SideKick's own setting is tracked too.
+            self.assertLess(cache.index("SideKickAppSettings.recordSigned(self.context.sideKickSignedSettings)"),
+                            cache.index("if resignedID.isAltStoreAppID"))
             if compiler := shutil.which("swiftc"):
                 from install_review_checks import verify_lookup
                 verify_lookup(checkout, compiler)

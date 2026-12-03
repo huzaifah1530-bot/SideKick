@@ -65,6 +65,8 @@ struct AppManagementView: View {
     }
 
     @State private var route: Route?
+    @State private var settingsRevision = 0
+    @State private var isShowingDetailsResign = false
     @State private var isConfirmingImportedRemoval = false
     @State private var isConfirmingSavedRemoval = false
 
@@ -89,6 +91,8 @@ struct AppManagementView: View {
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets(top: Spacing.xs, leading: Spacing.m, bottom: Spacing.xs, trailing: Spacing.m))
             .listRowSeparator(.hidden)
+
+            resignNeededBanner { route = .resign }
 
             queuedUpdateStatus
 
@@ -142,6 +146,9 @@ struct AppManagementView: View {
             Text("This removes the imported IPA from SideKick. Installed apps aren’t affected.")
         }
         .onAppear { Task { await reloadManagementState() } }
+        .onReceive(NotificationCenter.default.publisher(for: SideKickAppSettings.didChangeNotification)) { _ in
+            settingsRevision += 1
+        }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             Task { await reloadManagementState() }
@@ -184,8 +191,28 @@ struct AppManagementView: View {
         return appID
     }
 
+    /// Installed apps whose chosen settings haven't been signed into the installed copy yet.
+    private var needsResignForSettings: Bool {
+        _ = settingsRevision
+        return canActOnInstalledApp && SideKickAppSettings.needsResign(settingsBundleIdentifier)
+    }
+
+    @ViewBuilder
+    private func resignNeededBanner(resign: @escaping () -> Void) -> some View {
+        if needsResignForSettings {
+            Section {
+                SwiftUI.Button(action: resign) {
+                    Label("Re-sign to apply your Live Activity setting", systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                }
+            }
+        }
+    }
+
     private var detailsPage: some View {
         List {
+            resignNeededBanner { isShowingDetailsResign = true }
+
             Section {
                 if let installedApp, !isQueuedTargetUnavailable {
                     LabeledContent("Version", value: AppVersionText.format(installedApp.version, build: installedApp.buildVersion))
@@ -212,6 +239,8 @@ struct AppManagementView: View {
                         LabeledContent("Team", value: installedApp.teamIdentifier)
                     }
                     LabeledContent("Expires", value: installedApp.expirationDate.formatted(date: .abbreviated, time: .shortened))
+                    LabeledContent("Live Activities", value: SideKickAppSettings.signedBlocksLiveActivities(settingsBundleIdentifier)
+                        ? "Blocked when signed" : "Allowed")
                 }
                 if let pendingUpdateIPA {
                     LabeledContent("Downloaded Update", value: AppVersionText.format(pendingUpdateIPA.version, build: pendingUpdateIPA.buildVersion))
@@ -226,11 +255,13 @@ struct AppManagementView: View {
                 }
             }
 
-            AppSettingsSection(bundleIdentifier: settingsBundleIdentifier)
+            AppSettingsSection(bundleIdentifier: settingsBundleIdentifier, appName: appName,
+                               canResign: canActOnInstalledApp) { isShowingDetailsResign = true }
         }
         .listStyle(.insetGrouped)
         .navigationTitle("Details")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $isShowingDetailsResign) { destination(for: .resign) }
     }
 
     // MARK: Header
@@ -1561,10 +1592,17 @@ enum AppVersionText {
 /// Per-app settings, applied whenever SideKick signs this app.
 private struct AppSettingsSection: View {
     let bundleIdentifier: String
+    let appName: String
+    let canResign: Bool
+    let resign: () -> Void
     @State private var blocksLiveActivities: Bool
+    @State private var isPromptingResign = false
 
-    init(bundleIdentifier: String) {
+    init(bundleIdentifier: String, appName: String, canResign: Bool, resign: @escaping () -> Void) {
         self.bundleIdentifier = bundleIdentifier
+        self.appName = appName
+        self.canResign = canResign
+        self.resign = resign
         _blocksLiveActivities = State(initialValue: SideKickAppSettings.blocksLiveActivities(bundleIdentifier))
     }
 
@@ -1581,11 +1619,18 @@ private struct AppSettingsSection: View {
             .disabled(bundleIdentifier.isEmpty)
             .onChange(of: blocksLiveActivities) { _, blocked in
                 SideKickAppSettings.setBlocksLiveActivities(blocked, for: bundleIdentifier)
+                isPromptingResign = canResign && SideKickAppSettings.needsResign(bundleIdentifier)
             }
         } header: {
             Text("Settings")
         } footer: {
-            Text("Applies the next time you install, update or re-sign this app.")
+            Text(canResign ? "Re-sign the app to apply changes. Refresh doesn’t apply them." : "Applies when you install this app.")
+        }
+        .alert("Re-sign \(appName)?", isPresented: $isPromptingResign) {
+            SwiftUI.Button("Re-sign Now") { resign() }
+            SwiftUI.Button("Later", role: .cancel) { }
+        } message: {
+            Text("The change applies after a re-sign.")
         }
     }
 }

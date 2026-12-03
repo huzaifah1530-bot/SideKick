@@ -1,17 +1,17 @@
 # Graph Report - Sidekick  (2026-12-03)
 
 ## Corpus Check
-- 703 files · ~519,760 words
+- 703 files · ~520,819 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 112 file(s) not represented in the graph (top: (none) 34, .patch 20, .xib 14)
 
 ## Summary
-- 13159 nodes · 31063 edges · 529 communities (387 shown, 142 thin omitted)
+- 13180 nodes · 31138 edges · 513 communities (388 shown, 125 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 3062 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5fc20bc3`
+- Built from commit: `61737992`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -27,7 +27,7 @@
 - LibimobiledeviceGateway
 - InstalledAppSummary
 - AnisetteDataManager
-- debugLog
+- UsbmuxdProxyServer
 - .entries
 - BackupError
 - Hashable
@@ -40,7 +40,7 @@
 - ActivityViewController
 - AppOperation
 - ProfileManager
-- GitHubAccountSession
+- UIAlertController
 - Action
 - String
 - ImportedCertificatesView
@@ -65,10 +65,10 @@
 - WirelessPairViewModel
 - ImportedIPA
 - CollapsingMarkdownView
-- .body
+- UpdateSuccessRecord
 - MinimuxerImpl
 - .body
-- XCTestCase
+- TreeMapTests
 - InfoPlistParser
 - GitHubUpdateDetailView
 - CommandHandler
@@ -88,13 +88,13 @@
 - SignInFlowHandler
 - GitHubUpdateCandidate
 - StandaloneOperationContext
-- UITableViewCell
-- DeviceGatewayAPI
+- UICollectionViewController
+- BundleInspectorView
 - PipelineStep
 - NewsViewController
 - FeaturedViewController
 - AppViewController
-- Color
+- StatusBadge
 - PlaceholderView
 - Sendable
 - Error
@@ -136,7 +136,7 @@
 - ConnectionConfig
 - RemoteAnisetteConfigurationError
 - EMProxyError
-- MinimuxerCommon
+- Device
 - BonjourDiscoveryViewModel
 - pathlib
 - FetchedResultsDataSource
@@ -153,7 +153,7 @@
 - ImportedCertificateError
 - BaseEntity
 - Keychain
-- Identifiable
+- AuthenticationViewController
 - UInt32
 - DeveloperPortalError
 - OperationStep
@@ -163,7 +163,7 @@
 - enableJITSideJITServer
 - NSManagedObject
 - AnisetteViewModel
-- GitHubHistoryClient
+- CharacterSet
 - SideJITServerConfigView
 - LiveContainerGuest
 - CharacterSet
@@ -171,7 +171,7 @@
 - RFC7693BLAKE2s
 - DeviceConnectionManager
 - ProvisioningProfile
-- .create
+- AppGroup
 - .tableView
 - AppState
 - AppContentViewController
@@ -179,15 +179,15 @@
 - StorageDirectoryUsage
 - AbstractConsoleLogger
 - TreeMap
-- UInt32
+- LocalVPNService
 - ConnectionSettingsView
 - NetworkObserverService
 - PlatformURL
 - EntitlementsCustomizationCoreView
-- RemoteAnisetteConfigurationError
+- AppCardCollectionViewCell
 - NewsItem
 - AppIconController
-- PairingFileManager
+- PairingProtocol
 - DevicesListView
 - sys
 - NetworkObserverService
@@ -199,11 +199,11 @@
 - LocalDevVPNStep
 - WidgetKit
 - StorageExplorerViewModel
-- SideSignHeaders
+- NSConstraintConflict
 - UpdateSigningIdentity
 - Stage
 - FetchedResultsCollectionViewPrefetchingDataSource
-- TabReselectGuard
+- Writer
 - LocalInterfaceType
 - WidgetDataManager
 - Button
@@ -212,18 +212,18 @@
 - CodingKeys
 - BackgroundRefreshAppsOperation
 - ProfileType
-- .fireDates
-- GitHubTrackingTests
+- MetadataKey
+- GitHubCheckState
 - SigningAccountDetailView
 - NSObject
-- .resolvePendingActions
-- AnisetteError
+- .fetchCertificates
+- AppBundleSigner
 - BaseOperation
 - .present
 - LiveContainerError
 - BackgroundServiceMode
 - .presentConsent
-- ALTAppPermission.swift
+- ALTAppPermission
 - NSManagedObject
 - SideSign
 - StorageExplorerView
@@ -234,7 +234,7 @@
 - InsetGroupTableViewCell
 - AppVersion
 - KnownSource
-- Error
+- Minimuxer
 - ExportError
 - CertificateRowView
 - AppEnvironment
@@ -244,11 +244,11 @@
 - CellContentChange
 - Countdown
 - NSAttributedString+Markdown.swift
-- Foundation
+- XCTest
 - prettyJSONString
 - FetchProvisioningProfilesOperation
 - Account
-- GitHubHistoryStoreTests
+- AuthCompatibilityRegression.swift
 - .isLoggingEnabled
 - PairingWebUploadServer
 - CodeResourcesViewer
@@ -258,7 +258,7 @@
 - generate_release_notes.py
 - CertificateType
 - InstallAppOperation
-- HeartbeatService
+- AppendTeamIDCheckboxView
 - OCSPValidationError
 - UITextField
 - KeyStore
@@ -266,69 +266,69 @@
 - .share
 - ProfilePortalDetailView
 - BundleItemRow
-- .pairingFileCard
+- UpdateSigningIdentityStore
 - NSManagedObject
 - Entitlement
 - .dismiss
 - PairingProtocol
 - Context
 - PaginationDataHolder
-- BonjourDiscoveryViewModel.swift
+- ServiceTypeGroupOption
 - EntitlementEntry
 - NSEntityMigrationPolicy
 - FileOutputStream
-- Existing SideKick components to reuse
-- DirectoryExplorerView.swift
+- GitHubUpdateTarget
+- .body
 - FileManager
 - AppIconVariant
 - NSAttributedString+Markdown.swift
 - LinkedHashMap
 - .testTCP
-- TCPAcceptorCancellation
+- PairedDeviceRecord
 - DirectoryItemListSectionView
 - CoalescedEntry
 - StoreCategory
 - RefreshAllAppsIntent
 - ConnectionDetailsCard
-- Account
-- ImportedAccount
+- Foundation
+- AnisetteConfigManager
 - SettingsStorageView
-- .data
+- OutputStream
 - CertificatesViewModel
 - .confirm
 - CertificateDetailView
 - NSLayoutConstraint
 - CodingKey
-- debugLog
+- PaginationIntent
 - AccountVerificationRow
 - PrivateKeyTextEditor
 - AdvancedSettingsRow
-- LocalInterfaceType
+- withFFIDispatch
 - String
 - ExtensionRemovalDecision
 - create-release-manifest.py
 - ThemePickerView
-- HTTPURLResponse
+- .insert
 - Constants
 - CellularRefreshManager
-- SwiftUI
+- UniformTypeIdentifiers
 - AppIDDetailView
 - BackgroundAudioService
-- GitHubHistoryError
+- CodingKeys
 - NSError
 - UICollectionViewController
 - ShortcutTestPanel
 - ReleaseTrack17To17_1MigrationPolicy
 - ALTTeamType
-- InfoPlistTarget
+- ActiveAppsTimelineProvider
 - generate_source_metadata.py
 - SceneDelegate
 - Reversible native-app offload to LiveContainer: research and proposed plan
-- Failure
-- BuzzheavierClient
-- .blocksLiveActivities
-- .tableView
 - CodingKeys
+- CodingKeys
+- String
+- .tableView
+- Node
 - DocumentPickerView
 - CreateManualProfileView
 - CacheResignedMetadataOperation
@@ -343,8 +343,9 @@
 - ImportedProfileSummary
 - UIDevice+Vibration.swift
 - NSObject
+- SignInHandler
 - .info
-- Minimuxer
+- .startMinimuxer
 - UIViewController
 - CodingKeys
 - minimuxer
@@ -355,13 +356,15 @@
 - BackgroundTaskManager
 - Review Focus
 - URL
-- IPAImportError
+- LocalizedError
+- .getSigningCertificate
 - GitHubUpdateConfiguration
+- RefreshFailureReport
 - ImagePickerDelegateHandler
-- AnisetteManager
+- AppearanceMode
 - InfoPlistCustomizationView
 - Bundle
-- UnsavedSettingsGuard
+- FetchSourcesError
 - SourceDetailViewController
 - InfoPlistTarget
 - HelperPackagingTests
@@ -376,53 +379,56 @@
 - AppPermission17To17_1MigrationPolicy
 - NSManagedObject
 - Result
+- LiveContainerError
 - NSObject
 - .sendServicesRequest
 - UIImage
-- ALTX509Certificate
+- CertificatesListView
 - SingletonGenericMap
 - .resolveServerURL
+- MarkdownManager
 - InfoPlistCustomizationView
-- Code
+- BackupError
 - README.md
 - SideKick
 - StorageExplorerClipboard
 - Team
-- free
+- SideKickTransferError
 - DeviceGatewayLogging.swift
 - .releaseDefault
 - FileManager
-- ScheduleExpirationWarningNotificationOperation
+- AppManager.swift
 - ProfileManagementRowView
 - SideStoreRegressionGuards
 - BuildInfo
-- ActivityViewController
+- .review
 - SecureValueTransformer
 - Review bug fixes implementation plan
 - ImportExport
-- RefreshFailureReport
+- .run
 - Date
 - ContentView
 - CacheAppOperation
 - ConnectionConfigView
 - UIApplication
 - .export
-- ALTAppPermission
+- JSONDecoder+Properties.swift
 - .compute
-- CodingKeys
+- AppOffloadError
 - TaskMutexSerializer
 - LinkedHashMapTests
 - Catalogue loading and iOS 18 compatibility
 - Stock LiveContainer file-transfer implementation
 - PackageDescription
-- Entry
-- PreviewAppPermission
-- .createRelationships
+- ShortcutTestPanel
+- AppIconVariantTests
+- OCSPValidationError
+- .resolveRevocation
 - LoggedError
 - FileManager
 - MarkdownSpanType
 - LoadingState
-- AnisetteLibraryCacheRequest
+- .exportPairingFile
 - SigningAccountStore
 - .toSendableDictionary
 - MachOResourceViewer
@@ -435,19 +441,19 @@
 - FileImportHandler
 - ExportError
 - MinimuxerConstants
-- Operation
+- ContentView
 - UserInfoValue
 - ProcessInfo
 - UIColor
 - StorageFileManagementTests
-- Code
+- LeakTester
 - UIControl
 - WidgetUpdateIntent
 - SideKickLogStorage.swift
-- BackupAndRestoreView
+- .getDateInTimeStamp
 - URL+Normalized.swift
 - Bundle+AppExtension.swift
-- SpringStiffness
+- UpdateCollectionViewCell
 - StorageSortOption
 - Date+Widget.swift
 - ImportReviewTests
@@ -462,8 +468,8 @@
 - update-tracking-design.md
 - DeveloperPortalProxyWithAuth
 - Route
-- Event
-- SideSignTests.swift
+- BackupEncryptionError
+- CodeSignKit
 - AppOffloadTests
 - HostedLifecycleTests
 - Reported bugs
@@ -472,62 +478,49 @@
 - InstallStartTests
 - Error
 - CertificateRecoveryTests
-- Regex
-- ErrorKind
-- ForwardingNavigationController
+- ActiveAlert
+- ImportedCertificateCatalogError
+- ErrorDetailsViewController
 - DeviceData
 - ReleaseManifestTests
-- RemoveBackupDataOperation
+- PrivateKeyImportError
 - FileManager
 - TaskChainSerializer
 - SignerExportTests
 - StorageRemovalAction
-- Session
+- AnisetteData
 - AuthCompatibilityPatchTests
 - AnisetteBootstrapTests
 - AppBundleFingerprint
 - DeveloperPortalAPI
-- AuthDevice
+- ProcessInfo
 - PROJECT_CONTEXT.md
-- .rewrite
+- .readPassword
 - IdentityError
-- SelectTeamViewController
+- Constants.swift
 - Operation
 - RestoreHelperSigningTests
 - RemoveAppExtensionsOperation
 - Agent Guidelines for SideStore
 - ProfilesListView
 - Remote configuration
-- InfoPlistCustomizationStyle
+- SideStoreLogging
 - .fetch
-- ScreenshotCollectionViewCell
-- CodingKeys
+- BonjourDiscoveryTypes.swift
 - CaseIterable
-- PatchInfoPlistOperation
 - AppSharingError
-- SetProfileAlertViewController
 - verify_lookup
 - Building and Formatting
 - Contribution and Communication Rules
-- PresentationEdge
 - Contributing to SideStore
-- WidgetLogManager
 - LiveContainer integration and app-management changes
-- Server
-- UITestsLaunchTests
 - PairingErrorCode
 - AppBundle
-- SideKickDiagnostics
 - INInteraction
 - UIScreen
 - UIView+AnimatedHide.swift
-- LogView
 - SetCertificateAlertViewController
-- MinimuxerLogging
-- startEMProxy
 - UIKit
-- Action
-- Optional
 - ALTApplication+AltStoreApp.swift
 - OperationEntitlements.swift
 
@@ -558,163 +551,163 @@
 ## Import Cycles
 - None detected.
 
-## Communities (529 total, 142 thin omitted)
+## Communities (513 total, 125 thin omitted)
 
 ### Community 0 - "MyAppsViewController"
 Cohesion: 0.03
-Nodes (15): ToastView, .intrinsicContentSize, .isHighlighted, .layoutMargins, .presentationEdge, AssociatedKeys, UICollectionView, .nestedUpdatesCounter (+7 more)
+Nodes (16): ToastView, .intrinsicContentSize, .isHighlighted, .layoutMargins, .presentationEdge, AssociatedKeys, UICollectionView, .nestedUpdatesCounter (+8 more)
 
 ### Community 1 - "ImportedCertificateRecord"
-Cohesion: 0.13
-Nodes (13): .profileUUIDs, .sortedCertificates, ImportedCertificateRecord, .effectiveExpiryDate, .id, .isRevoked, ImportedCertificateCatalogFile, .url (+5 more)
+Cohesion: 0.15
+Nodes (7): ImportedCertificateCatalogFile, .url, ImportedCertificateSecret, ImportedCertificateStore, ImportedCertificateVault, .body, .current
 
 ### Community 3 - "LiveContainerState"
 Cohesion: 0.05
-Nodes (20): LiveContainerLaunch, LiveContainerScan, LiveContainerState, .container, .status, LiveContainerSharedStorage, LiveContainerDirectoryAccess, LiveContainerReadContext (+12 more)
+Nodes (19): LiveContainerLaunch, LiveContainerScan, .container, .status, LiveContainerSharedStorage, LiveContainerDirectoryAccess, LiveContainerReadContext, LiveContainerReadOperation (+11 more)
 
 ### Community 4 - "AnisetteData"
-Cohesion: 0.10
-Nodes (17): HTTPStatusCodes, DeveloperPortal, FetchedAuthToken, TwoFactorAuthChannel, sms, trustedDevice, voice, TwoFactorAuthContext (+9 more)
+Cohesion: 0.11
+Nodes (14): HTTPStatusCodes, DeveloperPortal, DeveloperPortal, FetchedAuthToken, TwoFactorAuthChannel, sms, trustedDevice, voice (+6 more)
 
 ### Community 5 - "InstallAppOperationContext"
 Cohesion: 0.04
-Nodes (18): Free-account connection compatibility, Ported settings functionality, Update checks, account recovery and storage, BasePipelineOperation, PipelineExecutor, CacheSigningCertOperation, ChangeAppIconOperation, CleanStagedAppOperation (+10 more)
+Nodes (19): Free-account connection compatibility, Ported settings functionality, Update checks, account recovery and storage, BasePipelineOperation, PipelineExecutor, CacheSigningCertOperation, ChangeAppIconOperation, CleanStagedAppOperation (+11 more)
 
 ### Community 6 - "UserDefaults"
 Cohesion: 0.02
 Nodes (94): UserDefaults, .acceptIPv6ConnectionConfig, .acctFileChecksum, .activeAppLimitIncludesExtensions, .activeAppsLimit, .activePairingProtocol, .alwaysShowWireGuardConfig, .appImportSourceMode (+86 more)
 
 ### Community 7 - "IdeviceGateway"
-Cohesion: 0.09
-Nodes (10): IDevice, PairedDeviceRecord, debugLog(), verboseLog(), IdeviceGateway, IdeviceGatewayError, .errorDescription, String (+2 more)
+Cohesion: 0.10
+Nodes (9): IDevice, debugLog(), verboseLog(), IdeviceGateway, IdeviceGatewayError, .errorDescription, String, .cleanedErrorFormatting (+1 more)
 
 ### Community 8 - "LibimobiledeviceGateway"
 Cohesion: 0.08
-Nodes (4): withFFIDispatch(), LibimobiledeviceGateway, LibimobiledeviceGatewayError, .errorDescription
+Nodes (4): LibimobiledeviceGateway, LibimobiledeviceGatewayError, .errorDescription, free
 
 ### Community 9 - "InstalledAppSummary"
-Cohesion: 0.03
-Nodes (49): .updateTargets, ImportedIPARow, .body, GitHubUpdateNotificationRoute, GitHubUpdateNotificationRouteStore, InstalledAppSummary, .id, .importedCertificate (+41 more)
+Cohesion: 0.06
+Nodes (31): ImportedIPARow, .body, GitHubUpdateNotificationRouteStore, SideKickLibraryAppRow, HomeContextRoute, install, liveContainer, offload (+23 more)
 
 ### Community 10 - "AnisetteDataManager"
-Cohesion: 0.11
-Nodes (14): AnisetteDataManager, .activeMode, .defaultBaseDirectory, .libsDir, .localLibsDir, .provisioningDir, .remoteLibsDir, AnisetteMode (+6 more)
+Cohesion: 0.06
+Nodes (37): AnisetteDataManager, .activeMode, .defaultBaseDirectory, .libsDir, .localLibsDir, .provisioningDir, .remoteLibsDir, AnisetteError (+29 more)
 
-### Community 11 - "debugLog"
-Cohesion: 0.12
-Nodes (8): debugLog(), getFastTimestamp(), getTag(), verboseLog(), UsbmuxdProxyServer, .gateway, .headerLen, .maxBufferLen
+### Community 11 - "UsbmuxdProxyServer"
+Cohesion: 0.06
+Nodes (14): DeviceProvider, .gateway, DeviceEndpoint, .gateway, .isInitialized, HeartbeatService, .gateway, MutableState (+6 more)
 
 ### Community 12 - ".entries"
 Cohesion: 0.20
 Nodes (3): Entry, PrefetchTaskRegistry, .displayName
 
 ### Community 13 - "BackupError"
-Cohesion: 0.15
-Nodes (11): BackupCopyOutcome, copied, skipped, BackupEngine, BackupError, BackupErrorLocalizer, CopyProgressTracker, Error (+3 more)
+Cohesion: 0.26
+Nodes (3): BackupEngine, CopyProgressTracker, FileManager
 
 ### Community 14 - "Hashable"
-Cohesion: 0.08
-Nodes (35): formatNetInfoList(), IP, .description, IPAddresses, .description, IPv4Info, .broadcast, .networkBase (+27 more)
+Cohesion: 0.05
+Nodes (46): NetworkIPv4Regression, formatNetInfoList(), IP, .description, IPAddresses, .description, IPv4Info, .broadcast (+38 more)
 
 ### Community 15 - "LiveContainerConnection"
 Cohesion: 0.07
-Nodes (24): LiveContainerConnection, .isConnected, LiveContainerImportError, .errorDescription, guestMismatch, missingSource, LiveContainerImportPolicy, LiveContainerInstallation (+16 more)
+Nodes (20): LiveContainerConnection, .isConnected, LiveContainerImportPolicy, LiveContainerInstallation, LiveContainerStorageKind, .id, .location, privateDocuments (+12 more)
 
 ### Community 16 - "debugLog"
-Cohesion: 0.10
-Nodes (13): DeveloperPortal, DeveloperPortal, DeveloperPortal, DeveloperPortal, debugLog(), verboseLog(), ServerError, badServerResponse (+5 more)
+Cohesion: 0.08
+Nodes (15): DeveloperPortal, DeveloperPortal, DeveloperPortal, DeveloperPortal, DeveloperPortal, debugLog(), verboseLog(), ServerError (+7 more)
 
 ### Community 17 - "AppID"
-Cohesion: 0.06
-Nodes (19): .groupIdentifier, DeveloperPortalAPI, AppGroup, .id, CodingKeys, groupID, identifier, name (+11 more)
+Cohesion: 0.08
+Nodes (11): AppID, .id, CodingKeys, associatedAppGroups, associatedAppGroupsCount, bundleIdentifier, entitlements, expirationDate (+3 more)
 
 ### Community 18 - "Source"
-Cohesion: 0.04
-Nodes (34): Source, repository, url, CodingKeys, apps, featuredApps, groupID, headerImageURL (+26 more)
+Cohesion: 0.05
+Nodes (18): Source, repository, url, .apps, .effectiveFeaturedApps, .effectiveHeaderImageURL, .effectiveIconURL, .effectiveTintColor (+10 more)
 
 ### Community 19 - "MatchingIPAImportReviewView"
-Cohesion: 0.09
-Nodes (14): GitHubDownloadProgress, .fractionCompleted, ImportDownloadPage, .body, ImportDownloadPanel, .job, .store, View (+6 more)
+Cohesion: 0.08
+Nodes (16): GitHubDownloadProgress, .fractionCompleted, IPAImportDownloadStore, .activeJobIDs, Job, ImportDownloadPage, .body, ImportDownloadPanel (+8 more)
 
 ### Community 20 - "InstallAppOperationContext"
-Cohesion: 0.07
-Nodes (17): updates, AlternateIconMode, preserve, remove, set, InstallAppOperationContext, .alternateIconURL, .targetBundleIdentifier (+9 more)
+Cohesion: 0.06
+Nodes (17): AlternateIconMode, preserve, remove, set, InstallAppOperationContext, .alternateIconURL, .targetBundleIdentifier, .targetSigningCertificate (+9 more)
 
 ### Community 21 - "ActivityViewController"
-Cohesion: 0.05
-Nodes (47): AppIconView, .body, AppInfoToastView, .body, AppInfoView, .activeInfoPlistURL, .activeProfileURL, .appBundleURL (+39 more)
+Cohesion: 0.07
+Nodes (31): .infoPlistURL, AppIconView, .body, AppInfoToastView, .body, AppInfoView, .activeInfoPlistURL, .activeProfileURL (+23 more)
 
 ### Community 22 - "AppOperation"
-Cohesion: 0.05
-Nodes (32): AppOperation, activate, .app, backup, .bundleIdentifier, deactivate, deleteApp, .description (+24 more)
+Cohesion: 0.04
+Nodes (34): AppOperation, activate, .app, backup, .bundleIdentifier, deactivate, deleteApp, .description (+26 more)
 
 ### Community 23 - "ProfileManager"
-Cohesion: 0.14
-Nodes (6): CertificateAnalysisResult, noMatch, publicOnly, signable, ProfileManager, .profilesDirectory
+Cohesion: 0.12
+Nodes (8): CertificateAnalysisResult, noMatch, publicOnly, signable, ProfileManager, .profilesDirectory, .matchingCert, .readyCount
 
-### Community 24 - "GitHubAccountSession"
-Cohesion: 0.11
-Nodes (17): DeviceCode, GitHubAccountSession, .account, .isSignedIn, GitHubAppConfiguration, .installURL, .isConfigured, SessionError (+9 more)
+### Community 24 - "UIAlertController"
+Cohesion: 0.08
+Nodes (6): UIViewController, UIAlertAction, .cancel, .ok, ExportCertificateDialog, UIAlertController
 
 ### Community 25 - "Action"
-Cohesion: 0.05
-Nodes (52): Action, assign, create, delete, disable, download, dump, edit (+44 more)
+Cohesion: 0.06
+Nodes (46): Action, assign, create, delete, disable, download, dump, edit (+38 more)
 
 ### Community 26 - "String"
-Cohesion: 0.07
-Nodes (9): MinimuxerAPI, MinimuxerComponent, heartbeat, mounter, Prefix, ErrorProcessing, InfoMode, fullError (+1 more)
+Cohesion: 0.06
+Nodes (17): MinimuxerAPI, Prefix, ErrorProcessing, InfoMode, fullError, localizedDescription, ServiceInstanceGroupOption, firstLetter (+9 more)
 
 ### Community 27 - "ImportedCertificatesView"
 Cohesion: 0.42
 Nodes (3): ImportedCertificatesView, .body, .deletionMessage
 
 ### Community 28 - "GitHubUpdateService"
-Cohesion: 0.05
-Nodes (48): GitHubUpdateHistoryEntry, .id, GitHubUpdateSource, actionsArtifact, .id, latestRelease, .title, GitHubImportChoice (+40 more)
+Cohesion: 0.06
+Nodes (33): GitHubImportChoice, .id, GitHubImportPage, GitHubUpdateError, actionsTokenRequired, downloadFailed, .errorDescription, insufficientPermissions (+25 more)
 
 ### Community 29 - "Result"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (9): AppManager, .isActivelyManagingAnyApp, InstallTarget, app, .description, url, PackageType, app (+1 more)
 
 ### Community 30 - "HeaderContentViewController"
 Cohesion: 0.05
-Nodes (9): HeaderContentViewController, .isViewingHeader, .preferredStatusBarStyle, .tintColor, VibrantButton, .contentInsets, .image, .isIndicatingActivity (+1 more)
+Nodes (10): HeaderContentViewController, .isViewingHeader, .preferredStatusBarStyle, .tintColor, VibrantButton, .contentInsets, .image, .isIndicatingActivity (+2 more)
 
 ### Community 31 - "AppOffloadView"
-Cohesion: 0.09
-Nodes (20): AppOffloadError, backupUnavailable, .errorDescription, inUse, restoreRequired, sourceMissing, unsupported, AppOffloadService (+12 more)
+Cohesion: 0.12
+Nodes (13): AppOffloadService, .isRunning, AppOffloadAction, .id, offload, restore, AppOffloadConsoleView, .body (+5 more)
 
 ### Community 32 - "InstalledApp"
 Cohesion: 0.05
 Nodes (26): InstalledApp, .appIDCount, .appsDirectoryURL, .certificateStatus, .freeAccountActiveAppsLimit, .installedBackupAppUTI, .isSideloaded, .localizedVersion (+18 more)
 
 ### Community 33 - "UIAlertController"
-Cohesion: 0.06
-Nodes (21): AppGroupResolution, correctAndProceed, keepOriginal, ExtensionRemovalHandler, InstallAppHandler, PreflightChecksHandler, ProfileCustomizationChoice, defaultProfile (+13 more)
+Cohesion: 0.07
+Nodes (18): AppGroupResolution, correctAndProceed, keepOriginal, InstallAppHandler, ProfileCustomizationChoice, defaultProfile, profile, UnsupportedVersionHandler (+10 more)
 
 ### Community 34 - "Codable"
-Cohesion: 0.21
-Nodes (10): AppTokensRequest, AssignAppGroupsRequest, ClientPayload, GrandSlamAuthResponse, GrandSlamStatus, SRPCompleteRequest, SRPInitRequest, AppleAuth (+2 more)
+Cohesion: 0.10
+Nodes (25): AppTokensRequest, AssignAppGroupsRequest, ClientPayload, CodingKeys, au, c, cpd, i (+17 more)
 
 ### Community 35 - "PersistentContainer"
-Cohesion: 0.10
-Nodes (10): DatabaseError, databaseDowngradeDetected, .errorCode, .errorDescription, .errorDomain, .failureReason, migrationFailed, missingAppGroup (+2 more)
+Cohesion: 0.09
+Nodes (11): DatabaseError, databaseDowngradeDetected, .errorCode, .errorDescription, .errorDomain, .failureReason, migrationFailed, missingAppGroup (+3 more)
 
 ### Community 36 - "CertificateManager"
-Cohesion: 0.19
+Cohesion: 0.17
 Nodes (3): ActiveSigningCertificate, .serialNumber, CertificateManager
 
 ### Community 37 - "BonjourDiscoveryManager"
-Cohesion: 0.11
-Nodes (5): BonjourDiscoveryManager, OneShotResolver, ServiceTypeInfo, .displayName, .id
+Cohesion: 0.09
+Nodes (11): BonjourDiscoveryManager, DiscoveredService, .id, OneShotResolver, ResolvedServiceInfo, .id, ServiceTypeInfo, .displayName (+3 more)
 
 ### Community 38 - "View"
-Cohesion: 0.04
-Nodes (76): SigningAccountDetailView, .needsReconnect, AccountChoiceRow, AppManagementView, .appName, .body, .bundleIdentifier, .canActOnInstalledApp (+68 more)
+Cohesion: 0.03
+Nodes (80): ShareIPAView, .body, AccountChoiceRow, AppManagementView, .appName, .body, .bundleIdentifier, .canActOnInstalledApp (+72 more)
 
 ### Community 39 - "GitHubDiagnosticsStore"
-Cohesion: 0.08
-Nodes (26): Entry, .details, Event, cacheHit, checkFinished, checkPublished, checkSkipped, checkStarted (+18 more)
+Cohesion: 0.05
+Nodes (39): Entry, .details, Event, cacheHit, checkFinished, checkPublished, checkSkipped, checkStarted (+31 more)
 
 ### Community 40 - "PillButton"
 Cohesion: 0.05
@@ -726,67 +719,67 @@ Nodes (27): append_diff(), check_missing_nodes(), compare_attributes(), compare_
 
 ### Community 42 - "NSManagedObjectContext"
 Cohesion: 0.06
-Nodes (11): NSManagedObjectContext, DatabaseManager, .isStarted, .viewContext, WidgetDataManager, NSPredicate, FetchSourcesError, .errorDescription (+3 more)
+Nodes (11): NSManagedObjectContext, Foundation.JSONDecoder, .managedObjectContext, .sourceURL, DatabaseManager, .isStarted, .viewContext, .isPersisted (+3 more)
 
 ### Community 43 - "BrowseViewController"
-Cohesion: 0.05
-Nodes (12): BrowseViewController, .category, .searchPredicate, AppCardCollectionViewCell, .screenshots, AppSorting, `default`, developer (+4 more)
+Cohesion: 0.08
+Nodes (10): BrowseViewController, .category, .searchPredicate, AppSorting, `default`, developer, .isAscending, lastUpdated (+2 more)
 
 ### Community 44 - "DeveloperServicesViewModel"
-Cohesion: 0.12
-Nodes (12): InfoRow, .body, .body, .body, .body, DeveloperServicesViewModel, .errorMessage, .isPaidAccount (+4 more)
+Cohesion: 0.14
+Nodes (7): .body, .body, DeveloperServicesViewModel, .errorMessage, .isPaidAccount, .body, .body
 
 ### Community 45 - "MinimuxerWrapper.swift"
-Cohesion: 0.09
-Nodes (37): ProfileDumpMode, raw, zip, attachDebugger(), bindConnectionConfig(), debugApp(), dumpProfiles(), ensureMinimuxerReady() (+29 more)
+Cohesion: 0.10
+Nodes (33): attachDebugger(), bindConnectionConfig(), debugApp(), dumpProfiles(), ensureMinimuxerReady(), fetchUDID(), installAppBundle(), installIPA() (+25 more)
 
 ### Community 46 - "WirelessPairViewModel"
 Cohesion: 0.06
-Nodes (24): .pairingMethodsSection, WirelessPairTargetDialog, .body, .clientModeContent, .fallbackEndpointRow, .serverModeContent, WirelessPairView, .body (+16 more)
+Nodes (21): WirelessPairTargetDialog, .body, .clientModeContent, .fallbackEndpointRow, .serverModeContent, .body, PairingMode, client (+13 more)
 
 ### Community 47 - "ImportedIPA"
-Cohesion: 0.04
-Nodes (24): Observation, ImportedIPA, .formattedImportDate, .id, .isUpdateQueued, IPAImportIndex, GitHubUpdateDownloadJob, GitHubUpdateDownloadStore (+16 more)
+Cohesion: 0.05
+Nodes (26): ImportedIPA, .formattedImportDate, .id, .isUpdateQueued, IPAImportError, ambiguousAppBundles, bundleIdentifierMismatch, .errorDescription (+18 more)
 
 ### Community 48 - "CollapsingMarkdownView"
-Cohesion: 0.06
-Nodes (10): Mode, collapsed, expanded, UpdateCollectionViewCell, .mode, CollapsingMarkdownView, .intrinsicContentSize, .isCollapsed (+2 more)
+Cohesion: 0.09
+Nodes (11): debugLog(), formatLogMessage(), getFastTimestamp(), getTag(), verboseLog(), CollapsingMarkdownView, .intrinsicContentSize, .isCollapsed (+3 more)
 
-### Community 49 - ".body"
-Cohesion: 0.12
-Nodes (8): SideKickApp, .body, UpdateSuccessRecord, .id, ContentView, .appearance, .body, OpenedDownload
+### Community 49 - "UpdateSuccessRecord"
+Cohesion: 0.18
+Nodes (5): UpdateSuccessRecord, .id, UpdateSuccessSheet, .body, .versionLabel
 
 ### Community 50 - "MinimuxerImpl"
-Cohesion: 0.09
-Nodes (9): MinimuxerImpl, .activeProtocol, .deviceProbeTimeout, .gateway, .isLoggingEnabled, .isPairingFileLoaded, .pairingFileType, .statusPublisher (+1 more)
+Cohesion: 0.07
+Nodes (17): ProfileDumpMode, raw, zip, MinimuxerImpl, .activeProtocol, .deviceProbeTimeout, .gateway, .isLoggingEnabled (+9 more)
 
 ### Community 51 - ".body"
-Cohesion: 0.12
-Nodes (12): ActiveCertSectionView, CertificatesView, .allowedImportTypes, .allowedKeyImportTypes, .body, CreateCertificateSheetView, .body, .canCreate (+4 more)
-
-### Community 52 - "XCTestCase"
-Cohesion: 0.11
-Nodes (4): InstalledTarget, InstallReplacementPolicy, InstallReplacementPolicyTests, TreeMapTests
+Cohesion: 0.10
+Nodes (12): ActiveCertSectionView, CertificatesView, .allowedImportTypes, .allowedKeyImportTypes, .body, CreateCertificateSheetView, .canCreate, .isPaidWarningVisible (+4 more)
 
 ### Community 53 - "InfoPlistParser"
-Cohesion: 0.07
-Nodes (24): .infoPlistURL, InfoPlistParser, .appName, .backgroundModes, .buildVersion, .bundleIdentifier, .bundleName, .customURLSchemes (+16 more)
+Cohesion: 0.06
+Nodes (29): .errorCode, .errorDomain, SignerError, .errorDescription, invalidApp, missingAppBundle, missingInfoPlist, missingProvisioningProfile (+21 more)
 
 ### Community 54 - "GitHubUpdateDetailView"
-Cohesion: 0.05
-Nodes (30): Account selection, Retained payloads and temporary files, Screenshot findings, Suggested baseline overriding a choice, Update layout and missing Options, ResolvedUpdateSigningIdentity, account, certificate (+22 more)
+Cohesion: 0.06
+Nodes (29): Account selection, Retained payloads and temporary files, Screenshot findings, Suggested baseline overriding a choice, Update layout and missing Options, State, downloading, failed (+21 more)
 
 ### Community 55 - "CommandHandler"
-Cohesion: 0.08
-Nodes (16): CLIError, .errorDescription, executionFailed, invalidArgument, missingRequiredArgument, CommandHandler, SessionManager, .defaultSessionDirectory (+8 more)
+Cohesion: 0.09
+Nodes (11): CommandHandler, SessionManager, .defaultSessionDirectory, .defaultSessionURL, SessionStorageError, corruptedData, decryptionFailed, encryptionFailed (+3 more)
 
 ### Community 56 - "ProfileManagementViewModel"
-Cohesion: 0.11
-Nodes (11): PendingProfileImport, ProfileManagementView, .allowedImportTypes, .body, .failedRemoteProfiles, .filteredProfiles, ProfileManagementViewModel, .errorMessage (+3 more)
+Cohesion: 0.12
+Nodes (10): PendingProfileImport, ProfileManagementView, .allowedImportTypes, .body, .failedRemoteProfiles, .filteredProfiles, ProfileManagementViewModel, .errorMessage (+2 more)
 
 ### Community 57 - "OperationError"
 Cohesion: 0.04
 Nodes (40): OperationError, cacheClearError, .cancelled, certificateExpired, certificateRevoked, customCertificateExpired, customCertificateRevoked, .errorDescription (+32 more)
+
+### Community 58 - "StatusTone"
+Cohesion: 0.13
+Nodes (7): Tab, browse, myApps, news, settings, sources, TabBarController
 
 ### Community 59 - ".startImport"
 Cohesion: 0.17
@@ -794,15 +787,11 @@ Nodes (4): Mode, export, fileImport, TVWebFileTransferManager
 
 ### Community 60 - "MinimuxerError"
 Cohesion: 0.04
-Nodes (50): MinimuxerError, argv, attach, bundlePath, connectionModeNotConfigured, createAfc, createCoreDevice, createDebug (+42 more)
-
-### Community 61 - "ImportedCertificateCatalog"
-Cohesion: 0.17
-Nodes (5): ImportedCertificateCatalog, .certificates, ImportedCertificateCatalogTests, ImportedCertificateProfilePairingTests, ImportedCertificateStatusTests
+Nodes (53): MinimuxerComponent, heartbeat, mounter, MinimuxerError, argv, attach, bundlePath, connectionModeNotConfigured (+45 more)
 
 ### Community 62 - "SideStoreOperationService"
 Cohesion: 0.04
-Nodes (32): ExpirationNotificationScheduler, LocalVPNError, connection, .errorDescription, externalNotConnected, inUse, pairingRequired, LocalVPNService (+24 more)
+Nodes (46): .updateTargets, ExpirationNotificationScheduler, Failure, appListUnavailable, appRefreshFailed, connectionUnavailable, noEligibleApps, operationUnavailable (+38 more)
 
 ### Community 63 - "AppBundle"
 Cohesion: 0.11
@@ -813,36 +802,36 @@ Cohesion: 0.25
 Nodes (3): InstalledAppEntity, .displayRepresentation, InstalledAppQuery
 
 ### Community 66 - "Account"
-Cohesion: 0.09
-Nodes (18): CodingKeys, identifier, memberships, name, teamType, type, Membership, Team (+10 more)
+Cohesion: 0.06
+Nodes (22): .localizedName, Account, .id, .name, AuthSession, CodingKeys, identifier, memberships (+14 more)
 
 ### Community 67 - "CLIError"
-Cohesion: 0.21
-Nodes (17): CSRContext, FlagRegistry, GlobalOptions, isAnisetteJSONInvocation(), main(), parseAnisetteContext(), parseArchiveContext(), parseCSRContext() (+9 more)
+Cohesion: 0.10
+Nodes (28): CLIError, .errorDescription, executionFailed, invalidArgument, missingRequiredArgument, CSRContext, ExtensionsContext, InspectContext (+20 more)
 
 ### Community 68 - "CellContentDataSource"
 Cohesion: 0.08
-Nodes (9): CellContentDataSource, .anyIndexPathTranslator, .anyIsDynamic, .anyItemCount, .isDynamic, .placeholderView, .predicate, CellContentIndexPathTranslating (+1 more)
+Nodes (7): CellContentDataSource, .anyIndexPathTranslator, .anyIsDynamic, .anyItemCount, .isDynamic, .placeholderView, .predicate
 
 ### Community 69 - "SignInFlowHandler"
-Cohesion: 0.05
-Nodes (29): UIViewController, String, systemLocalizedString(), UIAlertAction, .cancel, .ok, TrustedPhoneNumber, TwoFactorDeliveryMode (+21 more)
+Cohesion: 0.07
+Nodes (24): String, systemLocalizedString(), TrustedPhoneNumber, TwoFactorDeliveryMode, sms, trustedDevice, voice, TwoFactorRequest (+16 more)
 
 ### Community 70 - "GitHubUpdateCandidate"
 Cohesion: 0.07
-Nodes (23): GitHubUpdateCandidate, .id, LiveContainerGuest, .id, .updateTarget, LiveContainerImportView, .body, .matches (+15 more)
+Nodes (24): GitHubUpdateCandidate, .id, LiveContainerGuest, .id, .updateTarget, .versionActions, LiveContainerImportView, .body (+16 more)
 
 ### Community 71 - "StandaloneOperationContext"
-Cohesion: 0.07
-Nodes (8): teams, AccountRepairDecision, cancel, proceed, StandaloneOperationContext, SignInHandler, SignInOperation, SignInResult
+Cohesion: 0.15
+Nodes (3): teams, SignInOperation, SignInResult
 
-### Community 72 - "UITableViewCell"
-Cohesion: 0.24
-Nodes (4): CellContentPrefetchingDataSource, FetchedResultsCollectionViewPrefetchingDataSource, FetchedResultsTableViewDataSource, FetchedResultsTableViewPrefetchingDataSource
+### Community 72 - "UICollectionViewController"
+Cohesion: 0.08
+Nodes (3): AppScreenshotsViewController, AboutPatreonHeaderView, PatreonViewController
 
-### Community 73 - "DeviceGatewayAPI"
-Cohesion: 0.12
-Nodes (8): DeviceGatewayAPI, DeviceProvider, .gateway, DeviceEndpoint, .gateway, .isInitialized, Mounter, .gateway
+### Community 73 - "BundleInspectorView"
+Cohesion: 0.11
+Nodes (20): BundleInspectorView, .body, .bundleID, .displayName, .infoPlist, .infoPlistParser, .provisioningProfile, .subExtensions (+12 more)
 
 ### Community 74 - "PipelineStep"
 Cohesion: 0.03
@@ -856,81 +845,77 @@ Nodes (5): NavigationBar, NavigationBarAppearance, UINavigationBarAppearance, Ne
 Cohesion: 0.06
 Nodes (12): ElementKind, button, sectionHeader, sourceHeader, FeaturedViewController, ReuseID, category, featuredApp (+4 more)
 
-### Community 77 - "AppViewController"
-Cohesion: 0.06
-Nodes (4): AppViewController, .preferredStatusBarStyle, UISpringTimingParameters, UIViewPropertyAnimator
-
-### Community 78 - "Color"
-Cohesion: 0.18
-Nodes (10): Color, .sideKickAccent, .sideKickAccentTint, .sideKickBlue, .sideKickCanvas, .sideKickOnAccent, SideKickLayout, Spacing (+2 more)
+### Community 78 - "StatusBadge"
+Cohesion: 0.07
+Nodes (26): StatusBadge, .body, StatusSymbol, .body, Color, .sideKickAccent, .sideKickAccentTint, .sideKickBlue (+18 more)
 
 ### Community 79 - "PlaceholderView"
-Cohesion: 0.06
-Nodes (11): IconButtonCollectionReusableView, LargeIconCollectionViewCell, InstalledAppsCollectionHeaderView, InstalledAppsCollectionFooterView, NoUpdatesCollectionViewCell, UpdatesCollectionHeaderView, AppBannerFooterView, ButtonCollectionReusableView (+3 more)
+Cohesion: 0.08
+Nodes (9): InstalledAppCollectionViewCell, InstalledAppsCollectionFooterView, NoUpdatesCollectionViewCell, UpdatesCollectionHeaderView, AppBannerFooterView, ButtonCollectionReusableView, PlaceholderCollectionReusableView, TextViewCollectionViewCell (+1 more)
 
 ### Community 80 - "Sendable"
-Cohesion: 0.08
-Nodes (51): AddCertificateResponse, AppGroupResponse, AppIDPayload, AppIDResponse, Attributes, CertificatesResponseDeveloperPortal, .endpoint, CertificatesResponseDeveloperServices2 (+43 more)
+Cohesion: 0.07
+Nodes (53): AddCertificateResponse, AppGroupResponse, AppIDPayload, AppIDResponse, Attributes, CertificatesResponseDeveloperPortal, .endpoint, CertificatesResponseDeveloperServices2 (+45 more)
 
 ### Community 81 - "Error"
-Cohesion: 0.06
-Nodes (28): AppSigningError, accountRequired, .errorDescription, MinimuxerInternalError, deviceEndpointNotInitialized, .errorDescription, networkIfaceNotRefreshed, pairingFailed (+20 more)
+Cohesion: 0.12
+Nodes (13): AbstractClassError, abstractInitializerInvoked, abstractMethodInvoked, MinimuxerInternalError, deviceEndpointNotInitialized, .errorDescription, networkIfaceNotRefreshed, pairingFailed (+5 more)
 
 ### Community 82 - "StoreApp"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (16): StoreApp, .allScreenshots, .altstoreAppID, .betaReleases, .category, .globallyUniqueID, .latestAvailableVersion, .otherCategoryPredicate (+8 more)
 
 ### Community 83 - "Decoder"
-Cohesion: 0.05
-Nodes (30): CodingUserInfoKey, Decoder, .managedObjectContext, .sourceURL, DecoderItem, .wrappedValue, Foundation.JSONDecoder, .managedObjectContext (+22 more)
+Cohesion: 0.11
+Nodes (13): Decoder, .managedObjectContext, .sourceURL, AnyDecodable, AnisetteServerData, Server, .id, AnisetteServerData (+5 more)
 
 ### Community 84 - "CodeSignValidationReason"
 Cohesion: 0.09
 Nodes (13): CodeSignValidationFlow, CodeSignValidationHandler, CodeSignValidationReason, differentAccount, differentTeam, expired, externalSigner, freeAccountLimitRevoked (+5 more)
 
 ### Community 85 - "UITableView"
-Cohesion: 0.17
-Nodes (9): AnyCellContentDataSource, AnyCompositeDataSource, CompositeCollectionViewPrefetchingDataSource, CompositeDataSource, .shouldFlattenSections, .typedDataSources, CompositeTableViewDataSource, CompositeTableViewPrefetchingDataSource (+1 more)
+Cohesion: 0.15
+Nodes (11): AnyCellContentDataSource, CellContentIndexPathTranslating, CellContentPrefetchingDataSource, AnyCompositeDataSource, CompositeCollectionViewPrefetchingDataSource, CompositeDataSource, .cellConfigurationHandler, .shouldFlattenSections (+3 more)
 
 ### Community 86 - ".export"
-Cohesion: 0.08
-Nodes (24): App, .keepsDataWhenReinstalled, InstalledRecord, LibraryIPA, Setting, bool, string, SideKickTransferError (+16 more)
+Cohesion: 0.13
+Nodes (13): App, .keepsDataWhenReinstalled, InstalledRecord, LibraryIPA, Setting, bool, string, SideKickTransferImportResult (+5 more)
 
 ### Community 87 - "ResignAppOperation"
-Cohesion: 0.13
+Cohesion: 0.15
 Nodes (3): profiles, RefreshAppOperation, ResignAppOperation
 
 ### Community 88 - "X509Certificate"
-Cohesion: 0.04
-Nodes (53): CodeSignKit.X509Certificate, CertificateEndpoint, developerPortal, developerServices2, .url, MetadataKey, autoRotationEnabled, certificateType (+45 more)
+Cohesion: 0.06
+Nodes (32): CodeSignKit.X509Certificate, CertificateEndpoint, developerPortal, developerServices2, .url, X509Certificate, .autoRotationEnabled, .certificateType (+24 more)
 
 ### Community 89 - "Compatibility.swift"
-Cohesion: 0.42
-Nodes (4): Data, .isPKCS12, PFXASN1, TLV
+Cohesion: 0.38
+Nodes (5): AppKit, Data, .isPKCS12, PFXASN1, TLV
 
 ### Community 90 - "AddSourceViewController"
-Cohesion: 0.06
+Cohesion: 0.08
 Nodes (9): AddSourceViewController, ReuseID, placeholderFooter, textFieldCell, Section, add, preview, recommended (+1 more)
 
 ### Community 91 - "SourceDetailContentViewController"
-Cohesion: 0.06
-Nodes (13): ScrollableContentViewController, DynamicCollectionViewDataSource, FetchedResultsCollectionViewDataSource, ElementKind, button, title, Section, about (+5 more)
+Cohesion: 0.07
+Nodes (12): ScrollableContentViewController, FetchedResultsCollectionViewDataSource, ElementKind, button, title, Section, about, featuredApps (+4 more)
 
 ### Community 92 - "ConsoleLog"
 Cohesion: 0.12
 Nodes (14): OSLog, Logger, OSLogEntryLog.Level, .localizedName, ConsoleLog, .bootCheckError, .isVerbose, debugLog() (+6 more)
 
 ### Community 93 - "InfoPlistCustomizationCoreView"
-Cohesion: 0.12
-Nodes (18): InfoPlistCustomizationCoreView, .actionBar, .addKeySheet, .advancedKeysSection, .body, .capabilitiesSection, .currentTarget, .dialogBody (+10 more)
+Cohesion: 0.13
+Nodes (22): InfoPlistCustomizationCoreView, .actionBar, .addKeySheet, .advancedKeysSection, .body, .capabilitiesSection, .currentTarget, .dialogBody (+14 more)
 
 ### Community 95 - "workflow.py"
 Cohesion: 0.11
 Nodes (33): boot_sim_async(), boot_sim_sync(), build(), clean(), clean_derived_data(), clean_spm_cache(), count_new_commits(), deploy() (+25 more)
 
 ### Community 96 - "SideSignConfigurationViewModel"
-Cohesion: 0.19
-Nodes (4): SideSignConfigurationView, .body, .divider, SideSignConfigurationViewModel
+Cohesion: 0.17
+Nodes (5): Color, SideSignConfigurationView, .body, .divider, SideSignConfigurationViewModel
 
 ### Community 97 - "Section"
 Cohesion: 0.08
@@ -941,12 +926,12 @@ Cohesion: 0.07
 Nodes (7): CollapsingTextView, .isCollapsed, .lineSpacing, .maximumNumberOfLines, .text, ErrorLogMenuButton, ErrorLogTableViewCell
 
 ### Community 99 - "AppBannerView"
-Cohesion: 0.07
-Nodes (15): AppAction, custom, install, open, update, AppBannerView, .accessibilityAttributedLabel, .accessibilityAttributedValue (+7 more)
+Cohesion: 0.06
+Nodes (15): AppBannerCollectionViewCell, AppAction, custom, install, open, update, AppBannerView, .accessibilityAttributedLabel (+7 more)
 
 ### Community 100 - "ReviewPermissionsViewController"
-Cohesion: 0.11
-Nodes (5): ReviewPermissionsViewController, Section, approve, known, unknown
+Cohesion: 0.08
+Nodes (11): ArrayCollectionViewDataSource, ReviewPermissionsViewController, Section, approve, known, unknown, EntitlementsReviewHandler, PermissionReviewMode (+3 more)
 
 ### Community 102 - "AppIDsViewController"
 Cohesion: 0.08
@@ -954,23 +939,23 @@ Nodes (4): AppIDsViewController, .isLoading, TextCollectionReusableView, Sources
 
 ### Community 103 - "UIButton"
 Cohesion: 0.04
-Nodes (15): UIButton, .activityCount, .activityIndicatorView, .isIndicatingActivity, AboutPatreonHeaderView, PatreonViewController, DeleteAppAlertViewController, .isChecked (+7 more)
+Nodes (25): IconButtonCollectionReusableView, LargeIconCollectionViewCell, UIButton, .activityCount, .activityIndicatorView, .isIndicatingActivity, NSLayoutConstraint, UIView (+17 more)
 
 ### Community 104 - "DynamicDataSource"
-Cohesion: 0.16
-Nodes (5): DynamicCollectionViewPrefetchingDataSource, DynamicDataSource, .isDynamic, DynamicTableViewDataSource, DynamicTableViewPrefetchingDataSource
+Cohesion: 0.15
+Nodes (6): DynamicCollectionViewDataSource, DynamicCollectionViewPrefetchingDataSource, DynamicDataSource, .isDynamic, DynamicTableViewDataSource, DynamicTableViewPrefetchingDataSource
 
 ### Community 105 - "AppearanceSettings"
-Cohesion: 0.08
-Nodes (23): AppearanceMode, .colorScheme, dark, .id, .interfaceStyle, light, system, .title (+15 more)
+Cohesion: 0.13
+Nodes (15): AppearanceSettings, .accent, .accentTint, .accentUIColor, .customAccent, .isDefault, .matchesAppIcon, .mode (+7 more)
 
 ### Community 106 - "BonjourDiscoveryViewModel"
-Cohesion: 0.19
-Nodes (3): BonjourDiscoveryViewModel, .processedDomains, DomainSection
+Cohesion: 0.13
+Nodes (7): BonjourDiscoveryViewModel, .processedDomains, .processedInstances, .processedServiceTypes, DomainSection, ServiceInstanceSection, ServiceTypeSection
 
 ### Community 107 - "GitHubHistoryStore"
-Cohesion: 0.19
-Nodes (4): GitHubHistoryPage, Entry, GitHubHistoryStore, Key
+Cohesion: 0.12
+Nodes (8): GitHubHistoryPage, Entry, GitHubHistoryStore, Key, GitHubUpdateDiscovery, Fixture, GitHubHistoryStoreTests, Attempts
 
 ### Community 108 - "CertificateStatus"
 Cohesion: 0.21
@@ -978,23 +963,23 @@ Nodes (5): CertificateStatus, expired, revoked, valid, VerifyCertificateOperatio
 
 ### Community 109 - "EntitlementsCustomizationViewModel"
 Cohesion: 0.13
-Nodes (15): .activeEntitlementsSection, .addCustomKeySheet, .dialogActionBar, EntitlementEntry, EntitlementsCustomizationViewModel, .availableCatalogEntries, .bundleID, .currentTarget (+7 more)
+Nodes (11): .addCustomKeySheet, .targetPickerView, EntitlementsCustomizationViewModel, .bundleID, .currentTarget, .knownCatalog, .policyRemovalMessage, .readOnlyEntitlements (+3 more)
 
 ### Community 112 - ".getAuthenticatedTeam"
-Cohesion: 0.12
-Nodes (9): AuthManager, .adsid, .currentAppleID, .hasStoredPassword, .hasStoredXcodeToken, .isAuthenticated, .password, .portalProxy (+1 more)
+Cohesion: 0.09
+Nodes (10): AuthManager, .adsid, .currentAppleID, .hasStoredPassword, .hasStoredXcodeToken, .isAuthenticated, .password, .portalProxy (+2 more)
 
 ### Community 113 - "AppsEntry"
-Cohesion: 0.13
-Nodes (5): SelectAppIntent, AppsEntry, AppsTimelineProvider, AppsTimelineProviderBase, SelectAppTimelineProvider
+Cohesion: 0.10
+Nodes (12): AltWidgetLogging, .isVerboseLoggingEnabled, debugLog(), getFastTimestamp(), getTag(), verboseLog(), SelectAppIntent, AppsEntry (+4 more)
 
 ### Community 114 - "GitHubCredentialStore"
-Cohesion: 0.08
-Nodes (21): Credential, .isGitHubAccount, GitHubCredentialError, .errorDescription, keychain, missing, GitHubCredentialStore, .baseQuery (+13 more)
+Cohesion: 0.05
+Nodes (39): Security, DeviceCode, GitHubAccountSession, .account, .isSignedIn, GitHubAppConfiguration, .installURL, .isConfigured (+31 more)
 
 ### Community 115 - "BaseDeviceGateway"
-Cohesion: 0.08
-Nodes (15): matchingPriority(), NativeOperationExecutor, AbstractClassError, abstractInitializerInvoked, abstractMethodInvoked, BaseDeviceGateway, .deviceEndpointIp, .isInitialized (+7 more)
+Cohesion: 0.12
+Nodes (10): BaseDeviceGateway, .deviceEndpointIp, .isInitialized, .logTag, .pairingDataDict, .pairingFileData, .pairingFileType, RSPProcessInfo (+2 more)
 
 ### Community 116 - "CacheItem"
 Cohesion: 0.08
@@ -1002,19 +987,19 @@ Nodes (15): CacheManager, .internalAppsDirectory, .resignedAppsDirectory, CacheI
 
 ### Community 117 - "ConnectionConfig"
 Cohesion: 0.07
-Nodes (26): ConnectionConfig, .defaultOverrideIP, .defaultRemoteServerIP, .defaultWireGuardServerHost, .defaultWireGuardServerPort, .formattedTunnelIface, .formattedTunnelPeer, .overrideIPStorage (+18 more)
+Nodes (29): ConnectionConfig, .defaultOverrideIP, .defaultRemoteServerIP, .defaultWireGuardServerHost, .defaultWireGuardServerPort, .formattedTunnelIface, .formattedTunnelPeer, .overrideIPStorage (+21 more)
 
 ### Community 118 - "RemoteAnisetteConfigurationError"
-Cohesion: 0.14
-Nodes (4): RemoteAnisetteConfiguration, RemoteAnisetteConfigurationClient, RemoteAnisetteSelection, RemoteAnisetteConfigurationTests
+Cohesion: 0.08
+Nodes (18): RemoteAnisetteConfiguration, RemoteAnisetteConfigurationClient, RemoteAnisetteConfigurationError, .errorDescription, invalidFile, missingHeaders, noRecommendedServer, unavailable (+10 more)
 
 ### Community 119 - "EMProxyError"
 Cohesion: 0.13
 Nodes (15): EMProxyError, cryptoInitFailed, .description, .errorDescription, handshakeClientNotConfigured, invalidBindAddressPointer, invalidSocketAddress, invalidUTF8String (+7 more)
 
-### Community 120 - "MinimuxerCommon"
-Cohesion: 0.12
-Nodes (9): EMProxy, MinimuxerCommon, Network, Notification.Name, MinimuxerStatus, inprogress, started, stopped (+1 more)
+### Community 120 - "Device"
+Cohesion: 0.11
+Nodes (13): CodingKeys, deviceClass, deviceID, identifier, name, osVersion, status, type (+5 more)
 
 ### Community 121 - "BonjourDiscoveryViewModel"
 Cohesion: 0.09
@@ -1028,12 +1013,16 @@ Nodes (8): verify(), package(), CompletedQueueIntegrationTests, LiveContainerImp
 Cohesion: 0.12
 Nodes (6): FetchedResultsDataSource, .contentView, .fetchedResultsController, .itemCount, .liveFetchLimit, ProxyPredicate
 
+### Community 124 - "UITests"
+Cohesion: 0.12
+Nodes (4): SeededGenerator, String, .trimmedIndentation, UITests
+
 ### Community 125 - "AppDetailCollectionViewController"
-Cohesion: 0.05
-Nodes (15): AppScreenshotsViewController, InfoMode, fullError, localizedDescription, UIFontDescriptor, AltAppIconsViewController, AltIcon, CodingKeys (+7 more)
+Cohesion: 0.07
+Nodes (14): InfoMode, fullError, localizedDescription, UIFontDescriptor, AltAppIconsViewController, AltIcon, CodingKeys, iconName (+6 more)
 
 ### Community 126 - "DownloadAppOperation"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (5): AltStorePlist, Dependency, .preferredFilename, DownloadAppOperation, DownloadProgressDelegate
 
 ### Community 127 - "AnisetteServersManager"
@@ -1045,19 +1034,19 @@ Cohesion: 0.12
 Nodes (9): ConsoleLogView, .body, ConsoleLogViewModel, .activeHeaderTitle, .activeLogURL, LogSource, console, imported (+1 more)
 
 ### Community 130 - "SideKickStorageCleanup"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (8): InstallTemporaryDirectory, OwnedStoragePath, RemovableStorageItem, .id, SideKickStorageCleanup, .hasActiveOperations, StorageRemovalPolicy, StorageCleanupTests
 
 ### Community 131 - "AppScreenshot"
-Cohesion: 0.11
-Nodes (8): AppScreenshot, .aspectRatio, .deviceType, .screenshotID, .size, AppScreenshots, Collection, .deviceType
+Cohesion: 0.08
+Nodes (14): AppScreenshot, .aspectRatio, .deviceType, .screenshotID, .size, AppScreenshots, CodingKeys, height (+6 more)
 
 ### Community 132 - ".fetchAnisetteHeaders"
-Cohesion: 0.14
+Cohesion: 0.12
 Nodes (10): DeviceDataError, corruptedData, decryptionFailed, encryptionFailed, .errorDescription, fileNotFound, invalidPassword, DeviceDataManager (+2 more)
 
 ### Community 133 - "UserCustomizationsView"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (8): EditDialogState, UserCustomizationsView, .appImportSourceModeBinding, .body, .cellularRefreshShortcutsSection, .customizeAppExtensionsBinding, .divider, .generalSection
 
 ### Community 134 - "ImportedCertificateError"
@@ -1072,21 +1061,17 @@ Nodes (3): BaseEntity, SerializationFormat, Fetchable
 Cohesion: 0.18
 Nodes (4): KeychainAccess, Keychain, KeychainItem, .wrappedValue
 
-### Community 137 - "Identifiable"
-Cohesion: 0.09
-Nodes (14): .repositoryName, Dictionary, DiscoveredService, .id, ResolvedServiceInfo, .id, .activeSigningCertificateBase64Encoded, CharacterSet (+6 more)
-
 ### Community 138 - "UInt32"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (3): ProvisioningSessionManager, RemoteAnisetteDataProvider, .requiresLocalLibraries
 
 ### Community 139 - "DeveloperPortalError"
-Cohesion: 0.04
-Nodes (53): Code, invalidApp, missingAppBundle, missingInfoPlist, missingProvisioningProfile, unknown, .errorCode, .errorDomain (+45 more)
+Cohesion: 0.07
+Nodes (29): DeveloperPortalError, accountRepairRequired, appGroupDoesNotExist, appIDDoesNotExist, appSpecificPasswordRequired, authenticationHandshakeFailed, bundleIdentifierUnavailable, certificateDoesNotExist (+21 more)
 
 ### Community 140 - "OperationStep"
-Cohesion: 0.16
-Nodes (6): OperationContext, OperationStepItem, PipelineOperationContext, WeightedOperationContext, OperationStep, DeactivateAppOperation
+Cohesion: 0.13
+Nodes (8): OperationContext, OperationStepItem, PipelineOperationContext, StandaloneOperationContext, WeightedOperationContext, OperationStep, DeactivateAppOperation, ScheduleExpirationWarningNotificationOperation
 
 ### Community 141 - "TimeInterval"
 Cohesion: 0.08
@@ -1094,14 +1079,14 @@ Nodes (22): TimeInterval, Anisette, .defaultODAMetadataURLString, AppConstants, 
 
 ### Community 142 - "SetupStatus"
 Cohesion: 0.10
-Nodes (20): PairingSetupImporter, RequiredSetupView, .accountPage, .body, .pairingPage, .shortcutPage, .shortcutTestPage, .vpnPage (+12 more)
+Nodes (23): .databaseStatusView, RequiredSetupView, .accountPage, .body, .pairingPage, .shortcutPage, .shortcutTestPage, .vpnPage (+15 more)
 
 ### Community 143 - "Archive"
-Cohesion: 0.10
-Nodes (9): Archive, CentralDirectoryRecord, Data, Entry, .isDirectory, .posixPermissions, Reader, Writer (+1 more)
+Cohesion: 0.16
+Nodes (6): Archive, Entry, .isDirectory, .posixPermissions, Reader, SideSignTests
 
 ### Community 144 - "enableJITSideJITServer"
-Cohesion: 0.18
+Cohesion: 0.14
 Nodes (8): EnableJITOperation, enableJITSideJITServer(), notifyJITSuccess(), SideJITServerErrorType, deviceNotFound, errorConnecting, invalidURL, other
 
 ### Community 145 - "NSManagedObject"
@@ -1112,53 +1097,53 @@ Nodes (10): NSManagedObject, .sourceApps, .sourceNewsItems, .sourceSourceId, .so
 Cohesion: 0.13
 Nodes (6): .items, AnisetteServersView, .body, AnisetteViewModel, .hasHiddenItems, .visibleItems
 
-### Community 147 - "GitHubHistoryClient"
-Cohesion: 0.23
-Nodes (7): Artifact, Artifacts, Asset, GitHubHistoryClient, Release, Run, Runs
+### Community 147 - "CharacterSet"
+Cohesion: 0.08
+Nodes (25): GitHubSourceIdentity, .sourceIdentity, Artifact, Artifacts, Asset, GitHubHistoryClient, GitHubHistoryError, ambiguousAsset (+17 more)
 
 ### Community 148 - "SideJITServerConfigView"
-Cohesion: 0.09
-Nodes (24): SideJITConnectionStatus, checking, .color, disabled, disconnected, discovering, ready, .title (+16 more)
+Cohesion: 0.07
+Nodes (26): SideJITManager, SideJITConnectionStatus, checking, .color, disabled, disconnected, discovering, ready (+18 more)
 
 ### Community 149 - "LiveContainerGuest"
-Cohesion: 0.13
-Nodes (6): GitHubUpdateConfigurationStore, .pendingSourcesURL, LiveContainerPendingSource, Notification.Name, .body, LiveContainerImportTests
+Cohesion: 0.08
+Nodes (12): LiveContainerState, GitHubUpdateConfigurationStore, .pendingSourcesURL, LiveContainerPendingSource, Notification.Name, .body, .body, GitHubBaselineTests (+4 more)
 
 ### Community 150 - "CharacterSet"
 Cohesion: 0.15
 Nodes (6): AnisetteConfiguration, ValidationError, .errorDescription, header, server, AnisetteConfigurationTests
 
-### Community 151 - "SideSignHeaders"
-Cohesion: 0.15
-Nodes (3): SideSignHeaders, SideSignConfigManager, .configFileURL
-
 ### Community 152 - "RFC7693BLAKE2s"
-Cohesion: 0.21
-Nodes (4): BLAKE2s, EMProxyTests, HandshakeState, RFC7693BLAKE2s
+Cohesion: 0.14
+Nodes (7): RawPacket, .data, BLAKE2s, EMProxyTests, HandshakeState, RFC7693BLAKE2s, UInt32
 
 ### Community 153 - "DeviceConnectionManager"
-Cohesion: 0.19
-Nodes (7): CandidatePeer, DeviceConnectionManager, .deviceProbeTimeout, .gateway, TunnelNetInfo, .description, .linkType
+Cohesion: 0.13
+Nodes (10): ConnectionConfigBinding, DeviceConnectionMode, localVPN, notConfigured, remoteServer, CandidatePeer, DeviceConnectionManager, .deviceProbeTimeout (+2 more)
 
 ### Community 154 - "ProvisioningProfile"
-Cohesion: 0.11
-Nodes (16): CodingKeys, bundleIdentifier, creationDate, data, deviceIDs, expirationDate, identifier, isFreeProvisioningProfile (+8 more)
+Cohesion: 0.23
+Nodes (4): ProvisioningProfile, .certificates, .entitlements, .id
+
+### Community 155 - "AppGroup"
+Cohesion: 0.14
+Nodes (8): .groupIdentifier, DeveloperPortalAPI, AppGroup, .id, CodingKeys, groupID, identifier, name
 
 ### Community 156 - ".tableView"
 Cohesion: 0.13
 Nodes (6): ProfileRowItemView, .body, .expirationString, .isExpired, .isReady, SelectProfileViewController
 
 ### Community 157 - "AppState"
-Cohesion: 0.13
-Nodes (11): ContentView, .body, AppState, BackupOperation, backup, restore, BackupOperationFailure, Bundle (+3 more)
+Cohesion: 0.12
+Nodes (7): AppState, BackupOperation, backup, restore, BackupOperationFailure, Bundle, .appName
 
 ### Community 158 - "AppContentViewController"
-Cohesion: 0.11
-Nodes (7): AppContentViewController, Row, description, permissions, screenshots, subtitle, versionDescription
+Cohesion: 0.06
+Nodes (12): AppContentViewController, Row, description, permissions, screenshots, subtitle, versionDescription, SelectTeamViewController (+4 more)
 
 ### Community 159 - "ConsoleLog"
-Cohesion: 0.07
-Nodes (18): os.log, DateTimeUtil, CompositeOutputStream, OutputStream, SyslogOutputStream, ConsoleLog, .captureError, .consoleLogsDir (+10 more)
+Cohesion: 0.13
+Nodes (13): ConsoleLog, .captureError, .consoleLogsDir, .logFileURL, .logName, LogNameInfo, .fileName, SuffixFormat (+5 more)
 
 ### Community 160 - "StorageDirectoryUsage"
 Cohesion: 0.23
@@ -1169,72 +1154,68 @@ Cohesion: 0.13
 Nodes (4): AbstractConsoleLogger, BufferedConsoleLogger, ConsoleLogger, UnBufferedConsoleLogger
 
 ### Community 162 - "TreeMap"
-Cohesion: 0.13
-Nodes (9): Color, black, red, Iterator, Node, TreeMap, .isEmpty, .keys (+1 more)
+Cohesion: 0.15
+Nodes (8): Color, black, red, Node, TreeMap, .isEmpty, .keys, .values
 
-### Community 163 - "UInt32"
-Cohesion: 0.14
-Nodes (8): ipv4String(), sockaddrIPv4(), sockaddrIPv6(), sockaddrNetmaskIPv4(), validatedSockaddrLength(), RawPacket, .data, UInt32
+### Community 163 - "LocalVPNService"
+Cohesion: 0.11
+Nodes (12): LocalVPNError, connection, .errorDescription, externalNotConnected, inUse, pairingRequired, LocalVPNService, .externalConnected (+4 more)
 
 ### Community 164 - "ConnectionSettingsView"
 Cohesion: 0.06
-Nodes (29): ChecklistRow, .body, LocalConnectionHelpView, .body, LocalConnectionSettingsView, .body, .isReady, PairingSetupErrorForVPN (+21 more)
+Nodes (25): ChecklistRow, .body, LocalConnectionHelpView, .body, LocalConnectionSettingsView, .body, .isReady, PairingSetupErrorForVPN (+17 more)
 
 ### Community 165 - "NetworkObserverService"
-Cohesion: 0.15
-Nodes (5): WirelessPairService, .gateway, WirelessPairStartGate, .onReadyToPair, .onRequestPin
+Cohesion: 0.09
+Nodes (10): debugLog(), getFastTimestamp(), getTag(), MinimuxerLogging, .isLoggingEnabled, verboseLog(), WirelessPairService, .gateway (+2 more)
 
 ### Community 166 - "PlatformURL"
 Cohesion: 0.12
 Nodes (10): BuildVersion, ProcessInfo, .operatingSystemBuild, .shortVersion, .sparseRestorePatched, Platform, ios, macos (+2 more)
 
 ### Community 167 - "EntitlementsCustomizationCoreView"
-Cohesion: 0.11
-Nodes (14): EntitlementsCustomizationCoreView, .accountBadge, .addCustomKeyButton, .availableEntitlementsSection, .body, .contentView, .dialogBody, .dialogHeaderView (+6 more)
-
-### Community 168 - "RemoteAnisetteConfigurationError"
-Cohesion: 0.15
-Nodes (14): RemoteAnisetteConfigurationError, .errorDescription, invalidFile, missingHeaders, noRecommendedServer, unavailable, unsafeServer, unsupportedHeader (+6 more)
+Cohesion: 0.10
+Nodes (16): EntitlementsCustomizationCoreView, .accountBadge, .activeEntitlementsSection, .addCustomKeyButton, .availableEntitlementsSection, .body, .contentView, .dialogActionBar (+8 more)
 
 ### Community 169 - "NewsItem"
 Cohesion: 0.09
 Nodes (12): CodingKeys, appID, caption, date, externalURL, identifier, imageURL, notify (+4 more)
 
 ### Community 170 - "AppIconController"
-Cohesion: 0.14
-Nodes (5): .matchesAppIcon, AppIconController, .liveContainerBundle, .matchesAccent, Notification.Name
+Cohesion: 0.13
+Nodes (5): .body, AppIconController, .liveContainerBundle, .matchesAccent, Notification.Name
 
-### Community 171 - "PairingFileManager"
+### Community 171 - "PairingProtocol"
 Cohesion: 0.12
-Nodes (9): PairingFile, minimuxerPairingProtocol(), PairingFileManager, .activeProtocol, .persistedActiveProtocol, .preferredProtocol, .supportedContentTypes, PairingFileMetadata (+1 more)
+Nodes (14): PairingSetupImporter, PairingProtocol, .defaultPort, .description, lockdown, rppairing, unknown, minimuxerPairingProtocol() (+6 more)
 
 ### Community 172 - "DevicesListView"
 Cohesion: 0.11
 Nodes (10): AppGroupsListView, .filteredGroups, AppIDsListView, .deleteAlertMessage, .filteredAppIDs, DeveloperServicesToastView, .body, DeveloperServicesView (+2 more)
 
 ### Community 174 - "NetworkObserverService"
-Cohesion: 0.12
-Nodes (10): NetworkObserverService, .currentPath, .isIKEv2IPSecAvailable, .isUsbSatisfied, .isUTunAvailable, .isWifiSatisfied, .isWiredSatisfied, .pathPublisher (+2 more)
+Cohesion: 0.13
+Nodes (8): NetworkObserverService, .currentPath, .isIKEv2IPSecAvailable, .isWifiSatisfied, .isWiredSatisfied, .pathPublisher, Session, State
 
 ### Community 175 - "CertificateASN1Parser.swift"
-Cohesion: 0.21
-Nodes (18): CommonCrypto, ASN1Item, CertificateBriefInfo, computeSHA1Fingerprint(), computeSHA256Fingerprint(), computeValidityStats(), friendlyOIDLabel(), getBriefInfo() (+10 more)
+Cohesion: 0.20
+Nodes (19): CommonCrypto, ASN1Item, CertificateBriefInfo, computeSHA1Fingerprint(), computeSHA256Fingerprint(), computeValidityStats(), friendlyOIDLabel(), getBriefInfo() (+11 more)
 
 ### Community 176 - "AppPermissionsCard"
 Cohesion: 0.17
 Nodes (6): AppPermissionsCard, .body, .isTitleVisible, AppPermissionsCard_Previews, .previews, TransitionKey
 
 ### Community 177 - "AppProtocol"
-Cohesion: 0.06
-Nodes (25): .app, ALTApplication, .storeApp, .url, AnyApp, AppProtocol, AppVersion, .bundleIdentifier (+17 more)
+Cohesion: 0.07
+Nodes (21): .app, ALTApplication, .storeApp, .url, AnyApp, AppProtocol, AppVersion, .bundleIdentifier (+13 more)
 
 ### Community 178 - "AppPermission"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (9): AppPermission, .type, .usageDescription, AppPermissions, CodingKeys, entitlements, name, privacy (+1 more)
 
 ### Community 179 - "UnsavedSettingsCoordinator"
-Cohesion: 0.27
-Nodes (4): Draft, UnsavedSettingsCoordinator, .hasUnsavedChanges, UnsavedSettingsTests
+Cohesion: 0.08
+Nodes (9): installed, TabReselectGuard, Draft, UnsavedSettingsCoordinator, .hasUnsavedChanges, GuardLifetime, UnsavedSettingsGuard, View (+1 more)
 
 ### Community 180 - "LocalDevVPNStep"
 Cohesion: 0.14
@@ -1242,99 +1223,99 @@ Nodes (16): AppleIDStep, .body, CompleteStep, .body, .hasPairingFile, .isAuthent
 
 ### Community 181 - "WidgetKit"
 Cohesion: 0.09
-Nodes (13): GameplayKit, AltWidgetBundle, .body, ActiveAppsWidget, ActiveAppsWidgetView, .body, .placeholder, Color (+5 more)
+Nodes (14): GameplayKit, AltWidgetBundle, .body, ActiveAppsWidget, .body, ActiveAppsWidgetView, .body, .placeholder (+6 more)
 
 ### Community 182 - "StorageExplorerViewModel"
 Cohesion: 0.12
-Nodes (9): .body, PasteConflict, .id, StorageExplorerItem, .formattedDate, .formattedSize, .id, StorageExplorerViewModel (+1 more)
+Nodes (7): .body, StorageExplorerItem, .formattedDate, .formattedSize, .id, StorageExplorerViewModel, .filteredAndSortedItems
 
-### Community 183 - "SideSignHeaders"
-Cohesion: 0.07
-Nodes (15): ObjectiveC, Code, incorrectPermissions, incorrectVersionOrder, noVersions, Error, MergeError, .errorDomain (+7 more)
+### Community 183 - "NSConstraintConflict"
+Cohesion: 0.16
+Nodes (5): ObjectiveC, MergePolicy, NSConstraintConflict, .allObjects, .snapshots
 
 ### Community 184 - "UpdateSigningIdentity"
 Cohesion: 0.27
 Nodes (7): UpdateSigningIdentity, account, certificate, .isValidReference, .teamIdentifier, UpdateSigningIdentityRegistry, UpdateSigningIdentityTests
 
 ### Community 185 - "Stage"
-Cohesion: 0.10
-Nodes (21): Stage, anisette, anisetteResync, appDataTransfer, authComplete, authentication, authInit, authTokens (+13 more)
+Cohesion: 0.04
+Nodes (53): DiagnosticsStore, Entry, .details, ErrorKind, apple, cocoa, keychain, network (+45 more)
 
 ### Community 186 - "FetchedResultsCollectionViewPrefetchingDataSource"
-Cohesion: 0.16
-Nodes (5): ArrayCollectionViewDataSource, ArrayCollectionViewPrefetchingDataSource, ArrayDataSource, ArrayTableViewDataSource, ArrayTableViewPrefetchingDataSource
+Cohesion: 0.17
+Nodes (4): ArrayCollectionViewPrefetchingDataSource, ArrayDataSource, ArrayTableViewDataSource, ArrayTableViewPrefetchingDataSource
 
-### Community 187 - "TabReselectGuard"
-Cohesion: 0.13
-Nodes (4): Kind, installed, liveContainer, TabReselectGuard
+### Community 187 - "Writer"
+Cohesion: 0.18
+Nodes (3): CentralDirectoryRecord, Data, Writer
 
 ### Community 188 - "LocalInterfaceType"
-Cohesion: 0.10
-Nodes (21): DeviceConnectionMode, localVPN, notConfigured, remoteServer, LocalInterfaceInfo, .id, getDeviceConnectionMode(), ConfigRow (+13 more)
+Cohesion: 0.07
+Nodes (32): LocalInterfaceInfo, .id, LocalInterfaceType, airdrop, cellular, ethernet, hotspotBridge, .isVPN (+24 more)
 
 ### Community 189 - "WidgetDataManager"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (8): WidgetDataManager, .containerURL, .hasWidgetData, .iconDirectoryURL, .isVerboseLoggingEnabled, .jsonFileURL, WidgetAppItem, WidgetDataSnapshot
 
 ### Community 190 - "Button"
-Cohesion: 0.09
-Nodes (9): Button, .intrinsicContentSize, .isEnabled, .isHighlighted, LuminanceToAlphaWrapper, .body, View, PaginationIntent (+1 more)
+Cohesion: 0.11
+Nodes (9): Button, .intrinsicContentSize, .isEnabled, .isHighlighted, LuminanceToAlphaWrapper, .body, View, .content (+1 more)
 
 ### Community 191 - "PairingError"
-Cohesion: 0.19
-Nodes (11): plist, LockdownPairingFile, PairingFileParser, RPPairingFile, PairingError, ambiguous, .description, .errorDescription (+3 more)
+Cohesion: 0.17
+Nodes (12): plist, LockdownPairingFile, PairingFile, PairingFileParser, RPPairingFile, PairingError, ambiguous, .description (+4 more)
 
 ### Community 192 - "ReleaseTrack"
-Cohesion: 0.10
-Nodes (12): ReleaseTrack, .releases, .type, ReleaseTrackType, alpha, .betaTracks, .description, local (+4 more)
+Cohesion: 0.09
+Nodes (13): .hasUpdate, ReleaseTrack, .releases, .type, ReleaseTrackType, alpha, .betaTracks, .description (+5 more)
 
 ### Community 193 - "CodingKeys"
 Cohesion: 0.09
 Nodes (23): CodingKeys, bundleIdentifier, category, developerName, downloadURL, iconURL, isBeta, localizedDescription (+15 more)
 
+### Community 194 - "BackgroundRefreshAppsOperation"
+Cohesion: 0.21
+Nodes (3): OperationActor, BackgroundRefreshAppsOperation, CFNotificationName
+
 ### Community 195 - "ProfileType"
 Cohesion: 0.10
 Nodes (18): Category, development, distribution, ProfileManagementStyle, manual, xcodeManaged, ProfileType, .acceptedDeviceTypes (+10 more)
 
-### Community 196 - ".fireDates"
-Cohesion: 0.22
-Nodes (3): DailyRefreshReminderPlan, DailyRefreshReminderPlanTests, .calendar
+### Community 196 - "MetadataKey"
+Cohesion: 0.09
+Nodes (21): MetadataKey, autoRotationEnabled, certificateType, certificateTypeId, certificateTypeName, displayName, identifier, isManaged (+13 more)
+
+### Community 197 - "GitHubCheckState"
+Cohesion: 0.09
+Nodes (17): GitHubCheckState, current, failed, indeterminate, installedAhead, .message, .needsAttention, noMatchingDownload (+9 more)
 
 ### Community 198 - "SigningAccountDetailView"
-Cohesion: 0.05
-Nodes (25): AccountAvatar, .logo, Size, featured, hero, list, .points, AnisetteErrorHint (+17 more)
+Cohesion: 0.06
+Nodes (23): AccountAvatar, .logo, AnisetteErrorHint, AccountAppIDListView, .body, AccountCertificateListView, .body, .sortedCertificates (+15 more)
 
-### Community 200 - ".resolvePendingActions"
+### Community 201 - "AppBundleSigner"
 Cohesion: 0.12
-Nodes (8): CertificateProvisioningFlow, CertificateProvisioningHandler, DeviceProvisioningHandler, DeviceRegistrationFlow, ProvisioningErrorDecision, cancel, retry, skip
-
-### Community 201 - "AnisetteError"
-Cohesion: 0.10
-Nodes (20): AnisetteError, allServersFailed, appGroupContainerNotFound, badServerResponse, decompressionFailed, downloadFailed, .errorDescription, invalidAnisetteData (+12 more)
+Nodes (12): AppBundleSigner, CodeSignerAPI, SigningTargetType, appExtensionBundle, appExtensionExecutable, .description, dylib, framework (+4 more)
 
 ### Community 202 - "BaseOperation"
-Cohesion: 0.21
+Cohesion: 0.19
 Nodes (4): AsyncOperation, BaseOperation, .totalUnitCount, BaseStandaloneOperation
 
 ### Community 203 - ".present"
-Cohesion: 0.20
-Nodes (5): SheetHostingController, InfoPlistCustomizationSheetView, .body, SheetDismissDelegate, SheetHostingController
-
-### Community 204 - "LiveContainerError"
-Cohesion: 0.13
-Nodes (12): LiveContainerError, accessRevoked, alreadyLinked, busy, disconnected, .errorDescription, guestMissing, invalidDirectory (+4 more)
+Cohesion: 0.28
+Nodes (3): InfoPlistCustomizationSheetView, .body, SheetDismissDelegate
 
 ### Community 205 - "BackgroundServiceMode"
-Cohesion: 0.19
-Nodes (9): .body, BackgroundService, BackgroundServiceManager, .shared, BackgroundServiceMode, audio, .displayName, location (+1 more)
+Cohesion: 0.17
+Nodes (11): DailyRefreshAutomationGuideView, .body, .body, BackgroundService, BackgroundServiceManager, .shared, BackgroundServiceMode, audio (+3 more)
 
 ### Community 206 - ".presentConsent"
-Cohesion: 0.25
+Cohesion: 0.28
 Nodes (7): CallbackDestination, CallbackError, .errorDescription, invalidDestination, missingCertificatePlaceholder, untrustedScheme, SideKickCertificateExport
 
-### Community 207 - "ALTAppPermission.swift"
-Cohesion: 0.18
-Nodes (14): .permission, ALTAppPermissionType, .knownPermissionsKey, .localizedName, ALTAppPrivacyPermission, .synthesizedName, .type, ALTEntitlement (+6 more)
+### Community 207 - "ALTAppPermission"
+Cohesion: 0.06
+Nodes (34): RegexBuilder, Regex, .privacyPermission, .permission, ALTAppPermission, .effectiveSymbolName, .isKnown, .knownPermission (+26 more)
 
 ### Community 208 - "NSManagedObject"
 Cohesion: 0.14
@@ -1345,19 +1326,19 @@ Cohesion: 0.10
 Nodes (17): 1. IPA Resigning (`AppBundleSigner`), 2. Certificate Management (`CertificateParser`, `PKCS12Parser`), 3. Apple Developer API Client (`DeveloperPortal`), 4. High-Performance Archive Streaming (`Archive`), Architecture Overview, Authors, Core Capabilities, Credits and References (+9 more)
 
 ### Community 210 - "StorageExplorerView"
-Cohesion: 0.16
-Nodes (7): StorageExplorerFooterView, .body, StorageExplorerView, .body, StorageLocationRowView, .body, .rowContent
+Cohesion: 0.13
+Nodes (9): StorageExplorerFooterView, .body, StorageExplorerView, .body, StorageLocationRowView, .body, .rowContent, StorageLocation (+1 more)
 
 ### Community 211 - "ALTLocalizedError"
-Cohesion: 0.10
-Nodes (20): .errorFailureReason, ALTErrorCode, .errorDomain, ALTErrorEnum, ALTLocalizedError, .errorCode, .errorDescription, .errorFailureReason (+12 more)
+Cohesion: 0.06
+Nodes (29): Code, incorrectPermissions, incorrectVersionOrder, noVersions, MergeError, .errorDomain, .errorFailureReason, .recoverySuggestion (+21 more)
 
 ### Community 212 - "ProcessError"
 Cohesion: 0.22
 Nodes (8): Code, failed, terminated, timedOut, unexpectedOutput, ProcessError, .lastOutputLine, .processName
 
 ### Community 213 - "DeviceService"
-Cohesion: 0.10
+Cohesion: 0.11
 Nodes (17): libimobiledevice, OpenSSL, RPPairing, DeviceService, afc, debugserver, heartbeat, houseArrest (+9 more)
 
 ### Community 215 - "InsetGroupTableViewCell"
@@ -1369,72 +1350,72 @@ Cohesion: 0.08
 Nodes (19): AppVersion, .app, .buildVersion, .channel, .isSupported, .localizedVersion, .maxOSVersion, .minOSVersion (+11 more)
 
 ### Community 217 - "KnownSource"
-Cohesion: 0.21
-Nodes (7): KnownSource, .dictionaryRepresentation, UserDefaults, .blockedSources, .recommendedSources, Response, UpdateKnownSourcesOperation
+Cohesion: 0.18
+Nodes (8): KnownSource, .dictionaryRepresentation, UserDefaults, .blockedSources, .recommendedSources, Response, UpdateKnownSourcesOperation, URL
 
-### Community 218 - "Error"
-Cohesion: 0.11
-Nodes (9): Android, Bionic, Darwin, Glibc, libdeflate, Musl, NetworkIPv4Regression, SecureInput (+1 more)
+### Community 218 - "Minimuxer"
+Cohesion: 0.07
+Nodes (11): Android, Bionic, Darwin, EMProxy, Glibc, libdeflate, Minimuxer, Musl (+3 more)
 
 ### Community 219 - "ExportError"
-Cohesion: 0.29
+Cohesion: 0.25
 Nodes (5): CertificateExportPolicy, ExportError, differentSigner, .errorDescription, missingSigner
 
 ### Community 220 - "CertificateRowView"
-Cohesion: 0.22
-Nodes (9): CertBriefInfoView, CertificateRowView, .hasPrivateKey, .isActive, .isRemote, CertPrivateKeyMenuItems, CertPublicKeyMenuItems, CertTrailingIcons (+1 more)
+Cohesion: 0.23
+Nodes (8): CertificateRowView, .hasPrivateKey, .isActive, .isRemote, CertPrivateKeyMenuItems, CertPublicKeyMenuItems, CertTrailingIcons, .body
 
 ### Community 221 - "AppEnvironment"
-Cohesion: 0.06
-Nodes (20): AppEnvironment, .githubUpdateCheckFailed, .hasGitHubUpdateTargets, DatabaseStartupState, failed, ready, starting, RefreshActivity (+12 more)
+Cohesion: 0.05
+Nodes (21): AppEnvironment, .hasGitHubUpdateTargets, DatabaseStartupState, failed, ready, starting, RefreshActivity, .fraction (+13 more)
 
 ### Community 222 - ".present"
 Cohesion: 0.21
 Nodes (7): AppImportSourceMode, .displayName, files, .id, prompt, url, InstallAppDialog
 
 ### Community 223 - "AnisetteConfigManager"
-Cohesion: 0.08
-Nodes (11): AnisetteConfig, AnisetteConfigManager, .anisetteAdiBlob, .anisetteIdentifier, .configFileURL, .isOfflineMode, .serverHeadersFileURL, AnisetteDataView (+3 more)
+Cohesion: 0.17
+Nodes (4): AnisetteDataView, .body, .divider, AnisetteDataViewModel
 
 ### Community 224 - "AppExtensionViewHostingController"
-Cohesion: 0.18
-Nodes (5): AppExtensionView, .body, AppExtensionViewHostingController, MultipleSelectionRow, .body
+Cohesion: 0.15
+Nodes (7): Optional, OptionalProtocol, AppExtensionView, .body, AppExtensionViewHostingController, MultipleSelectionRow, .body
 
 ### Community 225 - "CellContentChange"
-Cohesion: 0.15
-Nodes (8): CellContentChange, ChangeType, delete, insert, move, update, CellContentTransactionUpdateable, CellContentUpdateableView
+Cohesion: 0.24
+Nodes (6): CellContentChange, ChangeType, delete, insert, move, update
 
 ### Community 226 - "Countdown"
 Cohesion: 0.21
 Nodes (6): Countdown, .body, .fractionComplete, .numberOfDays, Countdown_Previews, .previews
 
-### Community 228 - "Foundation"
-Cohesion: 0.04
-Nodes (26): AnisetteKit, CodeSignKit, Crypto, Foundation, FoundationNetworking, GSACryptoKit, GitHubUpdateDiscovery, Notification.Name (+18 more)
+### Community 228 - "XCTest"
+Cohesion: 0.07
+Nodes (10): FoundationNetworking, SideKickTransferIdentifiers, InstalledTarget, InstallReplacementPolicy, SideKickCore, InstallReplacementPolicyTests, SideKickTransferIdentifiersTests, SigningRecoveryTests (+2 more)
 
 ### Community 229 - "prettyJSONString"
-Cohesion: 0.17
-Nodes (9): DeveloperPortal, formatPayload(), formatPayloadString(), getFastTimestamp(), getTag(), prettyJSONString(), prettyPrintXML(), sanitizeForJSON() (+1 more)
+Cohesion: 0.27
+Nodes (8): formatPayload(), formatPayloadString(), getFastTimestamp(), getTag(), prettyJSONString(), prettyPrintXML(), sanitizeForJSON(), SideSignLogging
 
 ### Community 231 - "Account"
 Cohesion: 0.11
-Nodes (14): Color, PairingFileDetailView, .body, .creationDate, .currentSHA256, .divider, .fileInfoSection, .fileMetadata (+6 more)
+Nodes (15): Color, PairingFileDetailView, .body, .creationDate, .currentSHA256, .divider, .fileInfoSection, .fileMetadata (+7 more)
 
-### Community 232 - "GitHubHistoryStoreTests"
-Cohesion: 0.17
-Nodes (8): Fixture, GitHubHistoryStoreTests, Attempts, AuthCompatibilityRegression, ProbeError, rejected, unavailable, ResyncAttempts
+### Community 232 - "AuthCompatibilityRegression.swift"
+Cohesion: 0.29
+Nodes (5): AuthCompatibilityRegression, ProbeError, rejected, unavailable, ResyncAttempts
 
 ### Community 233 - ".isLoggingEnabled"
-Cohesion: 0.08
-Nodes (17): logOperationSummary(), OperationLogging, debugLog(), formatLogMessage(), getFastTimestamp(), getTag(), SideStoreLogging, .isLoggingEnabled (+9 more)
+Cohesion: 0.11
+Nodes (9): logOperationSummary(), OperationLogging, getOperationsLogTag(), OperationsLoggingControl, Color, OperationsLoggingControlView, .body, .divider (+1 more)
 
 ### Community 235 - "CodeResourcesViewer"
-Cohesion: 0.19
+Cohesion: 0.18
 Nodes (11): CodeResourceEntry, CodeResourceRule, CodeResourcesViewer, .body, .filteredEntries, .filteredRules, FilterMode, all (+3 more)
 
 ### Community 236 - "CertificatePortalRow"
-Cohesion: 0.12
-Nodes (9): CertificatePortalDetailView, .body, .isExpired, CertificatePortalRow, .body, .isExpired, CertificatesPortalListView, .body (+1 more)
+Cohesion: 0.23
+Nodes (6): CertificatePortalRow, .body, .isExpired, CertificatesPortalListView, .body, .filteredCertificates
 
 ### Community 237 - "BackgroundLocationService"
 Cohesion: 0.16
@@ -1452,105 +1433,113 @@ Nodes (17): verify_repairs(), authors(), branch_base(), commit_exists(), commit_
 Cohesion: 0.14
 Nodes (12): Category, development, distribution, CertificateType, .category, .description, .displayName, .freeAccountCases (+4 more)
 
-### Community 242 - "HeartbeatService"
+### Community 242 - "AppendTeamIDCheckboxView"
 Cohesion: 0.18
-Nodes (3): HeartbeatService, .gateway, MutableState
+Nodes (4): AppendTeamIDCheckboxView, .isChecked, .suffix, BundleIDSanitizer
 
 ### Community 243 - "OCSPValidationError"
-Cohesion: 0.12
-Nodes (14): Security, OCSPLiveStatus, error, revoked, unknown, valid, OCSPValidationError, .errorDescription (+6 more)
+Cohesion: 0.21
+Nodes (6): OCSPLiveStatus, error, revoked, unknown, valid, OCSPValidator
 
 ### Community 244 - "UITextField"
-Cohesion: 0.05
-Nodes (11): AuthenticationViewController, .keyCommands, UITextField, .activityCount, .activityIndicatorView, .isIndicatingActivity, AppendTeamIDCheckboxView, .isChecked (+3 more)
+Cohesion: 0.14
+Nodes (6): UITextField, .activityCount, .activityIndicatorView, .isIndicatingActivity, Coordinator, SuffixEnforcedTextField
 
 ### Community 245 - "KeyStore"
-Cohesion: 0.06
-Nodes (23): AppBundleSigner, CodeSignerAPI, SigningTargetType, appExtensionBundle, appExtensionExecutable, .description, dylib, framework (+15 more)
+Cohesion: 0.07
+Nodes (20): PKCS12Parser, .data, .identifier, .machineIdentifier, .machineName, .name, .p12Data, .requesterEmail (+12 more)
 
 ### Community 246 - "PerformBackupRestoreOperation"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (4): Action, backup, restore, PerformBackupRestoreOperation
 
 ### Community 247 - ".share"
-Cohesion: 0.26
+Cohesion: 0.28
 Nodes (5): CertificateExporter, AdaptiveMenu, .body, .body, .body
 
 ### Community 248 - "ProfilePortalDetailView"
-Cohesion: 0.17
-Nodes (5): ProfilePortalDetailView, .canSave, .hasChanges, .isExpired, .profileDoesNotRequireDevices
+Cohesion: 0.09
+Nodes (11): InfoRow, .body, CertificatePortalDetailView, .body, .isExpired, ProfilePortalDetailView, .body, .canSave (+3 more)
 
 ### Community 249 - "BundleItemRow"
 Cohesion: 0.06
 Nodes (32): QuickLook, BundleItem, BundleItemRow, .body, .destination, .fileIcon, .iconColor, .isCodeResourcesItem (+24 more)
 
-### Community 250 - ".pairingFileCard"
-Cohesion: 0.18
-Nodes (6): Color, PairingFileManagementView, .activeProtocolSection, .divider, .managementSection, .pairingFilesSection
+### Community 250 - "UpdateSigningIdentityStore"
+Cohesion: 0.15
+Nodes (9): PreparationState, SideKickDataDirectory, .url, ResolvedUpdateSigningIdentity, account, certificate, UpdateSigningIdentityStore, .fileURL (+1 more)
 
 ### Community 251 - "NSManagedObject"
 Cohesion: 0.14
 Nodes (8): NSManagedObject, .storeAppBundleID, .storeAppDownloadURL, .storeAppSize, .storeAppSourceID, .storeAppVersion, .storeAppVersionDate, .storeAppVersionDescription
 
 ### Community 252 - "Entitlement"
-Cohesion: 0.12
-Nodes (13): Entitlement, .displayName, .id, .isFreeAllowed, .name, .summary, .valueType, EntitlementValueType (+5 more)
+Cohesion: 0.08
+Nodes (18): Entry, LiveContainerCertificateRecipient, .id, .signerDescription, AuthDevice, Entitlement, .displayName, .id (+10 more)
 
 ### Community 253 - ".dismiss"
 Cohesion: 0.04
-Nodes (53): .body, AccountAvatarKind, apple, github, AccountColorStore, ActionLabel, .body, ActiveDownloadsButton (+45 more)
+Nodes (41): .body, AccountAvatarKind, apple, github, AccountColorStore, ActionLabel, .body, ActiveDownloadsButton (+33 more)
 
 ### Community 254 - "PairingProtocol"
 Cohesion: 0.10
-Nodes (15): PairingProtocol, .defaultPort, .description, lockdown, rppairing, unknown, .body, ActiveAlert (+7 more)
+Nodes (9): Color, PairingFileManagementView, .activeProtocolSection, .body, .divider, .managementSection, .pairingFilesSection, PairingFileManagementViewModel (+1 more)
 
 ### Community 255 - "Context"
-Cohesion: 0.11
-Nodes (14): UnsupportedEntry, UnsupportedTimelineProvider, UnsupportedWidgetView, .body, .body, ComplicationView, .body, .body (+6 more)
+Cohesion: 0.09
+Nodes (15): UnsupportedEntry, UnsupportedTimelineProvider, UnsupportedWidgetView, .body, ComplicationView, .body, .body, Style (+7 more)
 
 ### Community 256 - "PaginationDataHolder"
 Cohesion: 0.17
 Nodes (8): PageLimitResult, current, empty, null, PaginationDataHolder, Direction, down, up
 
-### Community 257 - "BonjourDiscoveryViewModel.swift"
-Cohesion: 0.11
-Nodes (18): DiscoveredAddressItem, .id, ServiceInstanceGroupOption, firstLetter, ipVersion, none, ServiceInstanceSortOption, nameAscending (+10 more)
+### Community 257 - "ServiceTypeGroupOption"
+Cohesion: 0.40
+Nodes (5): ServiceTypeGroupOption, category, firstLetter, none, protocolType
 
-### Community 261 - "Existing SideKick components to reuse"
-Cohesion: 0.13
-Nodes (14): Alternatives considered, Connection and scanner, Existing SideKick components to reuse, Library, launching, and updates, LiveContainer integration: investigation and proposed design, Recommended integration design, Requested outcome, Review checkpoint (+6 more)
+### Community 258 - "EntitlementEntry"
+Cohesion: 0.26
+Nodes (4): ArrayItemDraftKey, EntitlementEntry, .availableCatalogEntries, .filteredActiveEntries
 
-### Community 262 - "DirectoryExplorerView.swift"
-Cohesion: 0.19
-Nodes (12): BottomInformationBarView, .body, .body, EmptyAreaContextMenuView, EmptyPasteAreaSectionView, .body, ItemRow, .body (+4 more)
+### Community 259 - "NSEntityMigrationPolicy"
+Cohesion: 0.12
+Nodes (3): InstalledAppToInstalledAppMigrationPolicy, StoreApp10ToStoreApp11Policy, StoreAppToStoreAppMigrationPolicy
+
+### Community 261 - "GitHubUpdateTarget"
+Cohesion: 0.04
+Nodes (47): Alternatives considered, Connection and scanner, Existing SideKick components to reuse, Library, launching, and updates, LiveContainer integration: investigation and proposed design, Recommended integration design, Requested outcome, Review checkpoint (+39 more)
+
+### Community 262 - ".body"
+Cohesion: 0.22
+Nodes (7): .body, EmptyAreaContextMenuView, .body, EmptyPasteAreaSectionView, .body, PasteConflict, .id
 
 ### Community 263 - "FileManager"
-Cohesion: 0.15
+Cohesion: 0.14
 Nodes (8): ArchiveExtractionError, .errorDescription, invalidExtractionRoot, resourceLimitExceeded, symbolicLinkTraversal, unsafeEntryPath, CompressionLevel, FileManager
 
 ### Community 264 - "AppIconVariant"
-Cohesion: 0.17
-Nodes (4): AppIconVariant, .allNames, .variantHues, AppIconVariantTests
+Cohesion: 0.27
+Nodes (3): AppIconVariant, .allNames, .variantHues
 
 ### Community 265 - "NSAttributedString+Markdown.swift"
 Cohesion: 0.21
 Nodes (14): addEscapesInMarkdownString(), addTrait(), adjustRangeForWhitespace(), emitMarkdown(), MarkdownStyleKey, NSAttributedString, .markdownRepresentation, PlatformFontDescriptorSymbolicTraits (+6 more)
 
 ### Community 266 - "LinkedHashMap"
-Cohesion: 0.14
-Nodes (7): Iterator, LinkedHashMap, .count, .isEmpty, .keys, .values, Node
+Cohesion: 0.12
+Nodes (5): LinkedHashMap, .count, .isEmpty, .keys, .values
 
 ### Community 267 - ".testTCP"
-Cohesion: 0.17
-Nodes (7): debugLog(), getFastTimestamp(), getTag(), MinimuxerCommonLogging, .isLoggingEnabled, verboseLog(), NetworkUtils
+Cohesion: 0.36
+Nodes (6): debugLog(), getFastTimestamp(), getTag(), MinimuxerCommonLogging, .isLoggingEnabled, verboseLog()
 
-### Community 268 - "TCPAcceptorCancellation"
-Cohesion: 0.20
-Nodes (4): TCPAcceptor, TCPAcceptorCancellation, .isCancelled, close
+### Community 268 - "PairedDeviceRecord"
+Cohesion: 0.09
+Nodes (6): NetworkUtils, TCPAcceptor, TCPAcceptorCancellation, .isCancelled, PairedDeviceRecord, close
 
 ### Community 269 - "DirectoryItemListSectionView"
 Cohesion: 0.16
-Nodes (8): AdaptiveTappableRow, .body, DirectoryExplorerView, .folderSummaryString, DirectoryItemListSectionView, .body, SelectionActionBarView, .body
+Nodes (12): AdaptiveTappableRow, DirectoryExplorerView, .folderSummaryString, DirectoryItemListSectionView, .body, ItemContextMenuView, ItemRow, .body (+4 more)
 
 ### Community 270 - "CoalescedEntry"
 Cohesion: 0.26
@@ -1562,71 +1551,71 @@ Nodes (13): StoreCategory, developer, entertainment, .filledSymbolName, games, l
 
 ### Community 272 - "RefreshAllAppsIntent"
 Cohesion: 0.05
-Nodes (16): AppIntents, RefreshManagedAppsIntent, ShortcutsProvider, .appShortcuts, .shortcutTileColor, InstallIPAIntent, .parameterSummary, IntentError (+8 more)
+Nodes (15): AppIntents, RefreshManagedAppsIntent, ShortcutsProvider, .appShortcuts, .shortcutTileColor, InstallIPAIntent, .parameterSummary, IntentError (+7 more)
 
 ### Community 273 - "ConnectionDetailsCard"
-Cohesion: 0.10
-Nodes (12): Installation and Codex, Known coverage limits, Persistent Graphify map, Refresh and staleness, Scope and persistence, Validation, ConnectionDetailsCard, .body (+4 more)
+Cohesion: 0.09
+Nodes (14): Installation and Codex, Known coverage limits, Persistent Graphify map, Refresh and staleness, Scope and persistence, Validation, .pairingMethodsSection, ConnectionDetailsCard (+6 more)
 
-### Community 274 - "Account"
-Cohesion: 0.12
-Nodes (5): .localizedName, Account, .id, .name, AuthSession
+### Community 274 - "Foundation"
+Cohesion: 0.05
+Nodes (11): AnisetteKit, CoreData, Crypto, Foundation, GSACryptoKit, Observation, SemanticVersion, SideSign (+3 more)
 
-### Community 275 - "ImportedAccount"
-Cohesion: 0.22
-Nodes (5): CertificateEncryptionType, encrypted, unencrypted, ImportedAccount, .certificateType
+### Community 275 - "AnisetteConfigManager"
+Cohesion: 0.16
+Nodes (7): AnisetteConfig, AnisetteConfigManager, .anisetteAdiBlob, .anisetteIdentifier, .configFileURL, .isOfflineMode, .serverHeadersFileURL
 
 ### Community 276 - "SettingsStorageView"
 Cohesion: 0.22
 Nodes (10): SettingsStorageView, .body, .clearReviewExplanation, .clearReviewList, .clearReviewSheet, .clearReviewToolbar, .removableImportedApps, .removableIPAsSection (+2 more)
 
+### Community 277 - "OutputStream"
+Cohesion: 0.20
+Nodes (4): os.log, CompositeOutputStream, OutputStream, SyslogOutputStream
+
 ### Community 278 - "CertificatesViewModel"
-Cohesion: 0.09
-Nodes (13): CertificatesViewModel, .activeLocalCert, .availableCertificateTypes, .currentImportFilename, .errorMessage, .failuresAlertMessage, .importSummaryMessage, .isActiveCertThirdParty (+5 more)
+Cohesion: 0.10
+Nodes (17): .body, CertBriefInfoView, .body, .body, .body, CertificatesViewModel, .activeLocalCert, .availableCertificateTypes (+9 more)
 
 ### Community 280 - "CertificateDetailView"
 Cohesion: 0.22
 Nodes (3): CertificateDetailView, .signableCert, DeveloperPortalMetadata
 
 ### Community 281 - "NSLayoutConstraint"
-Cohesion: 0.03
-Nodes (28): AppScreenshotCollectionViewCell, .aspectRatio, .isRounded, ImageView, AppBannerCollectionViewCell, PlaceholderView, ActivityIndicating, ActivityIndicatingHelper (+20 more)
+Cohesion: 0.05
+Nodes (23): AppScreenshotCollectionViewCell, .aspectRatio, .isRounded, ImageView, ScreenshotCollectionViewCell, ActivityIndicating, ActivityIndicatingHelper, .activityCount (+15 more)
 
 ### Community 282 - "CodingKey"
-Cohesion: 0.06
-Nodes (30): CodingKeys, apps, connections, pendingForgetGuestIDs, schemaVersion, CodingKeys, releases, track (+22 more)
+Cohesion: 0.07
+Nodes (29): CodingKeys, apps, connections, pendingForgetGuestIDs, schemaVersion, CodingKeys, releases, track (+21 more)
 
-### Community 283 - "debugLog"
-Cohesion: 0.10
-Nodes (14): AltWidgetLogging, .isVerboseLoggingEnabled, debugLog(), getFastTimestamp(), getTag(), verboseLog(), NavigationEvent, PageInfoManager (+6 more)
+### Community 283 - "PaginationIntent"
+Cohesion: 0.19
+Nodes (3): NavigationEvent, PaginationIntent, PageInfoManager
 
 ### Community 284 - "AccountVerificationRow"
-Cohesion: 0.15
+Cohesion: 0.16
 Nodes (6): AccountVerificationRow, Status, actionRequired, checking, completed, lookupFailed
 
 ### Community 286 - "AdvancedSettingsRow"
 Cohesion: 0.14
 Nodes (14): AdvancedSettingsRow, .allCases, anisetteServers, backupAndRestore, certificateManagement, connectionConfig, developerServices, networkDiscovery (+6 more)
 
-### Community 287 - "LocalInterfaceType"
-Cohesion: 0.12
-Nodes (16): LocalInterfaceType, airdrop, cellular, ethernet, hotspotBridge, .isVPN, loopback, lowLatencyWLAN (+8 more)
+### Community 287 - "withFFIDispatch"
+Cohesion: 0.14
+Nodes (3): matchingPriority(), NativeOperationExecutor, withFFIDispatch()
 
 ### Community 289 - "ExtensionRemovalDecision"
 Cohesion: 0.12
-Nodes (13): ExtensionRemovalDecision, cancel, keepAll, removeAll, removeSelected, AppExtensionCustomization, .displayName, .fixedDecision (+5 more)
+Nodes (14): ExtensionRemovalDecision, cancel, keepAll, removeAll, removeSelected, ExtensionRemovalHandler, AppExtensionCustomization, .displayName (+6 more)
 
 ### Community 290 - "create-release-manifest.py"
 Cohesion: 0.19
 Nodes (7): artifact_record(), fail(), main(), packaged_app_metadata(), parse_xcconfig(), sha256(), ShellProxy
 
 ### Community 291 - "ThemePickerView"
-Cohesion: 0.07
-Nodes (21): MarkdownKit, ThemeManager, .primaryColor, ThemePreset, .color, UIColor, .hslComponents, .rgbComponents (+13 more)
-
-### Community 292 - "HTTPURLResponse"
-Cohesion: 0.24
-Nodes (4): GitHubHistoryClientTests, HTTPURLResponse, .isSuccess, .safeStatusCode
+Cohesion: 0.10
+Nodes (15): ThemeManager, .primaryColor, ThemePreset, .color, UIColor, .hslComponents, .rgbComponents, Color (+7 more)
 
 ### Community 293 - "Constants"
 Cohesion: 0.15
@@ -1636,29 +1625,33 @@ Nodes (10): Anisette, AppleAuth, Constants, DeveloperServices, DeviceData, Grand
 Cohesion: 0.16
 Nodes (11): CellularShortcutSettingsView, .body, CellularRefreshManager, .didTurnOffData, .isCellularMode, .isEnabled, .isSupported, .turnOffDataBaseDelayOverride (+3 more)
 
-### Community 295 - "SwiftUI"
-Cohesion: 0.05
-Nodes (17): CryptoKit, IntentsUI, MessageUI, View, String, .capitalizedFirst, SideSign, SwiftUI (+9 more)
+### Community 295 - "UniformTypeIdentifiers"
+Cohesion: 0.04
+Nodes (13): CryptoKit, DeviceGatewayAPI, MinimuxerCommon, Notification.Name, String, .capitalizedFirst, UniformTypeIdentifiers, AssociatedKeys (+5 more)
 
 ### Community 296 - "AppIDDetailView"
 Cohesion: 0.17
-Nodes (4): AppIDDetailView, .appGroupsEnabled, .currentAppID, .groupChoices
+Nodes (5): AppIDDetailView, .appGroupsEnabled, .body, .currentAppID, .groupChoices
 
-### Community 298 - "GitHubHistoryError"
-Cohesion: 0.25
-Nodes (8): GitHubHistoryError, ambiguousAsset, .errorDescription, invalidResponse, invalidSource, paginationLimit, unauthorized, unavailable
+### Community 298 - "CodingKeys"
+Cohesion: 0.13
+Nodes (15): CodingKeys, apps, featuredApps, groupID, headerImageURL, iconURL, localizedDescription, name (+7 more)
 
 ### Community 299 - "NSError"
 Cohesion: 0.06
-Nodes (21): AppKit, .errorUserInfo, userInfo, .errorUserInfo, .errorUserInfo, ALTWrappedError, .debugDescription, .helpAnchor (+13 more)
+Nodes (21): Error, .errorUserInfo, userInfo, .errorUserInfo, .errorUserInfo, ALTWrappedError, .debugDescription, .helpAnchor (+13 more)
 
 ### Community 301 - "ShortcutTestPanel"
-Cohesion: 0.10
-Nodes (16): Part, text, token, RefreshShortcut, .runURL, Result, notYet, passed (+8 more)
+Cohesion: 0.15
+Nodes (11): Part, text, token, RefreshShortcut, .runURL, ShortcutMockCard, .body, ShortcutMockRow (+3 more)
 
 ### Community 303 - "ALTTeamType"
+Cohesion: 0.14
+Nodes (8): ALTTeamType, .localizedDescription, EntitlementsCustomizationSheetView, SheetDismissDelegate, SheetHostingController, EntitlementsCustomizationView, .body, SheetHostingController
+
+### Community 304 - "ActiveAppsTimelineProvider"
 Cohesion: 0.26
-Nodes (3): EntitlementsCustomizationSheetView, .body, SheetDismissDelegate
+Nodes (3): ActiveAppsTimelineProvider, WidgetData, WidgetInfo
 
 ### Community 305 - "generate_source_metadata.py"
 Cohesion: 0.36
@@ -1668,33 +1661,41 @@ Nodes (6): file_size(), getFormattedLocalizedDescription(), main(), resolve_scri
 Cohesion: 0.15
 Nodes (12): Approaches considered, Move, Outcome and verdict, Phased plan and acceptance gates, Preservation boundaries, Proposed user flow, Recommendation, Restore (+4 more)
 
-### Community 308 - "Failure"
-Cohesion: 0.13
-Nodes (13): Failure, ambiguousDownload, authorization, cancelled, invalidResponse, invalidSource, .message, network (+5 more)
-
-### Community 310 - ".blocksLiveActivities"
-Cohesion: 0.23
-Nodes (3): SideKickAppSettings, SideKickForeignLink, .body
-
-### Community 312 - "CodingKeys"
+### Community 308 - "CodingKeys"
 Cohesion: 0.14
-Nodes (14): CodingKeys, au, c, cpd, i, m1, m2, o (+6 more)
+Nodes (14): CodingKeys, address, data, isHidden, l, libraries, name, oda (+6 more)
+
+### Community 309 - "CodingKeys"
+Cohesion: 0.15
+Nodes (13): CodingKeys, anisetteAdiBlob, anisetteIdentifier, certificateData, certificatePassword, certificateType, email, legacyAdiPB (+5 more)
+
+### Community 310 - "String"
+Cohesion: 0.14
+Nodes (6): SideKickAppSettings, SideKickForeignLink, SideKickLinkLog, .body, IncomingLinksView, .body
+
+### Community 312 - "Node"
+Cohesion: 0.18
+Nodes (3): Iterator, Node, Iterator
+
+### Community 313 - "DocumentPickerView"
+Cohesion: 0.17
+Nodes (5): BackupAndRestoreView, .body, .divider, Coordinator, DocumentPickerView
 
 ### Community 314 - "CreateManualProfileView"
 Cohesion: 0.15
 Nodes (5): CreateManualProfileView, .availableProfileTypes, .canSubmit, .filteredDevices, .selectedAppID
 
 ### Community 317 - "RawRepresentable"
-Cohesion: 0.14
-Nodes (5): ALTAppPermissionType, ALTAppPrivacyPermission, ALTPatreonBenefitID, ALTSourceUserInfoKey, Feature
+Cohesion: 0.07
+Nodes (19): GitHubInstalledBuild, GitHubPendingSelfUpdate, Kind, liveContainer, GitHubUpdateNotificationRoute, ALTAppPermissionType, ALTAppPrivacyPermission, ALTPatreonBenefitID (+11 more)
 
 ### Community 318 - "DeviceGatewayError"
 Cohesion: 0.25
 Nodes (6): Code, DeviceGatewayError, .description, .errorDescription, .isRetryable, .isVPNDrop
 
 ### Community 319 - "MinimuxerApi.swift"
-Cohesion: 0.11
-Nodes (15): IdeviceGateway, LibimobiledeviceGateway, ConnectionConfigBinding, EMProxyAPI, GatewayBackend, idevice, libimobiledevice, Minimuxer (+7 more)
+Cohesion: 0.10
+Nodes (13): IdeviceGateway, LibimobiledeviceGateway, EMProxyAPI, GatewayBackend, idevice, libimobiledevice, Minimuxer, .gateway (+5 more)
 
 ### Community 320 - "Code"
 Cohesion: 0.18
@@ -1705,16 +1706,16 @@ Cohesion: 0.22
 Nodes (6): ActiveDeviceAlert, delete, disable, .id, DevicesListView, .filteredDevices
 
 ### Community 322 - "Managed"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (4): Managed, .managedObject, .projectedValue, .wrappedValue
 
 ### Community 323 - ".remove"
-Cohesion: 0.16
-Nodes (6): DeferredStorageRemoval, ManagedStorageFiles, ManagedStorageReview, PreparationState, SideKickDataDirectory, .url
+Cohesion: 0.23
+Nodes (3): DeferredStorageRemoval, ManagedStorageFiles, ManagedStorageReview
 
 ### Community 324 - "ImportedProfileSummary"
 Cohesion: 0.13
-Nodes (10): ImportedCertificateCatalogError, duplicate, .errorDescription, noMatchingCertificate, unknownCertificate, ImportedCertificateStatus, revoked, unknown (+2 more)
+Nodes (13): .profileUUIDs, .sortedCertificates, ImportedCertificateRecord, .effectiveExpiryDate, .id, .isRevoked, ImportedCertificateStatus, revoked (+5 more)
 
 ### Community 325 - "UIDevice+Vibration.swift"
 Cohesion: 0.20
@@ -1724,17 +1725,21 @@ Nodes (8): AudioToolbox, CoreHaptics, SystemSoundID, UIDevice, .isVibrationSuppo
 Cohesion: 0.22
 Nodes (5): NSObject, +defaultWorkspace, -openApplicationWithBundleIdentifierusingConfigurationcompletionHandler, SideBackupAppLauncher, +openApplicationWithBundleIdentifierurlcompletionHandler
 
-### Community 328 - ".info"
-Cohesion: 0.45
-Nodes (4): DLOG(), ELOG(), ILOG(), OSLog
+### Community 327 - "SignInHandler"
+Cohesion: 0.08
+Nodes (10): AccountRepairDecision, cancel, proceed, DeviceProvisioningHandler, DeviceRegistrationFlow, ProvisioningErrorDecision, cancel, retry (+2 more)
 
-### Community 329 - "Minimuxer"
-Cohesion: 0.15
-Nodes (5): Minimuxer, AppBootManager, .needsPairingPrompt, .needsSideJITPrompt, Color
+### Community 328 - ".info"
+Cohesion: 0.18
+Nodes (10): DLOG(), ELOG(), ILOG(), OSLog, AnisetteManager, .currentURL, .currentURLString, .defaultURL (+2 more)
+
+### Community 329 - ".startMinimuxer"
+Cohesion: 0.18
+Nodes (4): AppBootManager, .needsPairingPrompt, .needsSideJITPrompt, startEMProxy()
 
 ### Community 330 - "UIViewController"
-Cohesion: 0.04
-Nodes (18): InstructionsViewController, .preferredStatusBarStyle, LaunchViewController, ErrorDetailsViewController, ExportAccountAlertViewController, .isIncludePasswordChecked, PaddedSecureTextField, ImportAccountAlertController (+10 more)
+Cohesion: 0.07
+Nodes (10): InstructionsViewController, .preferredStatusBarStyle, LaunchViewController, PaddedSecureTextField, ImportAccountAlertController, ImportAccountAlertViewController, .preferredContentSize, SplashView (+2 more)
 
 ### Community 332 - "minimuxer"
 Cohesion: 0.18
@@ -1745,35 +1750,43 @@ Cohesion: 0.22
 Nodes (7): UIColor, .adjustedForDisplay, .altPrimary, .isTooBright, .isTooDark, .settingsBackground, .settingsHighlighted
 
 ### Community 334 - ".show"
-Cohesion: 0.09
-Nodes (4): ExportPairingFileHandler, DeveloperOptionsView, .body, .divider
+Cohesion: 0.10
+Nodes (7): stopEMProxy(), DeveloperOptionsView, .body, .divider, WidgetLogManager, .widgetLogsDirectory, .widgetLogURL
 
 ### Community 338 - "Review Focus"
 Cohesion: 0.20
 Nodes (9): Execution ledger, Global Constraints, LiveContainer and app-management fixes Implementation Plan, Review Focus, Task 1: Scanner, identity, and persistence, Task 2: Shared GitHub targets and baseline corrections, Task 3: Native guest UI and launch, Task 4: Storage and account/update flows (+1 more)
 
-### Community 340 - "IPAImportError"
-Cohesion: 0.15
-Nodes (13): IPAImportError, ambiguousAppBundles, bundleIdentifierMismatch, .errorDescription, inaccessibleFile, invalidArchive, missingAppBundle, missingBundleIdentifier (+5 more)
+### Community 340 - "LocalizedError"
+Cohesion: 0.17
+Nodes (11): LiveContainerImportError, .errorDescription, guestMismatch, missingSource, AppSigningError, accountRequired, .errorDescription, AccountBackupValidationError (+3 more)
 
 ### Community 342 - "GitHubUpdateConfiguration"
-Cohesion: 0.04
-Nodes (51): Comparison, newer, older, same, unknown, GitHubCheckResult, GitHubCheckState, current (+43 more)
+Cohesion: 0.10
+Nodes (17): .installedBuildLabel, GitHubUpdateConfiguration, .effectiveBaselineKey, .id, GitHubAppUpdateStatusView, .check, .currentConfiguration, .statusBadge (+9 more)
 
-### Community 345 - "AnisetteManager"
-Cohesion: 0.22
-Nodes (6): AnisetteManager, .currentURL, .currentURLString, .defaultURL, .menuURL, .userURL
+### Community 343 - "RefreshFailureReport"
+Cohesion: 0.21
+Nodes (3): Item, RefreshFailureReport, .id
+
+### Community 345 - "AppearanceMode"
+Cohesion: 0.18
+Nodes (8): AppearanceMode, .colorScheme, dark, .id, .interfaceStyle, light, system, .title
 
 ### Community 347 - "Bundle"
 Cohesion: 0.24
 Nodes (8): Bundle, .altstoreAppGroup, .altstorePlistURL, .appGroups, .certificateURL, .infoPlistURL, .provisioningProfileURL, Info
 
-### Community 348 - "UnsavedSettingsGuard"
+### Community 348 - "FetchSourcesError"
 Cohesion: 0.22
-Nodes (3): GuardLifetime, UnsavedSettingsGuard, View
+Nodes (5): AppManager, FetchSourcesError, .errorDescription, .localizedTitle, .recoverySuggestion
+
+### Community 349 - "SourceDetailViewController"
+Cohesion: 0.06
+Nodes (4): NibView, PlaceholderView, SourceHeaderView, SourceDetailViewController
 
 ### Community 350 - "InfoPlistTarget"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (4): AsyncManaged, .managedObject, .projectedValue, .wrappedValue
 
 ### Community 351 - "HelperPackagingTests"
@@ -1785,12 +1798,12 @@ Cohesion: 0.40
 Nodes (5): StorageCleanupError, .errorDescription, operationRunning, protectedFile, unsafePath
 
 ### Community 353 - "UIImage"
-Cohesion: 0.05
-Nodes (23): AppDetailCollectionViewController, .collectionViewLayout, ElementKind, button, title, SafeAreaIgnoringCollectionView, .safeAreaInsets, Section (+15 more)
+Cohesion: 0.04
+Nodes (24): AppDetailCollectionViewController, .collectionViewLayout, ElementKind, button, title, SafeAreaIgnoringCollectionView, .safeAreaInsets, Section (+16 more)
 
 ### Community 354 - "ProgressFileDownload"
-Cohesion: 0.17
-Nodes (3): BlockRedirects, ProgressFileDownload, RedirectResolver
+Cohesion: 0.15
+Nodes (4): BlockRedirects, ProgressFileDownload, RedirectResolver, URLSession
 
 ### Community 356 - "StorageInstalledVersion"
 Cohesion: 0.36
@@ -1798,7 +1811,7 @@ Nodes (3): StorageArchiveImportance, StorageInstalledVersion, StorageArchiveImpo
 
 ### Community 357 - "UITableViewCell"
 Cohesion: 0.11
-Nodes (8): AppContentTableViewCell, PermissionCollectionViewCell, CellContentCell, UICollectionViewCell, .nib, UITableViewCell, .nib, RefreshAttemptTableViewCell
+Nodes (11): AppContentTableViewCell, PermissionCollectionViewCell, CellContentCell, UICollectionViewCell, .nib, UITableViewCell, .nib, FetchedResultsCollectionViewPrefetchingDataSource (+3 more)
 
 ### Community 359 - "NSManagedObject"
 Cohesion: 0.33
@@ -1812,17 +1825,21 @@ Nodes (3): NSManagedObject, .storeAppReleaseTracks, StoreApp17To17_1MigrationPol
 Cohesion: 0.32
 Nodes (3): Result, .error, .value
 
-### Community 365 - ".sendServicesRequest"
-Cohesion: 0.11
-Nodes (5): DeveloperPortal, DeveloperPortal, .customHeaders, CertificateRequest, URLSession
-
-### Community 367 - "ALTX509Certificate"
-Cohesion: 0.14
-Nodes (8): .body, .body, .body, AdaptiveTappableRow, .body, CertificatesListView, .body, .groupedCertificatesList
-
-### Community 372 - "Code"
+### Community 363 - "LiveContainerError"
 Cohesion: 0.18
-Nodes (10): .description, .failureReason, .description, .failureReason, Code, appGroupNotFound, .errorFailureReason, invalidBundleID (+2 more)
+Nodes (11): LiveContainerError, accessRevoked, alreadyLinked, busy, disconnected, .errorDescription, guestMissing, invalidDirectory (+3 more)
+
+### Community 367 - "CertificatesListView"
+Cohesion: 0.40
+Nodes (3): AdaptiveTappableRow, .body, CertificatesListView
+
+### Community 370 - "MarkdownManager"
+Cohesion: 0.22
+Nodes (6): MarkdownKit, Color, Fonts, MarkdownManager, .enabledElements, .markdownParser
+
+### Community 372 - "BackupError"
+Cohesion: 0.12
+Nodes (17): .failureReason, BackupCopyOutcome, copied, skipped, BackupError, .description, .failureReason, BackupErrorLocalizer (+9 more)
 
 ### Community 373 - "README.md"
 Cohesion: 0.25
@@ -1833,12 +1850,12 @@ Cohesion: 0.22
 Nodes (9): Audit fixes and reproducible vendor build, Build, Build and source distribution, Design references, Integration status, LocalDevVPN, Project layout, SideKick (+1 more)
 
 ### Community 375 - "StorageExplorerClipboard"
-Cohesion: 0.18
-Nodes (5): ItemContextMenuView, .body, StorageExplorerClipboard, .hasCopiedItems, .pasteLabelText
+Cohesion: 0.28
+Nodes (5): BottomInformationBarView, .body, StorageExplorerClipboard, .hasCopiedItems, .pasteLabelText
 
-### Community 376 - "Team"
-Cohesion: 0.13
-Nodes (6): ALTTeamType, .localizedDescription, Team, .type, EntitlementsCustomizationView, .body
+### Community 377 - "SideKickTransferError"
+Cohesion: 0.22
+Nodes (9): SideKickTransferError, .errorDescription, folderUnavailable, notATransferFolder, nothingToExport, notSideKick, sameInstallation, unsupportedFormat (+1 more)
 
 ### Community 378 - "DeviceGatewayLogging.swift"
 Cohesion: 0.36
@@ -1848,9 +1865,13 @@ Nodes (4): DeviceGatewayLogging, .isLoggingEnabled, getFastTimestamp(), getTag()
 Cohesion: 0.36
 Nodes (3): FileManager, .altstoreSharedDirectory, .appBackupsDirectory
 
+### Community 381 - "AppManager.swift"
+Cohesion: 0.13
+Nodes (6): AVFoundation, Intents, IntentsUI, MessageUI, MobileCoreServices, UserNotifications
+
 ### Community 382 - "ProfileManagementRowView"
-Cohesion: 0.24
-Nodes (5): ProfileManagementRowView, .assignedApps, .body, .isExpired, .matchingCert
+Cohesion: 0.28
+Nodes (4): ProfileManagementRowView, .assignedApps, .body, .isExpired
 
 ### Community 384 - "BuildInfo"
 Cohesion: 0.29
@@ -1860,29 +1881,33 @@ Nodes (3): BuildInfo, BundleError, invalidURL
 Cohesion: 0.29
 Nodes (6): Commander review checklist, Review bug fixes implementation plan, Review record, Task 1 — Startup and LiveContainer publication, Task 2 — Retained IPA sources and metadata, Task 3 — Global signing coordination and honest results
 
-### Community 389 - "RefreshFailureReport"
-Cohesion: 0.05
-Nodes (28): DailyRefreshAutomation, RefreshAutomationFailure, .errorDescription, RefreshShortcutOutcome, alreadyRefreshed, appListUnavailable, connectionUnavailable, noEligibleApps (+20 more)
+### Community 388 - "ImportExport"
+Cohesion: 0.10
+Nodes (7): CertificateEncryptionType, encrypted, unencrypted, ImportedAccount, .certificateType, DocumentPickerHandler, ImportExport
+
+### Community 389 - ".run"
+Cohesion: 0.08
+Nodes (16): DailyRefreshReminderPlan, DailyRefreshAutomation, RefreshAutomationFailure, .errorDescription, RefreshShortcutOutcome, alreadyRefreshed, appListUnavailable, connectionUnavailable (+8 more)
 
 ### Community 391 - "ContentView"
 Cohesion: 0.38
 Nodes (4): ContentView, .body, .failure, .title
 
 ### Community 393 - "ConnectionConfigView"
-Cohesion: 0.16
-Nodes (7): ActiveState, no, yes, AnimatedCheckmarkView, .body, ConnectionConfigView, .body
+Cohesion: 0.21
+Nodes (4): AnimatedCheckmarkView, .body, ConnectionConfigView, .body
 
 ### Community 394 - "UIApplication"
 Cohesion: 0.29
 Nodes (3): UIApplication, .alt_keyWindow, .alt_shared
 
-### Community 396 - "ALTAppPermission"
-Cohesion: 0.14
-Nodes (9): ALTAppPermission, .effectiveSymbolName, .isKnown, .knownPermission, .localizedDescription, .localizedDisplayName, .localizedName, .symbolName (+1 more)
+### Community 396 - "JSONDecoder+Properties.swift"
+Cohesion: 0.38
+Nodes (3): CodingUserInfoKey, DecoderItem, .wrappedValue
 
-### Community 398 - "CodingKeys"
-Cohesion: 0.40
-Nodes (5): CodingKeys, localizedDescription, localizedName, rawValue, symbolName
+### Community 398 - "AppOffloadError"
+Cohesion: 0.29
+Nodes (7): AppOffloadError, backupUnavailable, .errorDescription, inUse, restoreRequired, sourceMissing, unsupported
 
 ### Community 401 - "Catalogue loading and iOS 18 compatibility"
 Cohesion: 0.33
@@ -1892,13 +1917,17 @@ Nodes (5): Catalogue loading and iOS 18 compatibility, Compatibility, Current fl
 Cohesion: 0.33
 Nodes (5): Code and reproducibility, Data boundaries, Entry point, Stock LiveContainer file-transfer implementation, Verification
 
-### Community 405 - "Entry"
-Cohesion: 0.17
-Nodes (6): DiagnosticsStore, Snapshot, DiagnosticsView, .body, .body, DiagnosticsTests
+### Community 404 - "ShortcutTestPanel"
+Cohesion: 0.33
+Nodes (5): Result, notYet, passed, ShortcutTestPanel, .body
 
-### Community 406 - "PreviewAppPermission"
-Cohesion: 0.25
-Nodes (4): AppPermission, AppPermissionProtocol, PreviewAppPermission, .usageDescription
+### Community 406 - "OCSPValidationError"
+Cohesion: 0.29
+Nodes (7): OCSPValidationError, .errorDescription, expired, invalidCertificate, missingIntermediateCertificate, ocspServerError, revoked
+
+### Community 407 - ".resolveRevocation"
+Cohesion: 0.38
+Nodes (3): RevokeDecision, keepExisting, revokeSelected
 
 ### Community 408 - "LoggedError"
 Cohesion: 0.15
@@ -1912,13 +1941,13 @@ Nodes (5): MarkdownSpanType, emphasisDouble, emphasisSingle, linkAutomatic, link
 Cohesion: 0.29
 Nodes (3): LoadingState, finished, loading
 
-### Community 412 - "AnisetteLibraryCacheRequest"
-Cohesion: 0.44
-Nodes (3): AnisetteLibraryCacheCoordinator, AnisetteLibraryCacheRequest, InFlight
-
 ### Community 413 - "SigningAccountStore"
 Cohesion: 0.05
-Nodes (33): AppleDeveloperInventory, Item, LiveContainerCertificateRecipient, .id, .signerDescription, Notification.Name, SideKickSignInFlowHandler, SigningAccountArchive (+25 more)
+Nodes (29): AppleDeveloperInventory, Item, Notification.Name, SideKickSignInFlowHandler, SigningAccountArchive, .url, SigningAccountError, certificateUnavailable (+21 more)
+
+### Community 415 - "MachOResourceViewer"
+Cohesion: 0.27
+Nodes (3): ActivityViewController, MachOResourceViewer, .body
 
 ### Community 416 - "sys"
 Cohesion: 0.17
@@ -1929,7 +1958,7 @@ Cohesion: 0.07
 Nodes (24): CertGroupHeaderView, .body, .headerTitle, FileImportMode, certificate, privateKey, GroupedCertificates, .id (+16 more)
 
 ### Community 418 - "MaintenanceManager"
-Cohesion: 0.17
+Cohesion: 0.18
 Nodes (3): MaintenanceManager, .completedCounter, .maintenanceCounterFileURL
 
 ### Community 419 - "Project Overview"
@@ -1940,33 +1969,25 @@ Nodes (9): Contributing/Compilation Instructions, EM Proxy, Licensing, Minimuxer
 Cohesion: 0.40
 Nodes (5): RawPlistType, boolean, .id, number, string
 
-### Community 423 - "ExportError"
-Cohesion: 0.22
-Nodes (3): AppInstallationState, transfer, SigningRecoveryTests
-
-### Community 425 - "Operation"
-Cohesion: 0.20
-Nodes (10): Operation, addAccount, connection, github, install, lifecycle, refresh, resign (+2 more)
+### Community 425 - "ContentView"
+Cohesion: 0.33
+Nodes (4): ContentView, .body, SideBackupApp, .body
 
 ### Community 427 - "ProcessInfo"
 Cohesion: 0.40
 Nodes (3): ProcessInfo, .machineModel, .platformName
 
-### Community 430 - "Code"
-Cohesion: 0.22
-Nodes (9): Code, addedPermissions, iOSVersionNotSupported, mismatchedBuildVersion, mismatchedBundleIdentifiers, mismatchedHash, mismatchedSize, mismatchedVersion (+1 more)
-
 ### Community 432 - "WidgetUpdateIntent"
 Cohesion: 0.29
 Nodes (3): WidgetUpdateIntent, .isDiscoverable, .title
 
-### Community 434 - "BackupAndRestoreView"
-Cohesion: 0.42
-Nodes (3): BackupAndRestoreView, .body, .divider
+### Community 437 - "UpdateCollectionViewCell"
+Cohesion: 0.08
+Nodes (7): SpringStiffness, UISpringTimingParameters, Mode, collapsed, expanded, UpdateCollectionViewCell, .mode
 
 ### Community 438 - "StorageSortOption"
-Cohesion: 0.22
-Nodes (8): StorageLocation, .id, StorageSortOption, date, .id, name, size, type
+Cohesion: 0.25
+Nodes (8): TrailingToolbarMenuView, .body, StorageSortOption, date, .id, name, size, type
 
 ### Community 444 - "String"
 Cohesion: 0.06
@@ -1980,37 +2001,41 @@ Nodes (8): ActiveAlert, bulkRename, confirmBulkDelete, confirmSingleDelete, erro
 Cohesion: 0.25
 Nodes (8): Route, addAccount, install, jit, liveContainer, offload, refreshAccount, resign
 
-### Community 454 - "Event"
-Cohesion: 0.29
-Nodes (7): Event, failed, paused, response, resumed, started, succeeded
+### Community 454 - "BackupEncryptionError"
+Cohesion: 0.33
+Nodes (6): BackupEncryptionError, decryptionFailed, .errorDescription, exportPasswordMatchesApplePassword, invalidDataFormat, invalidPassword
+
+### Community 455 - "CodeSignKit"
+Cohesion: 0.11
+Nodes (5): CodeSignKit, Testing, String, .isAltStoreAppID, DataStructuresTests
 
 ### Community 458 - "Reported bugs"
 Cohesion: 0.22
 Nodes (8): Anisette server refresh and recovery, App icon follows the accent colour, Completed, Fix the LiveContainer update controls and confirmation sheet, Make LiveContainer app pages match regular app pages, Next Update, Reported bugs, Support multiple LiveContainer installations and shared apps
 
 ### Community 459 - "ErrorLogViewController"
-Cohesion: 0.19
-Nodes (3): ErrorLogViewController, .isScrolling, .preferredStatusBarStyle
+Cohesion: 0.16
+Nodes (5): ErrorLogViewController, .isScrolling, .preferredStatusBarStyle, LogView, consoleLog
 
 ### Community 460 - "SignableCertificateRowView"
-Cohesion: 0.14
-Nodes (7): SignableCertificateRowView, .body, .briefInfo, .isActiveGlobal, .isAppCert, .statusText, SignableCertificatesListViewController
+Cohesion: 0.11
+Nodes (8): RefreshAttemptsViewController, SignableCertificateRowView, .body, .briefInfo, .isActiveGlobal, .isAppCert, .statusText, SignableCertificatesListViewController
 
 ### Community 462 - "Error"
 Cohesion: 0.25
 Nodes (8): Error, corruptArchive, .errorDescription, fileNotFound, missingAppBundle, readFailed, unsupportedFormat, writeFailed
 
-### Community 464 - "Regex"
+### Community 464 - "ActiveAlert"
 Cohesion: 0.33
-Nodes (3): RegexBuilder, Regex, .privacyPermission
+Nodes (6): ActiveAlert, deleteConfirmation, .id, importError, resetCompleted, resetConfirmation
 
-### Community 465 - "ErrorKind"
-Cohesion: 0.22
-Nodes (8): Entry, .details, ErrorKind, apple, cocoa, keychain, network, other
+### Community 465 - "ImportedCertificateCatalogError"
+Cohesion: 0.40
+Nodes (5): ImportedCertificateCatalogError, duplicate, .errorDescription, noMatchingCertificate, unknownCertificate
 
-### Community 466 - "ForwardingNavigationController"
-Cohesion: 0.33
-Nodes (3): ForwardingNavigationController, .childForStatusBarHidden, .childForStatusBarStyle
+### Community 469 - "PrivateKeyImportError"
+Cohesion: 0.40
+Nodes (5): PrivateKeyImportError, conversionFailed, .errorDescription, invalidKey, isCertificate
 
 ### Community 470 - "FileManager"
 Cohesion: 0.23
@@ -2020,21 +2045,21 @@ Nodes (5): FileManager, .applicationSupportDirectory, .cachesDirectory, .documen
 Cohesion: 0.22
 Nodes (7): ManagedStorageRemovalAction, .body, Notification.Name, StorageFilesView, .body, StorageRemovalAction, .body
 
-### Community 474 - "Session"
-Cohesion: 0.32
-Nodes (3): Session, .isExpired, .isValid
+### Community 474 - "AnisetteData"
+Cohesion: 0.14
+Nodes (7): AnisetteData, .deviceDescription, .deviceSerialNumber, .deviceUniqueIdentifier, Session, .isExpired, .isValid
 
 ### Community 478 - "DeveloperPortalAPI"
-Cohesion: 0.08
-Nodes (14): DeveloperPortalAPI, CodingKeys, deviceClass, deviceID, identifier, name, osVersion, status (+6 more)
+Cohesion: 0.13
+Nodes (3): DeveloperPortal, .customHeaders, DeveloperPortalAPI
 
 ### Community 483 - "IdentityError"
 Cohesion: 0.29
 Nodes (5): IdentityError, differentTeam, .errorDescription, missingIdentity, SigningIdentityPolicy
 
-### Community 484 - "SelectTeamViewController"
-Cohesion: 0.18
-Nodes (3): SelectTeamViewController, .preferredStatusBarStyle, RefreshAttemptsViewController
+### Community 484 - "Constants.swift"
+Cohesion: 0.50
+Nodes (3): DeveloperPortalResultCodes, GrandSlamAuthErrorCodes, UIDeviceFamilyCodes
 
 ### Community 485 - "Operation"
 Cohesion: 0.18
@@ -2045,28 +2070,16 @@ Cohesion: 0.29
 Nodes (3): Agent Guidelines for SideStore, Project Overview, Project Structure
 
 ### Community 489 - "ProfilesListView"
-Cohesion: 0.24
-Nodes (5): ProfileRow, .body, .isExpired, ProfilesListView, .filteredProfiles
-
-### Community 491 - "InfoPlistCustomizationStyle"
-Cohesion: 0.67
-Nodes (3): InfoPlistCustomizationStyle, dialog, sheet
-
-### Community 492 - ".fetch"
-Cohesion: 0.20
-Nodes (5): AnisetteProvider, AnisetteServerHandler, RevokeDecision, keepExisting, revokeSelected
-
-### Community 494 - "CodingKeys"
-Cohesion: 0.29
-Nodes (6): CodingKeys, height, imageURL, ipad, iphone, width
+Cohesion: 0.23
+Nodes (6): ProfileRow, .body, .isExpired, ProfilesListView, .body, .filteredProfiles
 
 ### Community 495 - "CaseIterable"
-Cohesion: 0.08
-Nodes (28): AppRefreshRow, addToSiri, .allCases, backgroundRefresh, disableAppLimit, noIdleTimeout, BetaTestingRow, betaTrack (+20 more)
+Cohesion: 0.06
+Nodes (37): PresentationEdge, bottom, left, none, right, top, AppRefreshRow, addToSiri (+29 more)
 
 ### Community 497 - "AppSharingError"
-Cohesion: 0.16
-Nodes (10): AppSharingError, browserVerificationRequired, downloadFailed, .errorDescription, insecureURL, invalidShareLink, invalidUploadResponse, uploadFailed (+2 more)
+Cohesion: 0.10
+Nodes (11): AppSharingError, browserVerificationRequired, downloadFailed, .errorDescription, insecureURL, invalidShareLink, invalidUploadResponse, uploadFailed (+3 more)
 
 ### Community 501 - "Building and Formatting"
 Cohesion: 0.33
@@ -2076,57 +2089,41 @@ Nodes (6): Building and Formatting, Building with Xcode, Code Signing, Formattin
 Cohesion: 0.33
 Nodes (6): Contribution and Communication Rules, Contributor LLM usage restrictions, Final instructions, Interactions with maintainers must be human to human, No automated posting on GitHub, User must demonstrate understanding
 
-### Community 503 - "PresentationEdge"
-Cohesion: 0.33
-Nodes (6): PresentationEdge, bottom, left, none, right, top
-
 ### Community 504 - "Contributing to SideStore"
 Cohesion: 0.33
 Nodes (6): Building an IPA for distribution, Contributing to SideStore, Dependencies and building with Xcode, Developing minimuxer alongside SideStore, Requirements, Setup
 
-### Community 505 - "WidgetLogManager"
-Cohesion: 0.40
-Nodes (3): WidgetLogManager, .widgetLogsDirectory, .widgetLogURL
-
 ### Community 506 - "LiveContainer integration and app-management changes"
 Cohesion: 0.40
 Nodes (5): Changed-file map, LiveContainer integration and app-management changes, Supported limits, User flows, Validation record
-
-### Community 507 - "Server"
-Cohesion: 0.60
-Nodes (3): AnisetteServerData, Server, .id
 
 ### Community 509 - "PairingErrorCode"
 Cohesion: 0.50
 Nodes (3): PairingErrorCode, invalidHostID, remotePairing
 
 ### Community 519 - "UIKit"
-Cohesion: 0.07
-Nodes (13): Combine, CoreData, Intents, MobileCoreServices, Nuke, SemanticVersion, UIKit, UserNotifications (+5 more)
-
-### Community 522 - "Action"
-Cohesion: 0.67
-Nodes (3): Action, separate, update
+Cohesion: 0.03
+Nodes (12): Combine, Nuke, View, SwiftUI, UIKit, UIAction.Identifier, ForwardingNavigationController, .childForStatusBarHidden (+4 more)
 
 ## Knowledge Gaps
 - **2408 isolated node(s):** `starting`, `ready`, `failed`, `.fraction`, `.hasGitHubUpdateTargets` (+2403 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4514 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **142 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4513 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **125 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Foundation` connect `Foundation` to `ImportedCertificateRecord`, `LiveContainerState`, `SetCertificateAlertViewController`, `InstallAppOperationContext`, `startEMProxy`, `UIKit`, `IdeviceGateway`, `InstalledAppSummary`, `debugLog`, `.entries`, `Optional`, `Hashable`, `LiveContainerConnection`, `debugLog`, `AppID`, `BackupError`, `InstallAppOperationContext`, `AppOperation`, `ProfileManager`, `GitHubAccountSession`, `Action`, `ALTApplication+AltStoreApp.swift`, `OperationEntitlements.swift`, `GitHubUpdateService`, `InstalledApp`, `UIAlertController`, `Codable`, `CertificateManager`, `GitHubDiagnosticsStore`, `NSManagedObjectContext`, `BrowseViewController`, `MinimuxerWrapper.swift`, `WirelessPairViewModel`, `ImportedIPA`, `.body`, `XCTestCase`, `GitHubUpdateDetailView`, `OperationError`, `MinimuxerError`, `SideStoreOperationService`, `Account`, `CLIError`, `SignInFlowHandler`, `StandaloneOperationContext`, `DeviceGatewayAPI`, `PipelineStep`, `Sendable`, `Error`, `Decoder`, `CodeSignValidationReason`, `.export`, `ResignAppOperation`, `X509Certificate`, `Compatibility.swift`, `ConsoleLog`, `UIButton`, `GitHubHistoryStore`, `BaseDeviceGateway`, `CacheItem`, `RemoteAnisetteConfigurationError`, `MinimuxerCommon`, `AnisetteServersManager`, `SideKickStorageCleanup`, `Keychain`, `Identifiable`, `UInt32`, `DeveloperPortalError`, `OperationStep`, `SetupStatus`, `LiveContainerGuest`, `CharacterSet`, `SideSignHeaders`, `RFC7693BLAKE2s`, `ConsoleLog`, `StorageDirectoryUsage`, `AbstractConsoleLogger`, `UInt32`, `NetworkObserverService`, `PlatformURL`, `PairingFileManager`, `CertificateASN1Parser.swift`, `AppProtocol`, `UnsavedSettingsCoordinator`, `UpdateSigningIdentity`, `WidgetDataManager`, `PairingError`, `ProfileType`, `.fireDates`, `SigningAccountDetailView`, `NSObject`, `.resolvePendingActions`, `LiveContainerError`, `BackgroundServiceMode`, `.presentConsent`, `SideSign`, `ALTLocalizedError`, `ProcessError`, `DeviceService`, `KnownSource`, `Error`, `ExportError`, `AppEnvironment`, `prettyJSONString`, `FetchProvisioningProfilesOperation`, `GitHubHistoryStoreTests`, `.isLoggingEnabled`, `BackgroundLocationService`, `CertificateType`, `OCSPValidationError`, `UITextField`, `KeyStore`, `PerformBackupRestoreOperation`, `Entitlement`, `PaginationDataHolder`, `BonjourDiscoveryViewModel.swift`, `FileOutputStream`, `FileManager`, `AppIconVariant`, `NSAttributedString+Markdown.swift`, `.testTCP`, `TCPAcceptorCancellation`, `CoalescedEntry`, `StoreCategory`, `Account`, `ImportedAccount`, `.confirm`, `debugLog`, `AccountVerificationRow`, `ExtensionRemovalDecision`, `SwiftUI`, `NSError`, `.blocksLiveActivities`, `.tableView`, `CacheResignedMetadataOperation`, `CertificateDetailView`, `RawRepresentable`, `DeviceGatewayError`, `MinimuxerApi.swift`, `Managed`, `.remove`, `ImportedProfileSummary`, `.info`, `Minimuxer`, `UIViewController`, `BackgroundTaskManager`, `GitHubUpdateConfiguration`, `AnisetteManager`, `InfoPlistTarget`, `ProgressFileDownload`, `StorageInstalledVersion`, `CompletionGate`, `Result`, `.sendServicesRequest`, `Team`, `DeviceGatewayLogging.swift`, `FileManager`, `ScheduleExpirationWarningNotificationOperation`, `BuildInfo`, `SecureValueTransformer`, `RefreshFailureReport`, `Date`, `CacheAppOperation`, `.export`, `TaskMutexSerializer`, `Entry`, `FileManager`, `LoadingState`, `SigningAccountStore`, `.toSendableDictionary`, `MaintenanceManager`, `.directorySize`, `ExportError`, `MinimuxerConstants`, `UserInfoValue`, `ProcessInfo`, `SideKickLogStorage.swift`, `URL+Normalized.swift`, `Bundle+AppExtension.swift`, `Date+Widget.swift`, `OperatingSystemVersion`, `DeviceData`, `RemoveBackupDataOperation`, `FileManager`, `TaskChainSerializer`, `Session`, `DeveloperPortalAPI`, `AuthDevice`, `.rewrite`, `IdentityError`, `.fetch`, `PatchInfoPlistOperation`, `AppSharingError`, `SetProfileAlertViewController`, `WidgetLogManager`, `SideKickDiagnostics`?**
-  _High betweenness centrality (0.139) - this node is a cross-community bridge._
+- **Why does `Foundation` connect `Foundation` to `ImportedCertificateRecord`, `LiveContainerState`, `AnisetteData`, `InstallAppOperationContext`, `UIKit`, `IdeviceGateway`, `AnisetteDataManager`, `.entries`, `Hashable`, `LiveContainerConnection`, `debugLog`, `AppID`, `InstallAppOperationContext`, `Action`, `ALTApplication+AltStoreApp.swift`, `OperationEntitlements.swift`, `GitHubUpdateService`, `Codable`, `CertificateManager`, `BonjourDiscoveryManager`, `GitHubDiagnosticsStore`, `NSManagedObjectContext`, `BrowseViewController`, `MinimuxerWrapper.swift`, `ImportedIPA`, `CollapsingMarkdownView`, `UpdateSuccessRecord`, `OperationError`, `SideStoreOperationService`, `Account`, `CLIError`, `PipelineStep`, `StatusBadge`, `Sendable`, `Error`, `X509Certificate`, `Compatibility.swift`, `ConsoleLog`, `GitHubHistoryStore`, `AppsEntry`, `GitHubCredentialStore`, `CacheItem`, `RemoteAnisetteConfigurationError`, `Device`, `UITests`, `AnisetteServersManager`, `SideKickStorageCleanup`, `Keychain`, `OperationStep`, `CharacterSet`, `LiveContainerGuest`, `CharacterSet`, `AppGroup`, `ConsoleLog`, `StorageDirectoryUsage`, `AbstractConsoleLogger`, `NetworkObserverService`, `PlatformURL`, `CertificateASN1Parser.swift`, `UpdateSigningIdentity`, `Stage`, `WidgetDataManager`, `PairingError`, `ProfileType`, `SigningAccountDetailView`, `AppBundleSigner`, `LiveContainerError`, `BackgroundServiceMode`, `SideSign`, `ALTLocalizedError`, `ProcessError`, `DeviceService`, `KnownSource`, `Minimuxer`, `ExportError`, `AppEnvironment`, `AppExtensionViewHostingController`, `XCTest`, `prettyJSONString`, `AuthCompatibilityRegression.swift`, `.isLoggingEnabled`, `BackgroundLocationService`, `CertificateType`, `KeyStore`, `UpdateSigningIdentityStore`, `Entitlement`, `PaginationDataHolder`, `FileOutputStream`, `GitHubUpdateTarget`, `FileManager`, `AppIconVariant`, `NSAttributedString+Markdown.swift`, `.testTCP`, `PairedDeviceRecord`, `CoalescedEntry`, `OutputStream`, `PaginationIntent`, `withFFIDispatch`, `UniformTypeIdentifiers`, `NSError`, `.tableView`, `RawRepresentable`, `DeviceGatewayError`, `.remove`, `ImportedProfileSummary`, `.info`, `.show`, `ProgressFileDownload`, `StorageInstalledVersion`, `CompletionGate`, `Result`, `.sendServicesRequest`, `BackupError`, `DeviceGatewayLogging.swift`, `FileManager`, `AppManager.swift`, `BuildInfo`, `ImportExport`, `.run`, `Date`, `CacheAppOperation`, `.export`, `JSONDecoder+Properties.swift`, `TaskMutexSerializer`, `FileManager`, `LoadingState`, `SigningAccountStore`, `.toSendableDictionary`, `.directorySize`, `ExportError`, `MinimuxerConstants`, `UserInfoValue`, `ProcessInfo`, `SideKickLogStorage.swift`, `.getDateInTimeStamp`, `URL+Normalized.swift`, `Bundle+AppExtension.swift`, `Date+Widget.swift`, `OperatingSystemVersion`, `CodeSignKit`, `DeviceData`, `FileManager`, `TaskChainSerializer`, `AnisetteData`, `DeveloperPortalAPI`, `ProcessInfo`, `IdentityError`, `Constants.swift`, `BonjourDiscoveryTypes.swift`, `AppSharingError`?**
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
 - **What connects `starting`, `ready`, `failed` to the rest of the system?**
   _2408 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `MyAppsViewController` be split into smaller, more focused modules?**
-  _Cohesion score 0.03428515928515929 - nodes in this community are weakly interconnected._
-- **Why does `UIKit` connect `UIKit` to `UIScreen`, `UIView+AnimatedHide.swift`, `LicensesViewController`, `SetCertificateAlertViewController`, `InstallAppOperationContext`, `InstalledAppSummary`, `LiveContainerConnection`, `AppOperation`, `GitHubAccountSession`, `HeaderContentViewController`, `View`, `PillButton`, `CollapsingMarkdownView`, `GitHubUpdateDetailView`, `StatusTone`, `SideStoreOperationService`, `SignInFlowHandler`, `GitHubUpdateCandidate`, `StandaloneOperationContext`, `UITableViewCell`, `NewsViewController`, `AppViewController`, `PlaceholderView`, `CodeSignValidationReason`, `UITableView`, `ResignAppOperation`, `Compatibility.swift`, `Section`, `CollapsingTextView`, `AppBannerView`, `AppIDsViewController`, `UIButton`, `AppearanceSettings`, `EntitlementsCustomizationViewModel`, `MinimuxerCommon`, `AppDetailCollectionViewController`, `TimeInterval`, `SetupStatus`, `ConnectionSettingsView`, `AppIconController`, `WidgetKit`, `FetchedResultsCollectionViewPrefetchingDataSource`, `TabReselectGuard`, `Button`, `BackgroundRefreshAppsOperation`, `NSObject`, `.resolvePendingActions`, `BaseOperation`, `.present`, `.presentConsent`, `InsetGroupTableViewCell`, `Error`, `AppEnvironment`, `.present`, `CellContentChange`, `UITextField`, `PerformBackupRestoreOperation`, `.share`, `.dismiss`, `NSAttributedString+Markdown.swift`, `StoreCategory`, `.data`, `.confirm`, `NSLayoutConstraint`, `AccountVerificationRow`, `PrivateKeyTextEditor`, `ThemePickerView`, `SwiftUI`, `NSError`, `ShortcutTestPanel`, `SceneDelegate`, `.blocksLiveActivities`, `.tableView`, `UIDevice+Vibration.swift`, `Minimuxer`, `UIViewController`, `UIColor`, `.show`, `GitHubUpdateConfiguration`, `ImagePickerDelegateHandler`, `InfoPlistCustomizationView`, `UIImage`, `.openWebURL`, `UITableViewCell`, `UIImage`, `ActivityViewController`, `SecureValueTransformer`, `UIApplication`, `SigningAccountStore`, `FileImportHandler`, `UIColor`, `UIControl`, `DeveloperPortalProxyWithAuth`, `ForwardingNavigationController`, `SelectTeamViewController`, `ScreenshotCollectionViewCell`, `SetProfileAlertViewController`, `Server`?**
-  _High betweenness centrality (0.093) - this node is a cross-community bridge._
-- **Should `ImportedCertificateRecord` be split into smaller, more focused modules?**
-  _Cohesion score 0.12944523470839261 - nodes in this community are weakly interconnected._
-- **Why does `SideSign` connect `SwiftUI` to `ImportedCertificateRecord`, `AppScreenshot`, `SetCertificateAlertViewController`, `InstallAppOperationContext`, `UIKit`, `Keychain`, `.export`, `OperationStep`, `AppID`, `Account`, `InstallAppOperationContext`, `AppOperation`, `.createRelationships`, `SideSignHeaders`, `Action`, `ALTApplication+AltStoreApp.swift`, `OperationEntitlements.swift`, `ProfileManager`, `SigningAccountStore`, `CertificateDetailView`, `AccountVerificationRow`, `InstalledApp`, `UIAlertController`, `ExtensionRemovalDecision`, `MaintenanceManager`, `CertificateManager`, `GroupOption`, `PillButton`, `NSManagedObjectContext`, `DevicesListView`, `CertificateASN1Parser.swift`, `AppProtocol`, `GitHubUpdateDetailView`, `SideSignHeaders`, `CacheResignedMetadataOperation`, `String`, `SideStoreOperationService`, `DevicesListView`, `CLIError`, `DeveloperPortalProxyWithAuth`, `SideSignTests.swift`, `.resolvePendingActions`, `Minimuxer`, `StandaloneOperationContext`, `ALTAppPermission.swift`, `CodeSignValidationReason`, `.export`, `ResignAppOperation`, `ImagePickerDelegateHandler`, `CertificateRowView`, `AppExtensionViewHostingController`, `SelectTeamViewController`, `Foundation`, `FetchProvisioningProfilesOperation`, `UIButton`, `.fetch`, `EntitlementsCustomizationViewModel`, `PatchInfoPlistOperation`, `SetProfileAlertViewController`, `OCSPValidationError`, `UITextField`, `PerformBackupRestoreOperation`, `.share`, `Team`, `BundleItemRow`, `Server`, `SideKickDiagnostics`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
+  _Cohesion score 0.03317491380113689 - nodes in this community are weakly interconnected._
+- **Why does `UIKit` connect `UIKit` to `MyAppsViewController`, `UIScreen`, `UIView+AnimatedHide.swift`, `LicensesViewController`, `NSAttributedString+Markdown.swift`, `UIApplication`, `TimeInterval`, `SetupStatus`, `LiveContainerConnection`, `Foundation`, `SideJITServerConfigView`, `AppOperation`, `UIAlertController`, `NSLayoutConstraint`, `.exportPairingFile`, `SigningAccountStore`, `HeaderContentViewController`, `AppContentViewController`, `ThemePickerView`, `View`, `UniformTypeIdentifiers`, `PillButton`, `AppIconController`, `UIColor`, `ShortcutTestPanel`, `UIControl`, `SceneDelegate`, `UnsavedSettingsCoordinator`, `UpdateCollectionViewCell`, `WidgetKit`, `.tableView`, `FetchedResultsCollectionViewPrefetchingDataSource`, `StatusTone`, `SideStoreOperationService`, `Button`, `BackgroundRefreshAppsOperation`, `SignInFlowHandler`, `UIDevice+Vibration.swift`, `UICollectionViewController`, `UIViewController`, `NewsViewController`, `BaseOperation`, `UIColor`, `PlaceholderView`, `ErrorDetailsViewController`, `UITableView`, `InsetGroupTableViewCell`, `Compatibility.swift`, `Minimuxer`, `SourceDetailViewController`, `.present`, `UIImage`, `CollapsingTextView`, `AppBannerView`, `.openWebURL`, `UITableViewCell`, `AppIDsViewController`, `UIButton`, `DynamicDataSource`, `AppearanceSettings`, `Section`, `UIImage`, `AppManager.swift`, `MarkdownManager`, `AppDetailCollectionViewController`, `.dismiss`?**
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._
 - **Should `LiveContainerState` be split into smaller, more focused modules?**
-  _Cohesion score 0.05451959544879899 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0534134007585335 - nodes in this community are weakly interconnected._
+- **Why does `Source` connect `Source` to `MyAppsViewController`, `BaseEntity`, `UIKit`, `StoreCategory`, `MatchingIPAImportReviewView`, `GitHubUpdateService`, `Result`, `PillButton`, `NewsItem`, `CodingKeys`, `NSManagedObjectContext`, `NSError`, `BrowseViewController`, `RawRepresentable`, `UIViewController`, `NewsViewController`, `FeaturedViewController`, `Sendable`, `StoreApp`, `AddSourceViewController`, `SourceDetailContentViewController`, `FetchSourcesError`, `SourceDetailViewController`, `.application`, `SourcesViewController`?**
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Should `AnisetteData` be split into smaller, more focused modules?**
+  _Cohesion score 0.1147086031452359 - nodes in this community are weakly interconnected._

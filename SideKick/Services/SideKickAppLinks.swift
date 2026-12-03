@@ -5,31 +5,50 @@ import UIKit
 /// bundle ID, which stays the same across re-signs, updates and team suffixes.
 enum SideKickAppSettings {
     static let liveActivityInfoKeys = ["NSSupportsLiveActivities", "NSSupportsLiveActivitiesFrequentUpdates"]
+    static let didChangeNotification = Notification.Name("SideKick.AppSettingsDidChange")
 
     private static func blockLiveActivitiesKey(_ bundleIdentifier: String) -> String {
         "sidekick.app-settings.block-live-activities." + bundleIdentifier.lowercased()
+    }
+
+    /// The value the installed copy was last signed with. Missing means never blocked.
+    private static func signedBlockLiveActivitiesKey(_ bundleIdentifier: String) -> String {
+        "sidekick.app-settings.signed-block-live-activities." + bundleIdentifier.lowercased()
     }
 
     static func blocksLiveActivities(_ bundleIdentifier: String) -> Bool {
         UserDefaults.standard.bool(forKey: blockLiveActivitiesKey(bundleIdentifier))
     }
 
+    static func signedBlocksLiveActivities(_ bundleIdentifier: String) -> Bool {
+        UserDefaults.standard.bool(forKey: signedBlockLiveActivitiesKey(bundleIdentifier))
+    }
+
+    /// The chosen settings differ from the installed copy until the app is signed again.
+    static func needsResign(_ bundleIdentifier: String) -> Bool {
+        !bundleIdentifier.isEmpty && blocksLiveActivities(bundleIdentifier) != signedBlocksLiveActivities(bundleIdentifier)
+    }
+
     static func setBlocksLiveActivities(_ blocked: Bool, for bundleIdentifier: String) {
         let key = blockLiveActivitiesKey(bundleIdentifier)
         if blocked { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 
     /// Called by the signing pipeline for the app and each of its extensions before the
     /// Info.plist is written. Without NSSupportsLiveActivities, iOS refuses the app's
-    /// Live Activities, which also keeps it out of the Dynamic Island. Needs device testing.
+    /// Live Activities. Returns the value used, which the pipeline records only after
+    /// the app installs. Needs device testing.
     ///
     /// Re-signs start from SideKick's stored signed copy, which no longer has the removed
     /// keys. Their original values are kept so turning the setting off restores them.
-    static func applySigningOverrides(to infoDictionary: inout [String: Any], appBundleIdentifier: String) {
+    @discardableResult
+    static func applySigningOverrides(to infoDictionary: inout [String: Any], appBundleIdentifier: String) -> Bool {
         let executable = infoDictionary["CFBundleExecutable"] as? String ?? ""
         let savedKey = "sidekick.app-settings.saved-live-activity-keys." + appBundleIdentifier.lowercased() + "." + executable
         let defaults = UserDefaults.standard
-        if blocksLiveActivities(appBundleIdentifier) {
+        let blocked = blocksLiveActivities(appBundleIdentifier)
+        if blocked {
             var saved = defaults.dictionary(forKey: savedKey) ?? [:]
             for key in liveActivityInfoKeys {
                 guard let value = infoDictionary.removeValue(forKey: key) else { continue }
@@ -40,6 +59,61 @@ enum SideKickAppSettings {
             for (key, value) in saved where infoDictionary[key] == nil { infoDictionary[key] = value }
             defaults.removeObject(forKey: savedKey)
         }
+        return blocked
+    }
+
+    /// Called after the signed app installed, with the values `applySigningOverrides` used.
+    static func recordSigned(_ settings: [String: Bool]) {
+        guard !settings.isEmpty else { return }
+        for (bundleIdentifier, blocked) in settings {
+            let key = signedBlockLiveActivitiesKey(bundleIdentifier)
+            if blocked { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
+        }
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
+    }
+}
+
+/// What iOS delivered to SideKick and what SideKick did with it. Only the link's scheme
+/// and host are kept, never paths or query values. Shown in Settings → Diagnostics.
+enum SideKickLinkLog {
+    struct Entry: Codable, Identifiable, Sendable {
+        var id = UUID()
+        let date: Date
+        let summary: String
+    }
+
+    private static let key = "sidekick.diagnostics.incoming-links"
+    private static let limit = 30
+
+    static func record(_ summary: String) {
+        var entries = all()
+        entries.append(Entry(date: .now, summary: summary))
+        if entries.count > limit { entries.removeFirst(entries.count - limit) }
+        if let data = try? JSONEncoder().encode(entries) { UserDefaults.standard.set(data, forKey: key) }
+    }
+
+    static func all() -> [Entry] {
+        guard let data = UserDefaults.standard.data(forKey: key) else { return [] }
+        return (try? JSONDecoder().decode([Entry].self, from: data)) ?? []
+    }
+
+    static func clear() { UserDefaults.standard.removeObject(forKey: key) }
+
+    static func describe(_ url: URL) -> String {
+        if url.isFileURL { return "file" }
+        let scheme = url.scheme?.lowercased() ?? "no scheme"
+        guard let host = url.host?.lowercased(), !host.isEmpty else { return scheme + ":" }
+        return scheme + "://" + host
+    }
+
+    static func recordActivities(_ activities: Set<NSUserActivity>, source: String) {
+        for activity in activities { recordActivity(activity, source: source) }
+    }
+
+    static func recordActivity(_ activity: NSUserActivity, source: String) {
+        var summary = "\(source): activity \(activity.activityType)"
+        if let url = activity.webpageURL { summary += " · \(describe(url))" }
+        record(summary)
     }
 }
 
@@ -50,18 +124,45 @@ enum SideKickAppSettings {
 @MainActor
 enum SideKickForeignLink {
     private static var lastForwarded: (url: URL, date: Date)?
+    private static var pending: URL?
+    private static var activeObserver: NSObjectProtocol?
 
     @discardableResult
     static func handle(_ url: URL) -> Bool {
         guard !url.isFileURL, let scheme = url.scheme?.lowercased(),
               scheme != "http", scheme != "https", !ownSchemes.contains(scheme) else { return false }
         // If iOS routes the same link straight back here, stop instead of bouncing forever.
-        if let last = lastForwarded, last.url == url, Date().timeIntervalSince(last.date) < 5 { return true }
-        lastForwarded = (url, Date())
-        UIApplication.shared.open(url, options: [:]) { opened in
-            if !opened { print("[SideKick] No app opened the forwarded link with scheme \(scheme).") }
+        if let last = lastForwarded, last.url == url, Date().timeIntervalSince(last.date) < 5 {
+            SideKickLinkLog.record("Skipped \(SideKickLinkLog.describe(url)): came straight back")
+            return true
+        }
+        // iOS can ignore open requests from an app that isn't active yet, as on a cold start.
+        if UIApplication.shared.applicationState == .active {
+            forward(url)
+        } else {
+            pending = url
+            if activeObserver == nil {
+                activeObserver = NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification,
+                    object: nil, queue: .main) { _ in
+                    Task { @MainActor in forwardPending() }
+                }
+            }
         }
         return true
+    }
+
+    private static func forwardPending() {
+        guard let url = pending else { return }
+        pending = nil
+        forward(url)
+    }
+
+    private static func forward(_ url: URL) {
+        lastForwarded = (url, Date())
+        let description = SideKickLinkLog.describe(url)
+        UIApplication.shared.open(url, options: [:]) { opened in
+            SideKickLinkLog.record(opened ? "Forwarded \(description)" : "iOS didn’t open \(description)")
+        }
     }
 
     private static let ownSchemes: Set<String> = {

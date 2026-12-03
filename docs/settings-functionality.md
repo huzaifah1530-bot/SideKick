@@ -67,7 +67,7 @@ SideKick itself is the exception: a SideKick copy whose bundle ID differs from i
 
 Other apps signed with an explicit profile claim that profile's App ID, so iOS sends their Live Activity and Dynamic Island taps to whichever app owns it (often SideKick). SideKick forwards any incoming link whose scheme it doesn't own, such as `spotify:`, back to iOS so the right app opens. Taps without a link, like the lock-screen Now Playing card, can't be forwarded.
 
-Each app's Details page shows its version with the build in brackets and per-app settings. Block Live Activities removes `NSSupportsLiveActivities` and `NSSupportsLiveActivitiesFrequentUpdates` when SideKick signs the app (install, update or re-sign; refresh doesn't re-sign). The original values are kept and restored when the setting is turned off.
+Each app's Details page shows its version with the build in brackets and per-app settings. Block Live Activities removes `NSSupportsLiveActivities` and `NSSupportsLiveActivitiesFrequentUpdates` when SideKick signs the app (install, update or re-sign; refresh doesn't re-sign). The original values are kept and restored when the setting is turned off. The value is recorded as applied only after the signed app installs; until then the app page and Details page show a re-sign banner, and changing the toggle offers to re-sign. Settings → Diagnostics → Incoming Links lists the scheme and host of each link or user activity iOS delivered and whether forwarding succeeded. Forwarding waits until SideKick is active, because iOS can ignore open requests during launch.
 
 Accounts → + → Certificate opens certificate import and management. The Certificates section lists imported identities without an extra management row.
 
