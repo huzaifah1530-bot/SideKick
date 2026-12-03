@@ -63,6 +63,8 @@ Accounts has separate Apple Accounts and Certificates sections. Imported .p12/pr
 
 Explicit (single-App-ID) profiles retain their supplied signing entitlement without an additional bundle-ID restriction. Wildcard profiles expand to the app bundle ID using the profile's original App ID prefix. Re-signing an existing app still requires the same actual signing team.
 
+SideKick itself is the exception: a SideKick copy whose bundle ID differs from its signed application-identifier can't receive files from the document picker. Re-sign → SideKick with a certificate from another team (or an explicit profile for a different App ID) installs a separate copy under the profile's App ID (`com.sidekick.app.<team>` for wildcard profiles). Installing a downloaded SideKick IPA with an explicit-profile certificate uses the profile's App ID too.
+
 Accounts → + → Certificate opens certificate import and management. The Certificates section lists imported identities without an extra management row.
 
 After iOS accepts an ordinary native install, SideKick clears recovery/hidden-entry markers for that installed bundle ID, independently of SideKick's own signing certificate. Transfer metadata is marked active without deleting its exported files. Existing markers from an older build are repaired by a successful reinstall; flags alone are not proof that an interrupted restore completed.

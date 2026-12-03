@@ -1034,6 +1034,16 @@ struct ResignOptionsView: View {
         accountStore.accounts
     }
 
+    private var isSideKick: Bool { app.id == Bundle.Info.activeBundleIdentifier }
+
+    /// SideKick signed with a certificate whose ID differs from the running copy's installs as a
+    /// second SideKick under the profile's App ID, so the Files picker keeps working in it.
+    private func needsSeparateCopy(_ certificate: ImportedCertificateRecord) -> Bool {
+        guard isSideKick, let profile = certificate.profile else { return false }
+        if profile.teamIdentifier != app.teamIdentifier { return true }
+        return !profile.appIdentifier.contains("*") && profile.appIdentifier != app.id
+    }
+
     var body: some View {
         List {
             if eligibleAccounts.isEmpty {
@@ -1071,21 +1081,39 @@ struct ResignOptionsView: View {
                     Text("An account on another team installs a separate copy with its own data.")
                 }
             }
-            Section("Certificates") {
+            Section {
                 ForEach(ImportedCertificateStore.shared.certificates) { certificate in
+                    let separateCopy = needsSeparateCopy(certificate)
                     NavigationLink {
                         if certificate.profile == nil {
                             ImportedCertificateDetailView(record: certificate, accountStore: accountStore)
+                        } else if separateCopy {
+                            SeparateSideKickCopyView(accountStore: accountStore, certificate: certificate)
                         } else {
                             RefreshConsoleView(app: app, accountStore: accountStore,
                                 selectedCertificate: certificate, operation: .resign)
                         }
                     } label: {
-                        ImportedCertificateRow(record: certificate, usageCount: 0)
+                        HStack(spacing: Spacing.s) {
+                            ImportedCertificateRow(record: certificate, usageCount: 0)
+                            if separateCopy {
+                                StatusBadge(title: "Separate copy", systemImage: "square.on.square", tone: .neutral)
+                            }
+                        }
                     }
-                    .disabled(certificate.profile.map { $0.teamIdentifier != app.teamIdentifier } ?? false)
+                    // iOS can't move an installed app to another team. SideKick handles that by
+                    // installing a separate copy; other apps need their IPA (Install, not Re-sign).
+                    .disabled(!separateCopy && certificate.profile.map { $0.teamIdentifier != app.teamIdentifier } ?? false)
                 }
                 NavigationLink("Manage Certificates") { ImportedCertificatesView() }
+            } header: {
+                Text("Certificates")
+            } footer: {
+                if !isSideKick, ImportedCertificateStore.shared.certificates.contains(where: {
+                    $0.profile.map { $0.teamIdentifier != app.teamIdentifier } ?? false
+                }) {
+                    Text("Greyed-out certificates belong to another team. Install the app’s IPA with them instead.")
+                }
             }
         }
         .listStyle(.insetGrouped)

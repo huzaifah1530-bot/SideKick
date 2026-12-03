@@ -4,7 +4,6 @@ import UniformTypeIdentifiers
 /// Re-sign → SideKick with an imported certificate from another team.
 /// iOS can't upgrade an app across teams, so this installs a second SideKick.
 struct SeparateSideKickCopyView: View {
-    let account: SigningAccountSummary
     let accountStore: SigningAccountStore
     let certificate: ImportedCertificateRecord
     @Environment(AppEnvironment.self) private var environment
@@ -20,17 +19,17 @@ struct SeparateSideKickCopyView: View {
     var body: some View {
         List {
             Section {
-                Text("iOS can’t move an installed app to another signing team, so SideKick installs a second copy signed with “\(certificate.name)”. This copy stays until you delete it.")
+                LabeledContent("Certificate", value: certificate.name)
                 if let newBundleID {
-                    LabeledContent("New Bundle ID", value: newBundleID)
+                    LabeledContent("Bundle ID", value: newBundleID)
                 }
             } footer: {
-                Text("The copy uses the profile’s own App ID so Files, pairing and IPA imports work in it. Next, export your data from Settings → Advanced → Move to Another SideKick, then import it in the new copy.")
+                Text("Installs a second SideKick. This one stays.")
             }
 
             if let occupant {
                 Section {
-                    Label("“\(occupant)” already uses this App ID. Installing SideKick will replace it. Reinstall that app afterwards; it keeps its own bundle ID now.", systemImage: "exclamationmark.triangle.fill")
+                    Label("Replaces “\(occupant)”, which uses this App ID.", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
                 }
             }
@@ -38,11 +37,12 @@ struct SeparateSideKickCopyView: View {
             Section {
                 if let copy {
                     NavigationLink {
-                        InstallConsoleView(app: copy, account: account, accountStore: accountStore,
+                        InstallConsoleView(app: copy, account: nil, accountStore: accountStore,
                             ipaStore: environment.ipaImportStore, isUpdate: false,
-                            onInstalled: { try? await environment.ipaImportStore.delete(copy) })
+                            onInstalled: { try? await environment.ipaImportStore.delete(copy) },
+                            certificate: certificate)
                     } label: {
-                        Label("Install New SideKick", systemImage: "square.on.square")
+                        Label("Install SideKick Copy", systemImage: "square.on.square")
                     }
                 } else if let errorMessage {
                     Text(errorMessage).foregroundStyle(.red)
@@ -52,10 +52,14 @@ struct SeparateSideKickCopyView: View {
                         Text("Preparing SideKick…")
                     }
                 }
+            } footer: {
+                if copy != nil {
+                    Text("To bring your apps across, use Settings → Advanced → Move to Another SideKick.")
+                }
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Install Second Copy")
+        .navigationTitle("Separate Copy")
         .navigationBarTitleDisplayMode(.inline)
         .task {
             guard copy == nil else { return }

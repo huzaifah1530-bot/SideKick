@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "SideKick/Services/SideStoreOperationService.swift": {
-    "mtime": 1793385660.501661,
-    "seen": 1793385677.4936981,
-    "ast_hash": "011d1a566eeb7e709b5f1a299d851ee3",
+    "mtime": 1796324168.6512558,
+    "seen": 1796324309.3678555,
+    "ast_hash": "e6debed14507292186ef59591667568f",
     "semantic_hash": ""
   },
   "SideKick/Services/SigningAccountStore.swift": {
@@ -264,9 +264,9 @@
     "semantic_hash": ""
   },
   "SideKick/Views/Library/AppManagementView.swift": {
-    "mtime": 1793385660.5062313,
-    "seen": 1793385677.4937258,
-    "ast_hash": "04428764ed76216c2e03863336600c99",
+    "mtime": 1796324244.6653578,
+    "seen": 1796324309.3679037,
+    "ast_hash": "9569960b93677c7020bd13fdfb96694c",
     "semantic_hash": ""
   },
   "SideKick/Views/Library/GitHubRepositoryImportView.swift": {
@@ -3666,9 +3666,9 @@
     "semantic_hash": ""
   },
   "docs/settings-functionality.md": {
-    "mtime": 1793383610.7344944,
-    "seen": 1793383631.3912413,
-    "ast_hash": "0b2aeea4065ec6b2541a31af9c556e54",
+    "mtime": 1796324260.2574992,
+    "seen": 1796324309.369962,
+    "ast_hash": "c197385bbf93d19fc1ee516bccc5ee10",
     "semantic_hash": ""
   },
   "docs/stock-livecontainer-transfer.md": {
@@ -4104,15 +4104,15 @@
     "semantic_hash": ""
   },
   "SideKick/Services/SideKickTransferService.swift": {
-    "mtime": 1792524514.8314507,
-    "seen": 1792524658.5935996,
-    "ast_hash": "0b6ae89b3d6c318c0dbe7c4731b67164",
+    "mtime": 1796324153.4244578,
+    "seen": 1796324309.3678508,
+    "ast_hash": "10669c6c355af91171bf11137f4103b9",
     "semantic_hash": ""
   },
   "SideKick/Views/Settings/SideKickTransferViews.swift": {
-    "mtime": 1792524514.8329978,
-    "seen": 1792524658.5937088,
-    "ast_hash": "4b1fc7e7cf1ee3b55a20394a99355fc2",
+    "mtime": 1796324206.245087,
+    "seen": 1796324309.3680236,
+    "ast_hash": "8b96ba573705c333c7ceedb771b83778",
     "semantic_hash": ""
   },
   "Tests/SideKickCoreTests/SideKickTransferIdentifiersTests.swift": {

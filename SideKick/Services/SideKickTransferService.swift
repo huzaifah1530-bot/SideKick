@@ -111,9 +111,17 @@ enum SideKickTransferService {
     /// Wildcard profiles allow any ID, so the copy keeps a recognisable team-suffixed one.
     static func separateCopyBundleIdentifier(for profile: ImportedProfileSummary) -> String {
         if profile.appIdentifier.hasSuffix("*") {
-            return "\(StoreApp.altstoreAppID).\(profile.teamIdentifier)"
+            // StoreApp.altstoreAppID is the running copy's ID, which may already carry a team suffix.
+            return "\(sideKickBundleIdentifier).\(profile.teamIdentifier)"
         }
         return profile.appIdentifier
+    }
+
+    static let sideKickBundleIdentifier = "com.sidekick.app"
+
+    /// Whether `bundleIdentifier` is SideKick's own, with or without a team suffix.
+    static func isSideKick(_ bundleIdentifier: String) -> Bool {
+        bundleIdentifier == sideKickBundleIdentifier || bundleIdentifier.hasPrefix(sideKickBundleIdentifier + ".")
     }
 
     /// An installed app that already uses `bundleIdentifier`, which a new install would replace.

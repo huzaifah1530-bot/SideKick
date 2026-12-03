@@ -208,6 +208,15 @@ final class SideStoreOperationService {
         // A SideKick copy signed with an imported certificate runs under its own bundle ID
         // (com.sidekick.app.<team>). Its updates must keep that ID to install in place.
         let selfCustomID = useImportedCertificate && selfTargetID != nil && selfTargetID != ipa.bundleIdentifier ? selfTargetID : nil
+        // A new SideKick copy on a single-App-ID profile must use that App ID. Otherwise its
+        // bundle ID differs from the signed application-identifier and the Files picker
+        // can't hand it files. Other apps keep their own IDs. Needs device testing.
+        var newCopyID: String?
+        if selfCustomID == nil, ipa.queuedForInstalledAppID == nil, SideKickTransferService.isSideKick(ipa.bundleIdentifier),
+           let appID = certificate?.profile?.appIdentifier, !appID.contains("*"), appID != ipa.bundleIdentifier {
+            newCopyID = appID
+        }
+        let customID = selfCustomID ?? newCopyID
         if let targetID = selfTargetID, let key = ipa.githubUpdateKey,
            let source = ipa.githubSourceIdentity, let identity = ipa.executableIdentity,
            useImportedCertificate || ALTApplication(fileURL: Bundle.Info.activeBundleURL)?.provisioningProfile?.teamIdentifier == account?.teamIdentifier {
@@ -218,9 +227,9 @@ final class SideStoreOperationService {
         do {
             do {
                 installedID = try await runInstall(ipa, url: url, account: account, certificate: certificate, presenter: presenter,
-                    customBundleIdentifier: selfCustomID,
+                    customBundleIdentifier: customID,
                     recoveryHandler: recoveryHandler, progressHandler: progressHandler)
-            } catch where useImportedCertificate && selfCustomID == nil && ipa.queuedForInstalledAppID == nil
+            } catch where useImportedCertificate && customID == nil && ipa.queuedForInstalledAppID == nil
                 && importedTeam != nil && Self.isApplicationIdentifierConflict(error) {
                 // Another app (often the App Store version) already uses this bundle ID under a
                 // different team. Install alongside it with the certificate team's suffix.
