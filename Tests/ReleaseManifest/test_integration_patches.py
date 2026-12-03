@@ -129,10 +129,15 @@ class IntegrationPatchTests(unittest.TestCase):
                             resign.index("try InfoPlistParser(dictionary: infoDictionary).write(to: appBundle.infoPlistURL)"))
             contexts = (checkout / "SideStore/Core/Operations/OperationContexts.swift").read_text(encoding="utf-8")
             self.assertIn("var sideKickSignedSettings: [String: Bool] = [:]", contexts)
+            self.assertIn("var sideKickSignedNowPlaying: [String: Bool] = [:]", contexts)
+            # The Hide-from-Now-Playing library is attached on the staged bundle before signing.
+            self.assertLess(resign.index("SideKickTweakInjector.applyNowPlayingSetting("),
+                            resign.index("        return appBundleURL"))
             cache = (checkout / "SideStore/Core/Operations/PipelineOperations/CacheResignedMetadataOperation.swift").read_text(encoding="utf-8")
             # Recorded before the self-update skip, so SideKick's own setting is tracked too.
             self.assertLess(cache.index("SideKickAppSettings.recordSigned(self.context.sideKickSignedSettings)"),
                             cache.index("if resignedID.isAltStoreAppID"))
+            self.assertIn("SideKickAppSettings.recordSignedNowPlaying(self.context.sideKickSignedNowPlaying)", cache)
             if compiler := shutil.which("swiftc"):
                 from install_review_checks import verify_lookup
                 verify_lookup(checkout, compiler)

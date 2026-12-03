@@ -46,7 +46,8 @@ let package = Package(
             "Services/LiveContainerStore.swift",
             "Services/LiveContainerSharedStorage.swift",
             "Services/GitHubUpdateConfigurationStore.swift",
-            "Services/SideKickStorageCleanup.swift"
+            "Services/SideKickStorageCleanup.swift",
+            "Services/MachODylibInserter.swift"
         ]),
         .testTarget(name: "SideKickCoreTests", dependencies: ["SideKickCore"], path: "Tests/SideKickCoreTests")
     ],

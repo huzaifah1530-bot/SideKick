@@ -16,6 +16,14 @@ enum SideKickAppSettings {
         "sidekick.app-settings.signed-block-live-activities." + bundleIdentifier.lowercased()
     }
 
+    private static func hideNowPlayingKey(_ bundleIdentifier: String) -> String {
+        "sidekick.app-settings.hide-now-playing." + bundleIdentifier.lowercased()
+    }
+
+    private static func signedHideNowPlayingKey(_ bundleIdentifier: String) -> String {
+        "sidekick.app-settings.signed-hide-now-playing." + bundleIdentifier.lowercased()
+    }
+
     static func blocksLiveActivities(_ bundleIdentifier: String) -> Bool {
         UserDefaults.standard.bool(forKey: blockLiveActivitiesKey(bundleIdentifier))
     }
@@ -24,14 +32,32 @@ enum SideKickAppSettings {
         UserDefaults.standard.bool(forKey: signedBlockLiveActivitiesKey(bundleIdentifier))
     }
 
+    /// Hides the app from the Now Playing player (lock screen and Dynamic Island) by injecting a
+    /// library at signing time. Playback keeps working; its system media controls go away.
+    static func hidesNowPlaying(_ bundleIdentifier: String) -> Bool {
+        UserDefaults.standard.bool(forKey: hideNowPlayingKey(bundleIdentifier))
+    }
+
+    static func signedHidesNowPlaying(_ bundleIdentifier: String) -> Bool {
+        UserDefaults.standard.bool(forKey: signedHideNowPlayingKey(bundleIdentifier))
+    }
+
     /// The chosen settings differ from the installed copy until the app is signed again.
     static func needsResign(_ bundleIdentifier: String) -> Bool {
-        !bundleIdentifier.isEmpty && blocksLiveActivities(bundleIdentifier) != signedBlocksLiveActivities(bundleIdentifier)
+        guard !bundleIdentifier.isEmpty else { return false }
+        return blocksLiveActivities(bundleIdentifier) != signedBlocksLiveActivities(bundleIdentifier)
+            || hidesNowPlaying(bundleIdentifier) != signedHidesNowPlaying(bundleIdentifier)
     }
 
     static func setBlocksLiveActivities(_ blocked: Bool, for bundleIdentifier: String) {
         let key = blockLiveActivitiesKey(bundleIdentifier)
         if blocked { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
+    }
+
+    static func setHidesNowPlaying(_ hidden: Bool, for bundleIdentifier: String) {
+        let key = hideNowPlayingKey(bundleIdentifier)
+        if hidden { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
         NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 
@@ -68,6 +94,16 @@ enum SideKickAppSettings {
         for (bundleIdentifier, blocked) in settings {
             let key = signedBlockLiveActivitiesKey(bundleIdentifier)
             if blocked { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
+        }
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
+    }
+
+    /// Called after the signed app installed, with the value the tweak injector applied.
+    static func recordSignedNowPlaying(_ settings: [String: Bool]) {
+        guard !settings.isEmpty else { return }
+        for (bundleIdentifier, hidden) in settings {
+            let key = signedHideNowPlayingKey(bundleIdentifier)
+            if hidden { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
         }
         NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }

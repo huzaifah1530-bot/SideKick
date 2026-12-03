@@ -41,13 +41,21 @@ edit("AltStore/SceneDelegate.swift",
 edit("SideStore/Core/Operations/OperationContexts.swift",
      "    var customInfoPlistRemovedKeysByBundleID: [String: Set<String>] = [:]\n",
      "    var customInfoPlistRemovedKeysByBundleID: [String: Set<String>] = [:]\n"
-     "    var sideKickSignedSettings: [String: Bool] = [:]\n")
+     "    var sideKickSignedSettings: [String: Bool] = [:]\n"
+     "    var sideKickSignedNowPlaying: [String: Bool] = [:]\n")
 edit("SideStore/Core/Operations/PipelineOperations/ResignAppOperation.swift",
      "        try InfoPlistParser(dictionary: infoDictionary).write(to: appBundle.infoPlistURL)\n",
      "        self.context.sideKickSignedSettings[self.context.bundleIdentifier] = SideKickAppSettings.applySigningOverrides(\n"
      "            to: &infoDictionary, appBundleIdentifier: self.context.bundleIdentifier)\n"
      "        try InfoPlistParser(dictionary: infoDictionary).write(to: appBundle.infoPlistURL)\n")
+# Attach or strip the Hide-from-Now-Playing library on the staged bundle, before signing.
+edit("SideStore/Core/Operations/PipelineOperations/ResignAppOperation.swift",
+     "        return appBundleURL\n",
+     "        self.context.sideKickSignedNowPlaying[self.context.bundleIdentifier] = SideKickTweakInjector.applyNowPlayingSetting(\n"
+     "            appBundleURL: appBundleURL, appBundleIdentifier: self.context.bundleIdentifier)\n"
+     "        return appBundleURL\n")
 edit("SideStore/Core/Operations/PipelineOperations/CacheResignedMetadataOperation.swift",
      "        try await super.executePreconditionCheck(parentProgress: parentProgress)\n",
      "        try await super.executePreconditionCheck(parentProgress: parentProgress)\n"
-     "        SideKickAppSettings.recordSigned(self.context.sideKickSignedSettings)\n")
+     "        SideKickAppSettings.recordSigned(self.context.sideKickSignedSettings)\n"
+     "        SideKickAppSettings.recordSignedNowPlaying(self.context.sideKickSignedNowPlaying)\n")

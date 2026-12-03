@@ -202,7 +202,7 @@ struct AppManagementView: View {
         if needsResignForSettings {
             Section {
                 SwiftUI.Button(action: resign) {
-                    Label("Re-sign to apply your Live Activity setting", systemImage: "exclamationmark.triangle.fill")
+                    Label("Re-sign to apply your app settings", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
                 }
             }
@@ -246,6 +246,8 @@ struct AppManagementView: View {
                     LabeledContent("Expires", value: installedApp.expirationDate.formatted(date: .abbreviated, time: .shortened))
                     LabeledContent("Live Activities", value: SideKickAppSettings.signedBlocksLiveActivities(settingsBundleIdentifier)
                         ? "Blocked when signed" : "Allowed")
+                    LabeledContent("Now Playing", value: SideKickAppSettings.signedHidesNowPlaying(settingsBundleIdentifier)
+                        ? "Hidden when signed" : "Shown")
                 }
                 if let pendingUpdateIPA {
                     LabeledContent("Downloaded Update", value: AppVersionText.format(pendingUpdateIPA.version, build: pendingUpdateIPA.buildVersion))
@@ -1623,6 +1625,7 @@ private struct AppSettingsSection: View {
     let canResign: Bool
     let resign: () -> Void
     @State private var blocksLiveActivities: Bool
+    @State private var hidesNowPlaying: Bool
     @State private var isPromptingResign = false
 
     init(bundleIdentifier: String, appName: String, canResign: Bool, resign: @escaping () -> Void) {
@@ -1631,22 +1634,26 @@ private struct AppSettingsSection: View {
         self.canResign = canResign
         self.resign = resign
         _blocksLiveActivities = State(initialValue: SideKickAppSettings.blocksLiveActivities(bundleIdentifier))
+        _hidesNowPlaying = State(initialValue: SideKickAppSettings.hidesNowPlaying(bundleIdentifier))
     }
 
     var body: some View {
         Section {
             Toggle(isOn: $blocksLiveActivities) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Block Live Activities")
-                    Text("Includes the Dynamic Island")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
+                settingLabel("Block Live Activities", "Stops the app’s own Live Activities. Not the music player.")
             }
             .disabled(bundleIdentifier.isEmpty)
             .onChange(of: blocksLiveActivities) { _, blocked in
                 SideKickAppSettings.setBlocksLiveActivities(blocked, for: bundleIdentifier)
-                isPromptingResign = canResign && SideKickAppSettings.needsResign(bundleIdentifier)
+                promptIfNeeded()
+            }
+            Toggle(isOn: $hidesNowPlaying) {
+                settingLabel("Hide from Now Playing", "Removes its lock screen and Dynamic Island player. Playback still works; so do in-app controls.")
+            }
+            .disabled(bundleIdentifier.isEmpty)
+            .onChange(of: hidesNowPlaying) { _, hidden in
+                SideKickAppSettings.setHidesNowPlaying(hidden, for: bundleIdentifier)
+                promptIfNeeded()
             }
         } header: {
             Text("Settings")
@@ -1658,6 +1665,17 @@ private struct AppSettingsSection: View {
             SwiftUI.Button("Later", role: .cancel) { }
         } message: {
             Text("The change applies after a re-sign.")
+        }
+    }
+
+    private func promptIfNeeded() {
+        isPromptingResign = canResign && SideKickAppSettings.needsResign(bundleIdentifier)
+    }
+
+    private func settingLabel(_ title: String, _ detail: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+            Text(detail).font(.footnote).foregroundStyle(.secondary)
         }
     }
 }

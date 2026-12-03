@@ -105,6 +105,19 @@ jobs:
           swiftc -parse-as-library Vendor/SideStore/AltStore/Core/DataSources/PrefetchTaskRegistry.swift Tests/PrefetchRegistry/PrefetchTaskRegistryRegression.swift -o "$RUNNER_TEMP/sidekick-prefetch-regression"
           "$RUNNER_TEMP/sidekick-prefetch-regression"
 
+      - name: Build injected tweak libraries
+        run: |
+          set -euo pipefail
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          mkdir -p "$RUNNER_TEMP/SideKickTweaks"
+          clang -arch arm64 -dynamiclib -fobjc-arc -miphoneos-version-min=15.0 \
+            -isysroot "$SDK" -framework Foundation \
+            -install_name "@executable_path/Frameworks/SuppressNowPlaying.dylib" \
+            -o "$RUNNER_TEMP/SideKickTweaks/SuppressNowPlaying.dylib" \
+            Tweaks/SuppressNowPlaying/SuppressNowPlaying.m
+          # Confirm it is an arm64 iOS dylib before bundling it.
+          file "$RUNNER_TEMP/SideKickTweaks/SuppressNowPlaying.dylib" | grep -q "dynamically linked shared library arm64"
+
       - name: Cache Swift package checkouts
         uses: actions/cache@v4
         with:
@@ -166,6 +179,10 @@ jobs:
             /usr/libexec/PlistBuddy -c "Print :CFBundleIcons:CFBundleAlternateIcons:$icon" "$APP_PATH/Info.plist" > /dev/null
           done
 
+# Bundle the injected tweak libraries SideKick copies into apps on device.
+          mkdir -p "$APP_PATH/SideKickTweaks"
+          cp "$RUNNER_TEMP/SideKickTweaks/SuppressNowPlaying.dylib" "$APP_PATH/SideKickTweaks/SuppressNowPlaying.dylib"
+
           # SideKick ships without app extensions; remove the unsupported widget.
           if [ -d "$APP_PATH/PlugIns/AltWidgetExtension.appex" ]; then
             rm -rf "$APP_PATH/PlugIns/AltWidgetExtension.appex"
@@ -184,6 +201,8 @@ jobs:
               codesign --force --sign - "$framework"
             done < <(find "$APP_PATH/Frameworks" -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -print0)
           fi
+          # Every nested Mach-O must be signed for the app's own signature to be valid.
+          codesign --force --sign - "$APP_PATH/SideKickTweaks/SuppressNowPlaying.dylib"
           # Works with free Apple IDs; the local connection uses the LocalDevVPN app.
           python3 scripts/host-entitlements.py prepare SideKick/Host.entitlements "$RUNNER_TEMP/sidekick-host.entitlements"
           codesign --force --sign - --entitlements "$RUNNER_TEMP/sidekick-host.entitlements" "$APP_PATH"
