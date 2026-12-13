@@ -1,3 +1,4 @@
+import CoreData
 import Foundation
 
 /// Attaches (or removes) SideKick's injected libraries to an app being signed:
@@ -87,6 +88,60 @@ enum SideKickTweakInjector {
         guard let data = try? Data(contentsOf: executableURL),
               case .removed(let patched) = (try? MachODylibInserter.remove(dylibPath: loadPath, from: data)) ?? .notPresent else { return }
         try? patched.write(to: executableURL)
+    }
+
+    /// What an installed app bundle actually carries, so a silent fallback during signing
+    /// (no load-command room, or a missing library) is visible instead of looking like a
+    /// working library that does nothing.
+    enum Attachment: String {
+        case attached = "Attached"
+        case missing = "Not attached"
+        case fileOnly = "Copied but not linked"
+        case commandOnly = "Linked but file missing"
+        case unknown = "Unknown"
+    }
+
+    static func attachment(of dylibName: String, inAppAt appBundleURL: URL,
+                           fileManager: FileManager = .default) -> Attachment {
+        guard let executableURL = mainExecutableURL(in: appBundleURL, fileManager: fileManager),
+              let data = try? Data(contentsOf: executableURL) else { return .unknown }
+        let hasFile = fileManager.fileExists(atPath: appBundleURL
+            .appendingPathComponent("Frameworks", isDirectory: true)
+            .appendingPathComponent(dylibName).path)
+        let hasCommand = MachODylibInserter.contains(dylibPath: "@executable_path/Frameworks/\(dylibName)", in: data)
+        switch (hasFile, hasCommand) {
+        case (true, true): return .attached
+        case (false, false): return .missing
+        case (true, false): return .fileOnly
+        case (false, true): return .commandOnly
+        }
+    }
+
+    /// One line per app with reopen enabled, describing what its installed copy carries.
+    @MainActor
+    static func reporterAttachmentSummaries() async -> [String] {
+        let enabled = Set(SideKickAppSettings.reopenEnabledBundleIdentifiers())
+        guard !enabled.isEmpty else { return ["No app has reopen enabled"] }
+        let context = DatabaseManager.shared.viewContext
+        let apps: [(name: String, fileURL: URL)] = await context.perform {
+            ((try? context.fetch(InstalledApp.fetchRequest())) ?? [])
+                .filter { enabled.contains($0.bundleIdentifier.lowercased()) }
+                .map { (name: $0.name, fileURL: $0.fileURL) }
+        }
+        guard !apps.isEmpty else { return ["Reopen is on, but no matching installed app was found"] }
+        return apps.map { "\($0.name): \(attachment(of: reportDylib, inAppAt: $0.fileURL).rawValue)" }
+    }
+
+    /// The reporter's state in the copy of `identifier` that SideKick has on disk.
+    @MainActor
+    static func reporterAttachment(forResignedBundleIdentifier identifier: String) async -> Attachment {
+        let context = DatabaseManager.shared.viewContext
+        let fileURL: URL? = await context.perform {
+            (try? context.fetch(InstalledApp.fetchRequest()))?
+                .first { $0.resignedBundleIdentifier == identifier }?.fileURL
+        }
+        guard let fileURL else { return .unknown }
+        return attachment(of: reportDylib, inAppAt: fileURL)
     }
 
     private static func mainExecutableURL(in appBundleURL: URL, fileManager: FileManager) -> URL? {

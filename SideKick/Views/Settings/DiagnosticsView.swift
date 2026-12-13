@@ -68,7 +68,7 @@ private struct IncomingLinksView: View {
     var body: some View {
         List {
             Section {
-                SwiftUI.Button("Check Now Playing Handoff") { runHandoffCheck() }
+                SwiftUI.Button("Check Now Playing Handoff") { Task { await runHandoffCheck() } }
                 ForEach(handoffLines, id: \.self) { line in
                     Text(line).font(.footnote).textSelection(.enabled)
                 }
@@ -109,10 +109,11 @@ private struct IncomingLinksView: View {
     private func reload() { entries = SideKickLinkLog.all().reversed() }
 
     /// Shows which keychain groups this copy of SideKick may use, and whether a note is waiting.
-    private func runHandoffCheck() {
+    private func runHandoffCheck() async {
         var lines: [String] = []
         lines.append("SideKick signed as: " + (NowPlayingHandoffStore.ownApplicationIdentifier ?? "unknown"))
         lines.append("Group from signing: " + (NowPlayingHandoffStore.recordedGroup ?? "none recorded"))
+        lines.append(contentsOf: await SideKickTweakInjector.reporterAttachmentSummaries())
         for group in NowPlayingHandoffStore.candidateGroups {
             let status = NowPlayingHandoffStore.probe(group: group)
             lines.append("Can use \(NowPlayingHandoffStore.describe(group)): \(NowPlayingHandoffStore.describe(status))")

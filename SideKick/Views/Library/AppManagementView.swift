@@ -263,6 +263,7 @@ struct AppManagementView: View {
             }
 
             AppSettingsSection(bundleIdentifier: settingsBundleIdentifier, appName: appName,
+                               resignedBundleIdentifier: canActOnInstalledApp ? installedApp?.resignedBundleIdentifier : nil,
                                canResign: canActOnInstalledApp) { isShowingDetailsResign = true }
         }
         .listStyle(.insetGrouped)
@@ -1622,6 +1623,8 @@ enum AppVersionText {
 private struct AppSettingsSection: View {
     let bundleIdentifier: String
     let appName: String
+    /// Set for an installed app, so SideKick can check what its copy on disk actually carries.
+    let resignedBundleIdentifier: String?
     let canResign: Bool
     let resign: () -> Void
     @State private var blocksLiveActivities: Bool
@@ -1629,10 +1632,14 @@ private struct AppSettingsSection: View {
     @State private var redirectsNowPlaying: Bool
     @State private var autoReopen: SideKickAppSettings.AutoReopen
     @State private var isPromptingResign = false
+    @State private var isShowingReopenLimit = false
+    @State private var reporterAttachment: SideKickTweakInjector.Attachment?
 
-    init(bundleIdentifier: String, appName: String, canResign: Bool, resign: @escaping () -> Void) {
+    init(bundleIdentifier: String, appName: String, resignedBundleIdentifier: String?,
+         canResign: Bool, resign: @escaping () -> Void) {
         self.bundleIdentifier = bundleIdentifier
         self.appName = appName
+        self.resignedBundleIdentifier = resignedBundleIdentifier
         self.canResign = canResign
         self.resign = resign
         _blocksLiveActivities = State(initialValue: SideKickAppSettings.blocksLiveActivities(bundleIdentifier))
@@ -1670,10 +1677,20 @@ private struct AppSettingsSection: View {
             }
             .disabled(bundleIdentifier.isEmpty || hidesNowPlaying)
             .onChange(of: redirectsNowPlaying) { _, redirects in
+                // Experimental: one app at a time unless the user lifts the limit in Settings.
+                if redirects, !SideKickAppSettings.allowsMultipleReopenApps,
+                   !SideKickAppSettings.otherReopenEnabledBundleIdentifiers(excluding: bundleIdentifier).isEmpty {
+                    redirectsNowPlaying = false
+                    isShowingReopenLimit = true
+                    return
+                }
                 SideKickAppSettings.setRedirectsNowPlaying(redirects, for: bundleIdentifier)
                 promptIfNeeded()
             }
             if redirectsNowPlaying {
+                if resignedBundleIdentifier != nil {
+                    LabeledContent("Reporter Library", value: reporterAttachment?.rawValue ?? "Checking…")
+                }
                 // Read when SideKick opens, so this applies right away without a re-sign.
                 Picker("Reopen Automatically", selection: $autoReopen) {
                     Text("Off").tag(SideKickAppSettings.AutoReopen.off)
@@ -1696,6 +1713,19 @@ private struct AppSettingsSection: View {
             SwiftUI.Button("Later", role: .cancel) { }
         } message: {
             Text("The change applies after a re-sign.")
+        }
+        .alert("Only One App at a Time", isPresented: $isShowingReopenLimit) {
+            SwiftUI.Button("Switch to This App") {
+                SideKickAppSettings.makeOnlyReopenApp(bundleIdentifier)
+                redirectsNowPlaying = true
+            }
+            SwiftUI.Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("Another app already reopens from SideKick. To use more than one, turn on “Reopen More Than One App” in Settings → Advanced.")
+        }
+        .task(id: redirectsNowPlaying) {
+            guard redirectsNowPlaying, let resignedBundleIdentifier else { return }
+            reporterAttachment = await SideKickTweakInjector.reporterAttachment(forResignedBundleIdentifier: resignedBundleIdentifier)
         }
     }
 

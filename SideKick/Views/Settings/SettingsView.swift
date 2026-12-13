@@ -114,6 +114,8 @@ private struct PermissionsSettingsView: View {
 }
 
 private struct AdvancedSettingsView: View {
+    @AppStorage(SideKickAppSettings.allowsMultipleReopenAppsKey) private var allowsMultipleReopenApps = false
+
     var body: some View {
         List {
             Section("Signing Services") {
@@ -135,6 +137,16 @@ private struct AdvancedSettingsView: View {
                 NavigationLink { GitHubAccountSettingsView() } label: {
                     Label("GitHub", systemImage: "person.crop.circle.badge.checkmark")
                 }
+            }
+
+            Section {
+                Toggle(isOn: $allowsMultipleReopenApps) {
+                    Label("Reopen More Than One App", systemImage: "music.note.list")
+                }
+            } header: {
+                Text("Experimental")
+            } footer: {
+                Text("“Reopen This App from SideKick” is limited to one app. Allowing several means SideKick reopens whichever reported playing most recently, which is less predictable.")
             }
 
             Section("Transfer") {

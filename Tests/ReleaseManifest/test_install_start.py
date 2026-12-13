@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 class InstallStartTests(unittest.TestCase):
     def test_confirmation_is_visible_and_does_not_depend_on_alert_presentation(self):
-        source = (ROOT / 'SideKick/Views/Library/AppManagementView.swift').read_text()
+        source = (ROOT / 'SideKick/Views/Library/AppManagementView.swift').read_text(encoding='utf-8')
         console = source[source.index('struct InstallConsoleView:'):]
         self.assertIn('if startState == .awaitingConfirmation', console)
         self.assertIn('ActionLabel(isUpdate ? "Update" : "Install")', console)
@@ -18,7 +18,7 @@ class InstallStartTests(unittest.TestCase):
         self.assertIn('guard startState.begin() else { return }', console)
 
     def test_confirmation_and_duplicate_start_gate(self):
-        source = (ROOT / 'SideKick/Views/Library/AppManagementView.swift').read_text()
+        source = (ROOT / 'SideKick/Views/Library/AppManagementView.swift').read_text(encoding='utf-8')
         self.assertIn('enum InstallStartState', source)
         if not shutil.which('swiftc'):
             return

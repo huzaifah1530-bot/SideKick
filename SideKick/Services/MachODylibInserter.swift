@@ -61,6 +61,13 @@ enum MachODylibInserter {
         return changed ? .inserted(data) : .alreadyPresent
     }
 
+    /// Whether any slice already loads `dylibPath`. `Data` is a value type, so the probe below
+    /// inspects a copy and leaves `machO` untouched.
+    static func contains(dylibPath: String, in machO: Data) -> Bool {
+        if case .removed = (try? remove(dylibPath: dylibPath, from: machO)) ?? .notPresent { return true }
+        return false
+    }
+
     /// Removes any `LC_LOAD_DYLIB`/weak/reexport command loading `dylibPath`. Compacts the load
     /// commands in place and zeroes the freed tail, so the file size never changes.
     static func remove(dylibPath: String, from machO: Data) throws -> RemoveOutcome {

@@ -24,8 +24,40 @@ enum SideKickAppSettings {
         "sidekick.app-settings.signed-hide-now-playing." + bundleIdentifier.lowercased()
     }
 
+    private static let redirectNowPlayingPrefix = "sidekick.app-settings.redirect-now-playing."
+
     private static func redirectNowPlayingKey(_ bundleIdentifier: String) -> String {
-        "sidekick.app-settings.redirect-now-playing." + bundleIdentifier.lowercased()
+        redirectNowPlayingPrefix + bundleIdentifier.lowercased()
+    }
+
+    /// Reopen is experimental, so only one app may use it unless the user lifts the limit in
+    /// Settings → Advanced.
+    static let allowsMultipleReopenAppsKey = "sidekick.now-playing.allow-multiple-apps"
+
+    static var allowsMultipleReopenApps: Bool {
+        UserDefaults.standard.bool(forKey: allowsMultipleReopenAppsKey)
+    }
+
+    /// Apps that currently report Now Playing, lowercased.
+    static func reopenEnabledBundleIdentifiers() -> [String] {
+        let defaults = UserDefaults.standard
+        return defaults.dictionaryRepresentation().keys
+            .filter { $0.hasPrefix(redirectNowPlayingPrefix) && defaults.bool(forKey: $0) }
+            .map { String($0.dropFirst(redirectNowPlayingPrefix.count)) }
+            .sorted()
+    }
+
+    /// Other apps already using reopen, which the one-app limit would conflict with.
+    static func otherReopenEnabledBundleIdentifiers(excluding bundleIdentifier: String) -> [String] {
+        reopenEnabledBundleIdentifiers().filter { $0 != bundleIdentifier.lowercased() }
+    }
+
+    /// Turns reopen off everywhere except `bundleIdentifier`, for "Switch to This App".
+    static func makeOnlyReopenApp(_ bundleIdentifier: String) {
+        for other in otherReopenEnabledBundleIdentifiers(excluding: bundleIdentifier) {
+            UserDefaults.standard.removeObject(forKey: redirectNowPlayingPrefix + other)
+        }
+        NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 
     private static func signedRedirectNowPlayingKey(_ bundleIdentifier: String) -> String {

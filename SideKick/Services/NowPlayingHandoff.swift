@@ -43,9 +43,13 @@ struct NowPlayingHandoff: Equatable {
     /// The deep link that opens the reporting app.
     var openURL: URL? { URL(string: scheme + "://") }
 
-    /// Whether the note is recent enough to act on. A stale note is ignored so SideKick doesn't
-    /// offer to open an app that stopped playing long ago.
-    func isFresh(now: Date = .now, within seconds: TimeInterval = 900) -> Bool {
+    /// iOS tells SideKick nothing about a Now Playing tap, so a fresh note is what stands in for
+    /// "this app is playing right now". The reporter rewrites the note every 10 seconds while
+    /// playing and deletes it when playback stops, so the window only needs to cover one refresh
+    /// plus a margin. A longer window would offer to reopen an app that has already stopped.
+    static let freshnessWindow: TimeInterval = 25
+
+    func isFresh(now: Date = .now, within seconds: TimeInterval = NowPlayingHandoff.freshnessWindow) -> Bool {
         let age = now.timeIntervalSince(timestamp)
         return age >= 0 && age <= seconds
     }

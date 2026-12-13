@@ -25,6 +25,15 @@ final class NowPlayingHandoffTests: XCTestCase {
         XCTAssertNil(NowPlayingHandoff(data: Data("not json".utf8)))
     }
 
+    func testDefaultWindowCoversOneRefreshButNotAStoppedApp() {
+        let now = Date(timeIntervalSince1970: 1_000_000)
+        // The reporter refreshes every 10s, so a note one interval old must still count.
+        let refreshed = NowPlayingHandoff(bundleID: "a.b", scheme: "a", timestamp: now.addingTimeInterval(-12))
+        let stopped = NowPlayingHandoff(bundleID: "a.b", scheme: "a", timestamp: now.addingTimeInterval(-120))
+        XCTAssertTrue(refreshed.isFresh(now: now))
+        XCTAssertFalse(stopped.isFresh(now: now))
+    }
+
     func testFreshnessWindow() {
         let now = Date(timeIntervalSince1970: 1_000_000)
         let recent = NowPlayingHandoff(bundleID: "a.b", scheme: "a", timestamp: now.addingTimeInterval(-60))
