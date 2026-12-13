@@ -20,11 +20,26 @@ enum SideKickTweakInjector {
               dylibName: suppressDylib, appBundleURL: appBundleURL, sourceURL: sourceURL, fileManager: fileManager)
     }
 
+    /// Key under which the shared keychain access group is stored, for the reader to use.
+    static let keychainGroupDefaultsKey = "sidekick.now-playing.keychain-group"
+    static let reporterConfigName = "SideKickNowPlaying.plist"
+
     @discardableResult
     static func applyNowPlayingReporter(appBundleURL: URL, appBundleIdentifier: String,
+                                        keychainGroup: String? = nil,
                                         sourceURL: URL? = nil, fileManager: FileManager = .default) -> Bool {
-        apply(enabled: SideKickAppSettings.redirectsNowPlaying(appBundleIdentifier),
-              dylibName: reportDylib, appBundleURL: appBundleURL, sourceURL: sourceURL, fileManager: fileManager)
+        let enabled = SideKickAppSettings.redirectsNowPlaying(appBundleIdentifier)
+        let configURL = appBundleURL.appendingPathComponent(reporterConfigName)
+        try? fileManager.removeItem(at: configURL)
+        // The app and SideKick must agree on one keychain group; the profile's application-identifier
+        // is the only group both reach. Write it for the reporter and keep it for the reader.
+        if enabled, let group = keychainGroup, !group.isEmpty {
+            if let data = try? PropertyListSerialization.data(fromPropertyList: ["keychainGroup": group], format: .xml, options: 0) {
+                try? data.write(to: configURL)
+            }
+            UserDefaults.standard.set(group, forKey: keychainGroupDefaultsKey)
+        }
+        return apply(enabled: enabled, dylibName: reportDylib, appBundleURL: appBundleURL, sourceURL: sourceURL, fileManager: fileManager)
     }
 
     /// Packaged into SideKick.app by CI (see the Package IPA step).

@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "SideKick/Views/Root/ContentView.swift": {
-    "mtime": 1796340469.607996,
-    "seen": 1796340543.9809027,
-    "ast_hash": "fbc9ca02186b05b4325903a2c8fad687",
+    "mtime": 1797184167.4845357,
+    "seen": 1797184247.0341213,
+    "ast_hash": "4bf319f924f1d5923533a9d20c77824e",
     "semantic_hash": ""
   },
   "SideKick/Views/Root/RequiredSetupView.swift": {
@@ -4302,9 +4302,9 @@
     "semantic_hash": ""
   },
   "scripts/integrate-app-settings.py": {
-    "mtime": 1796340341.1068778,
-    "seen": 1796340543.981877,
-    "ast_hash": "15d45c55414d7cf7e562c456c363a65e",
+    "mtime": 1797184178.3214254,
+    "seen": 1797184247.0365732,
+    "ast_hash": "ec899b5a7dcae8bfe586484a5e43f44a",
     "semantic_hash": ""
   },
   "SideKick/Views/Library/BundleIdentifierViews.swift": {
@@ -4320,9 +4320,9 @@
     "semantic_hash": ""
   },
   "SideKick/Services/SideKickTweakInjector.swift": {
-    "mtime": 1796340323.2453334,
-    "seen": 1796340543.9808538,
-    "ast_hash": "73791629ffca7b01c8d54d01201311c8",
+    "mtime": 1797184137.2240682,
+    "seen": 1797184247.0339773,
+    "ast_hash": "1b67f755401e73d571fc85eff19b4561",
     "semantic_hash": ""
   },
   "Tests/SideKickCoreTests/MachODylibInserterTests.swift": {
@@ -4344,9 +4344,9 @@
     "semantic_hash": ""
   },
   "SideKick/Services/NowPlayingHandoffStore.swift": {
-    "mtime": 1796340246.8934593,
-    "seen": 1796340543.980831,
-    "ast_hash": "ff0459b9e5554ca1db6d2e8be98dbda2",
+    "mtime": 1797184144.818841,
+    "seen": 1797184247.0339332,
+    "ast_hash": "df05636ec193688cd07266f07875a773",
     "semantic_hash": ""
   },
   "Tests/SideKickCoreTests/NowPlayingHandoffTests.swift": {
@@ -4356,9 +4356,297 @@
     "semantic_hash": ""
   },
   "Tweaks/ReportNowPlaying/ReportNowPlaying.m": {
-    "mtime": 1796340272.451537,
-    "seen": 1796340543.9810107,
-    "ast_hash": "dcffc316530f2f11043fa58ec9f7f752",
+    "mtime": 1797184126.7607355,
+    "seen": 1797184247.034656,
+    "ast_hash": "ff4bdafc869887d0f50f6aed93003018",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/Cargo.toml": {
+    "mtime": 1797084624.6752555,
+    "seen": 1797090896.2494273,
+    "ast_hash": "771210b6b43c02f2af99e860e8a87276",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/client/Cargo.toml": {
+    "mtime": 1797084629.8106651,
+    "seen": 1797090896.24943,
+    "ast_hash": "e4ac561c9695f26374fbc6f6b06f8dbc",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/client/src/device.rs": {
+    "mtime": 1797095266.9325,
+    "seen": 1797096301.4150808,
+    "ast_hash": "d901690c17e7c2dc9ac5b4c844ea2f00",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/client/src/identity.rs": {
+    "mtime": 1797085636.018947,
+    "seen": 1797090896.2494335,
+    "ast_hash": "bf1338b4aed73bada5e19da284a78c4d",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/client/src/main.rs": {
+    "mtime": 1797095272.6578174,
+    "seen": 1797096301.4150863,
+    "ast_hash": "4f9b0030e1da8b57908736ed11a08776",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/client/src/net.rs": {
+    "mtime": 1797092147.172541,
+    "seen": 1797096301.4150884,
+    "ast_hash": "31a4bfc5863af562823b0041151a1fd6",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/client/src/state.rs": {
+    "mtime": 1797093244.4243371,
+    "seen": 1797096301.4150898,
+    "ast_hash": "588a1df4e0733701827853c49b7b2f5d",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/client/src/updater.rs": {
+    "mtime": 1797085787.188536,
+    "seen": 1797090896.2494404,
+    "ast_hash": "1e51c93a39042516494e234e859ea829",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/Cargo.toml": {
+    "mtime": 1797084632.6461885,
+    "seen": 1797090896.2494419,
+    "ast_hash": "89cc0047ad4089ffbd6e6bb6de358d75",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/actions.rs": {
+    "mtime": 1797094757.1032314,
+    "seen": 1797096301.4150968,
+    "ast_hash": "eb8b9a6ed4e1b71e0ab46a9e672d82fe",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/bin/SideKickRemote.rs": {
+    "mtime": 1797086223.7025902,
+    "seen": 1797090896.2494447,
+    "ast_hash": "e942fe172944970cec75805cc9f5d730",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/certs.rs": {
+    "mtime": 1797085918.6903918,
+    "seen": 1797090896.2494462,
+    "ast_hash": "8046bbd54a9c52b6aa7daac46f2d0058",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/cli.rs": {
+    "mtime": 1797086257.2092507,
+    "seen": 1797090896.2494483,
+    "ast_hash": "f8ec1f09dacfb59d472eabfe9329a4cd",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/console.rs": {
+    "mtime": 1797086272.9450715,
+    "seen": 1797090896.2494495,
+    "ast_hash": "428ca9577ac7832db6ca91730fef7c5d",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/gui.rs": {
+    "mtime": 1797094752.5977983,
+    "seen": 1797096301.4151068,
+    "ast_hash": "0173ac16217ac636fd401f5a62cae24b",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/hub.rs": {
+    "mtime": 1797086428.3462176,
+    "seen": 1797090896.2494519,
+    "ast_hash": "67fcb53d93378d5d996633d3d2d94d51",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/ipa.rs": {
+    "mtime": 1797085929.4848652,
+    "seen": 1797090896.249453,
+    "ast_hash": "3acbde1c493607ea6986bb97d47976ff",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/lib.rs": {
+    "mtime": 1797086220.087828,
+    "seen": 1797090896.249454,
+    "ast_hash": "d6a3aa5aa4ce801605bdc93aa261826e",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/main.rs": {
+    "mtime": 1797086222.054775,
+    "seen": 1797090896.2494555,
+    "ast_hash": "4aad2b9e4a919891778bcfa9019a7a36",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/paths.rs": {
+    "mtime": 1797086636.8501916,
+    "seen": 1797090896.2494566,
+    "ast_hash": "c8a3adb14963e6dd9fc9015a5df0b113",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/server.rs": {
+    "mtime": 1797092145.234125,
+    "seen": 1797096301.4151165,
+    "ast_hash": "46e5bf6c63e2f34ceaa7119d6cbfdfe4",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/settings.rs": {
+    "mtime": 1797092148.6690032,
+    "seen": 1797096301.4151182,
+    "ast_hash": "cfd2a6f46d534f6a2fe533f06dc20087",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/signer.rs": {
+    "mtime": 1797087478.0797276,
+    "seen": 1797090896.2494605,
+    "ast_hash": "129d2079261634cc791f58bd11518aa6",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/store.rs": {
+    "mtime": 1797086638.3295064,
+    "seen": 1797090896.2494617,
+    "ast_hash": "0a62dc7dfd474265482cf46490061995",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/src/updates.rs": {
+    "mtime": 1797086168.7597334,
+    "seen": 1797090896.249463,
+    "ast_hash": "01f60cc5ddb7178ad2183b00a6f5a97f",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/operator/tests/session_e2e.rs": {
+    "mtime": 1797086662.973463,
+    "seen": 1797090896.2494643,
+    "ast_hash": "e16f6ea576926016c3d6777706ce7de3",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/scripts/build-helper.ps1": {
+    "mtime": 1797092170.9755106,
+    "seen": 1797096301.4151268,
+    "ast_hash": "ba75daa5695f6f4db7052b9a135095c8",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/scripts/cargo.ps1": {
+    "mtime": 1797085014.1430821,
+    "seen": 1797090896.249467,
+    "ast_hash": "6f3953c3a2a4af77fcad77fd5136b9e2",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/shared/Cargo.toml": {
+    "mtime": 1797084626.1255217,
+    "seen": 1797090896.249468,
+    "ast_hash": "db1d0d2102a608e59f3e3450f895480e",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/shared/src/lib.rs": {
+    "mtime": 1797084702.7348716,
+    "seen": 1797090896.2494698,
+    "ast_hash": "fb41901a48c6ef5249d9ff9a92eea10a",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/shared/src/protocol.rs": {
+    "mtime": 1797095247.8551812,
+    "seen": 1797096301.4151335,
+    "ast_hash": "cd6cab4cea90a2726762eb34b0e050e6",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/shared/src/update.rs": {
+    "mtime": 1797084731.2606983,
+    "seen": 1797090896.249472,
+    "ast_hash": "ed242852ec3030044634309289a8325c",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/shared/src/version.rs": {
+    "mtime": 1797084736.8038,
+    "seen": 1797090896.249473,
+    "ast_hash": "c363d230f611ff54dcd46e1ccfe92ea1",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/README.md": {
+    "mtime": 1797094424.4668226,
+    "seen": 1797096301.4162178,
+    "ast_hash": "4160b31f637c6549c299c18a68951d45",
+    "semantic_hash": ""
+  },
+  "SideKickRemote/client/src/apple_service.rs": {
+    "mtime": 1797095265.4273963,
+    "seen": 1797096301.415078,
+    "ast_hash": "20dfa0593d7a0931afd91704d818623f",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/__init__.py": {
+    "mtime": 1797106171.5009546,
+    "seen": 1797106249.320602,
+    "ast_hash": "02eef742ff9d273ad702961e3382a45b",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/__main__.py": {
+    "mtime": 1797106171.193779,
+    "seen": 1797106249.3206067,
+    "ast_hash": "44cc78ba0b3d0f4b58221c7e1a0f6fa0",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/bot.py": {
+    "mtime": 1797106170.4632337,
+    "seen": 1797106249.320609,
+    "ast_hash": "865f4b2d84786ad6f67eff4bfe77e841",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/commands.py": {
+    "mtime": 1797106162.0263636,
+    "seen": 1797106249.3206105,
+    "ast_hash": "0707c6cafd8ebe45fc05df814737a873",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/config.py": {
+    "mtime": 1797106035.9479673,
+    "seen": 1797106249.3206122,
+    "ast_hash": "7be510c00b784944576397cebe2656ea",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/db.py": {
+    "mtime": 1797106065.0382695,
+    "seen": 1797106249.3206134,
+    "ast_hash": "eea934517d8718ce1060dc44b02107ed",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/reviews.py": {
+    "mtime": 1797106118.8646238,
+    "seen": 1797106249.3206146,
+    "ast_hash": "d1bae0ffa0173bb7399090ed416127c9",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/texts.py": {
+    "mtime": 1797106078.519357,
+    "seen": 1797106249.3206162,
+    "ast_hash": "698e2f69322f4fa8fe4b0431e27f8514",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/tickets.py": {
+    "mtime": 1797106104.8277006,
+    "seen": 1797106249.3206174,
+    "ast_hash": "293da8462eb1c5e9b03e2e2f4e412ce7",
+    "semantic_hash": ""
+  },
+  "AppVault/appvault/util.py": {
+    "mtime": 1797106072.73052,
+    "seen": 1797106249.3206184,
+    "ast_hash": "fac26cc454e29d91263e7eb040f363ff",
+    "semantic_hash": ""
+  },
+  "AppVault/run.ps1": {
+    "mtime": 1797106183.037441,
+    "seen": 1797106249.3206198,
+    "ast_hash": "f66079a64e591443337f070c6bb47ad7",
+    "semantic_hash": ""
+  },
+  "AppVault/README.md": {
+    "mtime": 1797106221.5082214,
+    "seen": 1797106249.3216777,
+    "ast_hash": "d4263fdd63aa27da7dcfe196e41c53e9",
+    "semantic_hash": ""
+  },
+  "AppVault/requirements.txt": {
+    "mtime": 1797106176.6775098,
+    "seen": 1797106249.321679,
+    "ast_hash": "8f5b69f7aa9294c5657fcf4327691b21",
     "semantic_hash": ""
   }
 }

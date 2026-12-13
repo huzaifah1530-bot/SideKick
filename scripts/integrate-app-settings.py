@@ -54,8 +54,10 @@ edit("SideStore/Core/Operations/PipelineOperations/ResignAppOperation.swift",
      "        return appBundleURL\n",
      "        self.context.sideKickSignedNowPlaying[self.context.bundleIdentifier] = SideKickTweakInjector.applyNowPlayingSetting(\n"
      "            appBundleURL: appBundleURL, appBundleIdentifier: self.context.bundleIdentifier)\n"
+     "        let sideKickSigningGroup = ((self.context.useMainProfile ? profiles.values.first : profiles[self.context.targetBundleIdentifier]) ?? profiles.values.first)?\n"
+     "            .entitlements[.applicationIdentifier] as? String\n"
      "        self.context.sideKickSignedRedirectNowPlaying[self.context.bundleIdentifier] = SideKickTweakInjector.applyNowPlayingReporter(\n"
-     "            appBundleURL: appBundleURL, appBundleIdentifier: self.context.bundleIdentifier)\n"
+     "            appBundleURL: appBundleURL, appBundleIdentifier: self.context.bundleIdentifier, keychainGroup: sideKickSigningGroup)\n"
      "        return appBundleURL\n")
 edit("SideStore/Core/Operations/PipelineOperations/CacheResignedMetadataOperation.swift",
      "        try await super.executePreconditionCheck(parentProgress: parentProgress)\n",

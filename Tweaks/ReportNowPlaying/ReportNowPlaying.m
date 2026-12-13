@@ -18,6 +18,18 @@
 static IMP gOriginalSetNowPlayingInfo = NULL;
 static NSTimeInterval gLastWrite = 0;
 
+// The shared keychain access group SideKick wrote into the bundle at signing time. All apps
+// signed with the same single-App-ID profile share this group (their application-identifier),
+// which is the only group SideKick and the app both reach.
+static NSString *SKKeychainAccessGroup(void)
+{
+    NSURL *url = [[NSBundle mainBundle] URLForResource:@"SideKickNowPlaying" withExtension:@"plist"];
+    if (url == nil) { return nil; }
+    NSDictionary *config = [NSDictionary dictionaryWithContentsOfURL:url];
+    NSString *group = config[@"keychainGroup"];
+    return [group isKindOfClass:[NSString class]] && group.length > 0 ? group : nil;
+}
+
 static NSString *SKPreferredURLScheme(void)
 {
     NSArray *types = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleURLTypes"];
@@ -52,11 +64,13 @@ static void SKWriteNowPlayingNote(void)
     NSData *data = [NSJSONSerialization dataWithJSONObject:note options:0 error:NULL];
     if (data == nil) { return; }
 
-    NSDictionary *match = @{
+    NSMutableDictionary *match = [@{
         (__bridge id)kSecClass: (__bridge id)kSecClassGenericPassword,
         (__bridge id)kSecAttrService: @"com.sidekick.nowplaying",
         (__bridge id)kSecAttrAccount: @"current",
-    };
+    } mutableCopy];
+    NSString *group = SKKeychainAccessGroup();
+    if (group != nil) { match[(__bridge id)kSecAttrAccessGroup] = group; }
     SecItemDelete((__bridge CFDictionaryRef)match);
     NSMutableDictionary *add = [match mutableCopy];
     add[(__bridge id)kSecValueData] = data;

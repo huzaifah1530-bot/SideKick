@@ -9,6 +9,12 @@ enum NowPlayingHandoffStore {
     static let service = "com.sidekick.nowplaying"
     static let account = "current"
 
+    /// The group SideKick recorded when it signed an app with the reporter. The item lives in this
+    /// group (the shared application-identifier), so the read must name it explicitly too.
+    private static var accessGroup: String? {
+        UserDefaults.standard.string(forKey: SideKickTweakInjector.keychainGroupDefaultsKey)
+    }
+
     static func read() -> NowPlayingHandoff? {
         var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -17,19 +23,20 @@ enum NowPlayingHandoffStore {
             kSecReturnData as String: true,
             kSecMatchLimit as String: kSecMatchLimitOne,
         ]
+        if let accessGroup { query[kSecAttrAccessGroup as String] = accessGroup }
         var result: CFTypeRef?
         let status = SecItemCopyMatching(query as CFDictionary, &result)
         guard status == errSecSuccess, let data = result as? Data else { return nil }
-        query.removeValue(forKey: kSecReturnData as String)
         return NowPlayingHandoff(data: data)
     }
 
     static func clear() {
-        let query: [String: Any] = [
+        var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: account,
         ]
+        if let accessGroup { query[kSecAttrAccessGroup as String] = accessGroup }
         SecItemDelete(query as CFDictionary)
     }
 }

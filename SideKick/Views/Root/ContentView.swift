@@ -189,15 +189,26 @@ struct ContentView: View {
     /// that app. The app left a note in the shared keychain via its injected reporter library.
     private func checkNowPlayingRedirect() {
         guard nowPlayingRedirect == nil, completedUpdate == nil, refreshFailure == nil,
-              handoff == nil, openedDownload == nil,
-              let note = NowPlayingHandoffStore.read(), note.isFresh(), let url = note.openURL,
-              note.bundleID.lowercased() != (Bundle.main.bundleIdentifier ?? "").lowercased(),
-              SideKickAppSettings.signedRedirectsNowPlaying(note.bundleID) else { return }
+              handoff == nil, openedDownload == nil else { return }
+        guard let note = NowPlayingHandoffStore.read() else {
+            SideKickLinkLog.record("Now Playing: no note in shared keychain")
+            return
+        }
+        guard note.isFresh() else {
+            SideKickLinkLog.record("Now Playing: note from \(note.bundleID) is stale")
+            return
+        }
+        guard SideKickAppSettings.signedRedirectsNowPlaying(note.bundleID) else {
+            SideKickLinkLog.record("Now Playing: \(note.bundleID) is not opted in")
+            return
+        }
+        guard note.bundleID.lowercased() != (Bundle.main.bundleIdentifier ?? "").lowercased(), let url = note.openURL else { return }
         let timestamp = note.timestamp.timeIntervalSince1970
         // Offer once per note, so returning to SideKick later doesn't keep prompting.
         guard timestamp != UserDefaults.standard.double(forKey: Self.handledNowPlayingKey) else { return }
         UserDefaults.standard.set(timestamp, forKey: Self.handledNowPlayingKey)
         let name = environment.installedApps.first { $0.updateMatchingBundleIdentifiers.contains(note.bundleID.lowercased()) }?.name ?? note.bundleID
+        SideKickLinkLog.record("Now Playing: offering to open \(name) via \(note.scheme):")
         nowPlayingRedirect = NowPlayingRedirect(id: timestamp, name: name, url: url)
     }
 
