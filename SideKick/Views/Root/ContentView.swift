@@ -12,7 +12,6 @@ struct ContentView: View {
     @State private var refreshFailure: RefreshFailureReport?
     @State private var handoff: LiveContainerHandoffRecord?
     @State private var nowPlayingRedirect: NowPlayingRedirect?
-    @AppStorage("sidekick.now-playing.auto-open") private var autoOpenNowPlaying = true
     private var appearance: AppearanceSettings { AppearanceSettings.shared }
     @State private var setupStatus = SetupStatus()
     @StateObject private var unsavedSettings = UnsavedSettingsCoordinator.shared
@@ -48,7 +47,7 @@ struct ContentView: View {
                     }
                     .overlay(alignment: .top) {
                         if let redirect = nowPlayingRedirect {
-                            NowPlayingRedirectBanner(appName: redirect.name, autoOpen: autoOpenNowPlaying,
+                            NowPlayingRedirectBanner(appName: redirect.name, delay: redirect.delay,
                                 open: { openNowPlaying(redirect) }, dismiss: { nowPlayingRedirect = nil })
                                 .padding(.horizontal, Spacing.m)
                                 .transition(.move(edge: .top).combined(with: .opacity))
@@ -190,8 +189,9 @@ struct ContentView: View {
     private func checkNowPlayingRedirect() {
         guard nowPlayingRedirect == nil, completedUpdate == nil, refreshFailure == nil,
               handoff == nil, openedDownload == nil else { return }
-        guard let note = NowPlayingHandoffStore.read() else {
-            SideKickLinkLog.record("Now Playing: no note in shared keychain")
+        let lookup = NowPlayingHandoffStore.readReportingStatus()
+        guard let note = lookup.note else {
+            SideKickLinkLog.record("Now Playing: no note · " + NowPlayingHandoffStore.summary(lookup.attempts))
             return
         }
         guard note.isFresh() else {
@@ -208,8 +208,17 @@ struct ContentView: View {
         guard timestamp != UserDefaults.standard.double(forKey: Self.handledNowPlayingKey) else { return }
         UserDefaults.standard.set(timestamp, forKey: Self.handledNowPlayingKey)
         let name = environment.installedApps.first { $0.updateMatchingBundleIdentifiers.contains(note.bundleID.lowercased()) }?.name ?? note.bundleID
-        SideKickLinkLog.record("Now Playing: offering to open \(name) via \(note.scheme):")
-        nowPlayingRedirect = NowPlayingRedirect(id: timestamp, name: name, url: url)
+        switch SideKickAppSettings.autoReopen(note.bundleID) {
+        case .instant:
+            SideKickLinkLog.record("Now Playing: opening \(name) via \(note.scheme): instantly")
+            UIApplication.shared.open(url)
+        case .after(let seconds):
+            SideKickLinkLog.record("Now Playing: opening \(name) via \(note.scheme): in \(seconds) s")
+            nowPlayingRedirect = NowPlayingRedirect(id: timestamp, name: name, url: url, delay: seconds)
+        case .off:
+            SideKickLinkLog.record("Now Playing: offering to open \(name) via \(note.scheme):")
+            nowPlayingRedirect = NowPlayingRedirect(id: timestamp, name: name, url: url, delay: nil)
+        }
     }
 
     private func openNowPlaying(_ redirect: NowPlayingRedirect) {
@@ -305,16 +314,26 @@ private struct NowPlayingRedirect: Identifiable, Equatable {
     let id: Double
     let name: String
     let url: URL
+    /// Seconds before opening automatically, or `nil` to wait for the Open button.
+    let delay: Int?
 }
 
 /// A top banner shown when a Now Playing tap opened SideKick instead of the playing app.
-/// With auto-open on it opens the app after a short, cancellable countdown.
+/// With a delay it opens the app after a cancellable countdown; without one it waits for Open.
 private struct NowPlayingRedirectBanner: View {
     let appName: String
-    let autoOpen: Bool
+    let delay: Int?
     let open: () -> Void
     let dismiss: () -> Void
-    @State private var secondsLeft = 3
+    @State private var secondsLeft: Int
+
+    init(appName: String, delay: Int?, open: @escaping () -> Void, dismiss: @escaping () -> Void) {
+        self.appName = appName
+        self.delay = delay
+        self.open = open
+        self.dismiss = dismiss
+        _secondsLeft = State(initialValue: delay ?? 0)
+    }
 
     var body: some View {
         HStack(spacing: Spacing.s) {
@@ -324,7 +343,7 @@ private struct NowPlayingRedirectBanner: View {
                 Text("Open \(appName)?")
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(1)
-                Text(autoOpen ? "Opening in \(secondsLeft)…" : "It was playing in the background.")
+                Text(delay != nil ? "Opening in \(secondsLeft)…" : "It was playing in the background.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -343,7 +362,7 @@ private struct NowPlayingRedirectBanner: View {
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .shadow(radius: 8, y: 2)
         .task {
-            guard autoOpen else { return }
+            guard delay != nil else { return }
             while secondsLeft > 0 {
                 do { try await Task.sleep(for: .seconds(1)) } catch { return }
                 secondsLeft -= 1

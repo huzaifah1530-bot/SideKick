@@ -1627,6 +1627,7 @@ private struct AppSettingsSection: View {
     @State private var blocksLiveActivities: Bool
     @State private var hidesNowPlaying: Bool
     @State private var redirectsNowPlaying: Bool
+    @State private var autoReopen: SideKickAppSettings.AutoReopen
     @State private var isPromptingResign = false
 
     init(bundleIdentifier: String, appName: String, canResign: Bool, resign: @escaping () -> Void) {
@@ -1637,6 +1638,12 @@ private struct AppSettingsSection: View {
         _blocksLiveActivities = State(initialValue: SideKickAppSettings.blocksLiveActivities(bundleIdentifier))
         _hidesNowPlaying = State(initialValue: SideKickAppSettings.hidesNowPlaying(bundleIdentifier))
         _redirectsNowPlaying = State(initialValue: SideKickAppSettings.redirectsNowPlaying(bundleIdentifier))
+        var mode = SideKickAppSettings.autoReopen(bundleIdentifier)
+        // A delay saved outside the picker's choices would show as blank; snap it to the nearest one.
+        if case .after(let seconds) = mode, !SideKickAppSettings.AutoReopen.delayChoices.contains(seconds) {
+            mode = .after(seconds: SideKickAppSettings.AutoReopen.delayChoices.min { abs($0 - seconds) < abs($1 - seconds) } ?? 3)
+        }
+        _autoReopen = State(initialValue: mode)
     }
 
     var body: some View {
@@ -1665,6 +1672,19 @@ private struct AppSettingsSection: View {
             .onChange(of: redirectsNowPlaying) { _, redirects in
                 SideKickAppSettings.setRedirectsNowPlaying(redirects, for: bundleIdentifier)
                 promptIfNeeded()
+            }
+            if redirectsNowPlaying {
+                // Read when SideKick opens, so this applies right away without a re-sign.
+                Picker("Reopen Automatically", selection: $autoReopen) {
+                    Text("Off").tag(SideKickAppSettings.AutoReopen.off)
+                    Text("Instantly").tag(SideKickAppSettings.AutoReopen.instant)
+                    ForEach(SideKickAppSettings.AutoReopen.delayChoices, id: \.self) { seconds in
+                        Text("After \(seconds) s").tag(SideKickAppSettings.AutoReopen.after(seconds: seconds))
+                    }
+                }
+                .onChange(of: autoReopen) { _, mode in
+                    SideKickAppSettings.setAutoReopen(mode, for: bundleIdentifier)
+                }
             }
         } header: {
             Text("Settings")

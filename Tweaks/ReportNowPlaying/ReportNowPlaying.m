@@ -50,6 +50,21 @@ static NSString *SKPreferredURLScheme(void)
     return nil;
 }
 
+static void SKWriteToGroup(NSData *data, NSString *group)
+{
+    NSMutableDictionary *match = [@{
+        (__bridge id)kSecClass: (__bridge id)kSecClassGenericPassword,
+        (__bridge id)kSecAttrService: @"com.sidekick.nowplaying",
+        (__bridge id)kSecAttrAccount: @"current",
+    } mutableCopy];
+    if (group != nil) { match[(__bridge id)kSecAttrAccessGroup] = group; }
+    SecItemDelete((__bridge CFDictionaryRef)match);
+    NSMutableDictionary *add = [match mutableCopy];
+    add[(__bridge id)kSecValueData] = data;
+    add[(__bridge id)kSecAttrAccessible] = (__bridge id)kSecAttrAccessibleAfterFirstUnlock;
+    SecItemAdd((__bridge CFDictionaryRef)add, NULL);
+}
+
 static void SKWriteNowPlayingNote(void)
 {
     NSTimeInterval now = [[NSDate date] timeIntervalSince1970];
@@ -64,18 +79,10 @@ static void SKWriteNowPlayingNote(void)
     NSData *data = [NSJSONSerialization dataWithJSONObject:note options:0 error:NULL];
     if (data == nil) { return; }
 
-    NSMutableDictionary *match = [@{
-        (__bridge id)kSecClass: (__bridge id)kSecClassGenericPassword,
-        (__bridge id)kSecAttrService: @"com.sidekick.nowplaying",
-        (__bridge id)kSecAttrAccount: @"current",
-    } mutableCopy];
-    NSString *group = SKKeychainAccessGroup();
-    if (group != nil) { match[(__bridge id)kSecAttrAccessGroup] = group; }
-    SecItemDelete((__bridge CFDictionaryRef)match);
-    NSMutableDictionary *add = [match mutableCopy];
-    add[(__bridge id)kSecValueData] = data;
-    add[(__bridge id)kSecAttrAccessible] = (__bridge id)kSecAttrAccessibleAfterFirstUnlock;
-    SecItemAdd((__bridge CFDictionaryRef)add, NULL);
+    // Write to the shared group SideKick named, and also to this app's default group. Only the
+    // groups this app's signature permits will succeed; SideKick reads whichever one lands.
+    SKWriteToGroup(data, SKKeychainAccessGroup());
+    SKWriteToGroup(data, nil);
 }
 
 __attribute__((constructor))

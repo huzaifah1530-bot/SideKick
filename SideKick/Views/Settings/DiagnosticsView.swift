@@ -63,9 +63,20 @@ struct DiagnosticsView: View {
 /// reached SideKick and whether SideKick could forward it.
 private struct IncomingLinksView: View {
     @State private var entries: [SideKickLinkLog.Entry] = []
+    @State private var handoffLines: [String] = []
 
     var body: some View {
         List {
+            Section {
+                SwiftUI.Button("Check Now Playing Handoff") { runHandoffCheck() }
+                ForEach(handoffLines, id: \.self) { line in
+                    Text(line).font(.footnote).textSelection(.enabled)
+                }
+            } header: {
+                Text("Now Playing")
+            } footer: {
+                Text("“Reopen This App from SideKick” needs this copy of SideKick and the app to share a keychain group, which only happens when both are signed with the same certificate.")
+            }
             if entries.isEmpty {
                 ContentUnavailableView("Nothing Yet", systemImage: "link",
                     description: Text("Tap the Live Activity or Dynamic Island, then come back here."))
@@ -96,4 +107,22 @@ private struct IncomingLinksView: View {
     }
 
     private func reload() { entries = SideKickLinkLog.all().reversed() }
+
+    /// Shows which keychain groups this copy of SideKick may use, and whether a note is waiting.
+    private func runHandoffCheck() {
+        var lines: [String] = []
+        lines.append("SideKick signed as: " + (NowPlayingHandoffStore.ownApplicationIdentifier ?? "unknown"))
+        lines.append("Group from signing: " + (NowPlayingHandoffStore.recordedGroup ?? "none recorded"))
+        for group in NowPlayingHandoffStore.candidateGroups {
+            let status = NowPlayingHandoffStore.probe(group: group)
+            lines.append("Can use \(NowPlayingHandoffStore.describe(group)): \(NowPlayingHandoffStore.describe(status))")
+        }
+        let lookup = NowPlayingHandoffStore.readReportingStatus()
+        if let note = lookup.note {
+            lines.append("Note found: \(note.bundleID) via \(note.scheme):")
+        } else {
+            lines.append("No note · " + NowPlayingHandoffStore.summary(lookup.attempts))
+        }
+        handoffLines = lines
+    }
 }

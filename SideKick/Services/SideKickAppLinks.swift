@@ -80,6 +80,50 @@ enum SideKickAppSettings {
         NotificationCenter.default.post(name: didChangeNotification, object: nil)
     }
 
+    /// How SideKick reopens this app after a Now Playing tap lands on SideKick.
+    /// Read when SideKick opens, so changing it needs no re-sign.
+    enum AutoReopen: Hashable {
+        /// Show an Open button and wait for the user.
+        case off
+        /// Open the app straight away, with no banner.
+        case instant
+        /// Show a banner that opens the app after this many seconds unless cancelled.
+        case after(seconds: Int)
+
+        static let `default` = AutoReopen.after(seconds: 3)
+        static let delayChoices = [1, 2, 3, 5, 10]
+
+        /// Stored as one integer: -1 off, 0 instant, n seconds.
+        fileprivate var storedValue: Int {
+            switch self {
+            case .off: -1
+            case .instant: 0
+            case .after(let seconds): max(1, seconds)
+            }
+        }
+
+        fileprivate init(storedValue: Int) {
+            switch storedValue {
+            case ..<0: self = .off
+            case 0: self = .instant
+            default: self = .after(seconds: storedValue)
+            }
+        }
+    }
+
+    private static func autoReopenKey(_ bundleIdentifier: String) -> String {
+        "sidekick.app-settings.auto-reopen." + bundleIdentifier.lowercased()
+    }
+
+    static func autoReopen(_ bundleIdentifier: String) -> AutoReopen {
+        guard let value = UserDefaults.standard.object(forKey: autoReopenKey(bundleIdentifier)) as? Int else { return .default }
+        return AutoReopen(storedValue: value)
+    }
+
+    static func setAutoReopen(_ mode: AutoReopen, for bundleIdentifier: String) {
+        UserDefaults.standard.set(mode.storedValue, forKey: autoReopenKey(bundleIdentifier))
+    }
+
     static func setRedirectsNowPlaying(_ redirects: Bool, for bundleIdentifier: String) {
         let key = redirectNowPlayingKey(bundleIdentifier)
         if redirects { UserDefaults.standard.set(true, forKey: key) } else { UserDefaults.standard.removeObject(forKey: key) }
