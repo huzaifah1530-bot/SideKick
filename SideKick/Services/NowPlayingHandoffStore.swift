@@ -1,5 +1,6 @@
 import Foundation
 import Security
+import SideSign
 
 /// Reads the Now Playing note left in the shared keychain by apps carrying the injected reporter
 /// library. An app may only use an access group its signature permits: the groups in its
